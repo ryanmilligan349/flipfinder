@@ -1,0 +1,68 @@
+# FlipFinder global settings
+# Money values are GBP.
+
+marketplace: EBAY_GB
+# Your postcode area, so eBay returns UK delivery prices.
+delivery_postcode: "M21"
+
+# What counts as a deal
+max_spend: 300          # never alert on anything costing more than this (price + postage)
+min_spend: 5            # ignore junk below this
+min_profit: 20          # minimum estimated profit after fees, postage and risk
+min_roi: 0.30           # minimum profit / cost (0.30 = 30%)
+
+# Selling costs (used to work out what you actually pocket when you resell)
+# UK private sellers currently pay no eBay final value fee on most categories.
+# If you register as a business seller, set fee_rate to ~0.128 and fee_fixed to 0.30.
+sell_fee_rate: 0.0
+sell_fee_fixed: 0.0
+# Postage you'll pay when you resell, by item size
+outbound_postage:
+  small: 3.50     # compacts, lenses, pedals, handhelds
+  medium: 5.50    # SLRs, consoles, headphones
+  large: 9.00     # coats, mixers, big synths, cast iron
+
+# Risk adjustments (applied to the expected resale value)
+risk:
+  untested: 0.35        # "untested / as seen / not tested" knocks 35% off the expected resale
+  no_returns: 0.05      # private seller, no returns
+  low_feedback: 0.10    # seller feedback score below min_feedback_score
+  auction_buffer: 0.0   # auctions are scored on a recommended MAX BID instead
+
+# Seller filters
+min_feedback_pct: 97.0
+min_feedback_score: 5
+
+# Global text filters (case-insensitive regex). Anything matching is skipped.
+global_exclude: '(replica|fake|copy of|inspired|empty box|box only|case only|bag only|manual only|instructions only|strap only|lens cap only|cap only|for parts only|not working|non working|broken|cracked screen|icloud lock|activation lock|blacklisted|smashed|water damaged|job lot of \d{2,}|wanted|wtb|read description.*fault)'
+# Words that mean "untested" (allowed, but risk-discounted)
+untested_words: '(untested|not tested|as seen|sold as seen|as is|spares or repair|spares/repair|spares & repair|unchecked)'
+# Words that mean "for parts / faulty" (skipped unless a target sets allow_faulty: true)
+faulty_words: '(faulty|for parts|spares only|parts only|does not work|doesn.t work|no power|jammed|fungus|haze|seized|stuck|error)'
+
+# API budget: eBay's free tier is 5,000 calls/day. At one run every 10 minutes
+# that's ~34 calls per run; keep some headroom for item lookups.
+search_calls_per_run: 20     # new-listing searches (rotates through targets by priority)
+auction_calls_per_run: 4     # "ending soonest" auction searches (priority-1 targets)
+detail_calls_per_run: 7      # full-listing lookups for promising items
+
+# Only alert on auctions ending within this many hours (earlier bids mean little)
+auction_alert_window_hours: 3
+
+# How long to remember items we've already looked at
+seen_ttl_days: 21
+
+# Optional AI vetting with Claude (only runs if ANTHROPIC_API_KEY is set)
+ai_vetting:
+  enabled: true
+  model: claude-haiku-5-5
+  max_per_run: 4
+
+# Price guide refresh (daily job)
+price_guide:
+  # Uses live UK Buy It Now asks for working items. The 40th percentile of asks
+  # is a reasonable stand-in for typical sold prices.
+  percentile: 0.40
+  min_samples: 8
+  # Never trust the market figure above this multiple of your manual estimate
+  max_vs_manual: 1.4
