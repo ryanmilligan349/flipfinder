@@ -1,0 +1,376 @@
+{
+ "itemSummaries": [
+  {
+   "itemId": "v1|1001|0",
+   "title": "Olympus OM-2N 35mm SLR + Zuiko 50mm f/1.8 tested working, no fungus",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1001",
+   "price": {
+    "value": "52",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1001.jpg"
+   },
+   "seller": {
+    "username": "seller1001",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1002|0",
+   "title": "Olympus OM-2N body + 50mm - faulty shutter, spares",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1002",
+   "price": {
+    "value": "20",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1002.jpg"
+   },
+   "seller": {
+    "username": "seller1002",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1003|0",
+   "title": "Olympus Trip 35 film camera untested",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1003",
+   "price": {
+    "value": "14",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.0",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1003.jpg"
+   },
+   "seller": {
+    "username": "seller1003",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1004|0",
+   "title": "Olympus XA rangefinder camera",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1004",
+   "price": {
+    "value": "30",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1004.jpg"
+   },
+   "seller": {
+    "username": "seller1004",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z",
+   "currentBidPrice": {
+    "value": "30",
+    "currency": "GBP"
+   },
+   "bidCount": 4,
+   "itemEndDate": "2026-12-02T22:20:59.000Z"
+  },
+  {
+   "itemId": "v1|1005|0",
+   "title": "Olympus XA rangefinder camera boxed",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1005",
+   "price": {
+    "value": "20",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1005.jpg"
+   },
+   "seller": {
+    "username": "seller1005",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z",
+   "currentBidPrice": {
+    "value": "20",
+    "currency": "GBP"
+   },
+   "bidCount": 2,
+   "itemEndDate": "2026-12-04T21:25:59.000Z"
+  },
+  {
+   "itemId": "v1|1006|0",
+   "title": "The North Face 1996 Retro Nuptse Jacket Black Mens M",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1006",
+   "price": {
+    "value": "60",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1006.jpg"
+   },
+   "seller": {
+    "username": "seller1006",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1007|0",
+   "title": "Olympus OM-2 Spot Program 50mm",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1007",
+   "price": {
+    "value": "60",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1007.jpg"
+   },
+   "seller": {
+    "username": "seller1007",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1008|0",
+   "title": "Fujifilm XF 35mm f2 R WR lens",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1008",
+   "price": {
+    "value": "290",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "0",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1008.jpg"
+   },
+   "seller": {
+    "username": "seller1008",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1009|0",
+   "title": "Fujifilm XF 35mm F2 R WR lens, mint",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1009",
+   "price": {
+    "value": "95",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "0",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1009.jpg"
+   },
+   "seller": {
+    "username": "seller1009",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 2
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1010|0",
+   "title": "Nintendo Game Boy Advance SP AGS-101 backlit console",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1010",
+   "price": {
+    "value": "55",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.2",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1010.jpg"
+   },
+   "seller": {
+    "username": "seller1010",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1011|0",
+   "title": "Pentax MX 35mm camera with SMC Pentax-M 50mm 1.7",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1011",
+   "price": {
+    "value": "48",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1011.jpg"
+   },
+   "seller": {
+    "username": "seller1011",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  },
+  {
+   "itemId": "v1|1012|0",
+   "title": "Olympus OM-1 camera case only",
+   "itemWebUrl": "https://www.ebay.co.uk/itm/1012",
+   "price": {
+    "value": "15",
+    "currency": "GBP"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCost": {
+      "value": "3.5",
+      "currency": "GBP"
+     }
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/1012.jpg"
+   },
+   "seller": {
+    "username": "seller1012",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 500
+   },
+   "condition": "Used",
+   "itemCreationDate": "2026-12-02T21:17:59.000Z"
+  }
+ ]
+}

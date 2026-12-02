@@ -1,0 +1,20 @@
+{
+ "v1|1001|0": {
+  "returnTerms": {
+   "returnsAccepted": true
+  },
+  "shortDescription": "Fully working, meter accurate, new seals."
+ },
+ "v1|1011|0": {
+  "returnTerms": {
+   "returnsAccepted": false
+  },
+  "description": "<p>Lovely camera. Shutter sometimes sticks on slow speeds, meter does not work.</p>"
+ },
+ "v1|1010|0": {
+  "returnTerms": {
+   "returnsAccepted": true
+  },
+  "shortDescription": "Works perfectly, AGS-101 brighter screen."
+ }
+}
