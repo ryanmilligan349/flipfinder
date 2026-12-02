@@ -1,0 +1,182 @@
+"""Turn an eBay listing into a deal score."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from typing import Optional
+
+from .config import Settings, Target
+
+# Phrases that mention a fault word in a *good* way ("no fungus", "haze free")
+NEGATED = re.compile(
+    r"\b(no|zero|without|free of|free from|not)\s+(visible\s+)?(fungus|haze|scratches|faults?|errors?|issues?|"
+    r"stuck pixels|dents)\b|\b(fungus|haze|scratch|fault|error)[- ]free\b",
+    re.I,
+)
+
+
+@dataclass
+class Listing:
+    item_id: str
+    title: str
+    url: str
+    price: float
+    shipping: Optional[float]
+    buying: list
+    bid_count: int = 0
+    end_time: Optional[datetime] = None
+    image: Optional[str] = None
+    seller: str = ""
+    feedback_pct: Optional[float] = None
+    feedback_score: Optional[int] = None
+    condition: str = ""
+    created: Optional[datetime] = None
+    returns_accepted: Optional[bool] = None
+    description: str = ""
+
+    @property
+    def is_auction(self) -> bool:
+        return "AUCTION" in self.buying and "FIXED_PRICE" not in self.buying
+
+    @property
+    def total(self) -> float:
+        return round(self.price + (self.shipping if self.shipping is not None else 4.0), 2)
+
+
+def _dt(s: Optional[str]) -> Optional[datetime]:
+    if not s:
+        return None
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def parse_summary(it: dict) -> Listing:
+    price = it.get("currentBidPrice") or it.get("price") or {}
+    ship = None
+    for opt in it.get("shippingOptions") or []:
+        cost = (opt.get("shippingCost") or {}).get("value")
+        if cost is not None:
+            v = float(cost)
+            ship = v if ship is None else min(ship, v)
+    seller = it.get("seller") or {}
+    return Listing(
+        item_id=it.get("itemId", ""),
+        title=it.get("title", ""),
+        url=it.get("itemWebUrl", ""),
+        price=float(price.get("value", 0) or 0),
+        shipping=ship,
+        buying=it.get("buyingOptions") or [],
+        bid_count=int(it.get("bidCount") or 0),
+        end_time=_dt(it.get("itemEndDate")),
+        image=(it.get("image") or {}).get("imageUrl"),
+        seller=seller.get("username", ""),
+        feedback_pct=float(seller["feedbackPercentage"]) if seller.get("feedbackPercentage") else None,
+        feedback_score=int(seller["feedbackScore"]) if seller.get("feedbackScore") is not None else None,
+        condition=it.get("condition", "") or "",
+        created=_dt(it.get("itemCreationDate")),
+    )
+
+
+def enrich_with_detail(lst: Listing, detail: dict) -> None:
+    rt = detail.get("returnTerms") or {}
+    if "returnsAccepted" in rt:
+        lst.returns_accepted = bool(rt["returnsAccepted"])
+    text = " ".join(filter(None, [
+        detail.get("shortDescription"),
+        detail.get("conditionDescription"),
+        re.sub(r"<[^>]+>", " ", detail.get("description") or ""),
+    ]))
+    lst.description = re.sub(r"\s+", " ", text).strip()[:4000]
+
+
+@dataclass
+class Verdict:
+    ok: bool
+    reason: str = ""
+    profit: float = 0.0
+    roi: float = 0.0
+    resale_net: float = 0.0
+    max_bid: Optional[float] = None
+    flags: list = field(default_factory=list)
+    untested: bool = False
+
+
+def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False) -> Verdict:
+    text = lst.title + (" " + lst.description if use_description else "")
+    clean = NEGATED.sub(" ", text)
+
+    if not t.title_matches(lst.title):
+        return Verdict(False, "title doesn't match target")
+    if re.search(s.global_exclude, clean, re.I):
+        return Verdict(False, "excluded keyword")
+
+    faulty = bool(re.search(s.faulty_words, clean, re.I)) or "parts" in lst.condition.lower()
+    if faulty and not t.allow_faulty:
+        return Verdict(False, "faulty / for parts")
+    untested = bool(re.search(s.untested_words, clean, re.I))
+
+    flags = []
+    risk = 0.0
+    if untested:
+        risk += s.risk["untested"]
+        flags.append("untested")
+    if lst.returns_accepted is False:
+        risk += s.risk["no_returns"]
+        flags.append("no returns")
+    if lst.feedback_pct is not None and lst.feedback_pct < s.min_feedback_pct:
+        return Verdict(False, f"seller feedback {lst.feedback_pct}%")
+    if lst.feedback_score is not None and lst.feedback_score < s.min_feedback_score:
+        risk += s.risk["low_feedback"]
+        flags.append(f"new seller ({lst.feedback_score} feedback)")
+    if t.fake_risk:
+        flags.append("check authenticity")
+
+    resale = t.expected_resale
+    post_out = s.outbound_postage.get(t.size, 5.0)
+    net = resale * (1 - s.sell_fee_rate) - s.sell_fee_fixed - post_out
+    net_risked = net * (1 - risk)
+    min_profit = s.min_profit
+
+    if lst.is_auction:
+        # recommend a ceiling: the most you can pay and still hit min profit & ROI
+        ship = lst.shipping if lst.shipping is not None else 4.0
+        ceiling = min(net_risked - min_profit, net_risked / (1 + s.min_roi)) - ship
+        ceiling = round(max(0.0, ceiling), 0)
+        profit = net_risked - lst.total
+        ok = lst.total + 0.01 < ceiling + ship and ceiling + ship <= s.max_spend
+        return Verdict(ok, "auction below ceiling" if ok else "current bid already too high",
+                       profit=round(profit, 2), roi=round(profit / max(lst.total, 1), 2),
+                       resale_net=round(net, 2), max_bid=ceiling, flags=flags, untested=untested)
+
+    cost = lst.total
+    if cost > s.max_spend:
+        return Verdict(False, "over max spend")
+    if cost < s.min_spend:
+        return Verdict(False, "under min spend")
+    profit = net_risked - cost
+    roi = profit / cost if cost else 0
+    ok = profit >= min_profit and roi >= s.min_roi
+    return Verdict(ok, "deal" if ok else f"profit £{profit:.0f} / ROI {roi:.0%} too low",
+                   profit=round(profit, 2), roi=round(roi, 2), resale_net=round(net, 2),
+                   flags=flags, untested=untested)
+
+
+def match_target(title: str, targets: list) -> Optional[Target]:
+    """Best-matching target: its regex must match, then most query words in the title wins."""
+    low = title.lower()
+    best, best_score = None, 0
+    for t in targets:
+        if not t.title_matches(title):
+            continue
+        words = [w for w in re.split(r"[\s/]+", t.query.lower()) if len(w) > 1]
+        score = sum(1 for w in words if w in low) / max(len(words), 1)
+        if score > best_score:
+            best, best_score = t, score
+    return best if best_score >= 0.5 else None
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)

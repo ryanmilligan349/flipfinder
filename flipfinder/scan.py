@@ -1,0 +1,197 @@
+"""One scan run: search eBay, score listings, send Telegram alerts.
+
+Usage:
+  python -m flipfinder.scan                 # live (needs EBAY_CLIENT_ID / EBAY_CLIENT_SECRET)
+  python -m flipfinder.scan --dry-run       # don't send alerts or save state, just print
+  python -m flipfinder.scan --fixtures tests/fixtures   # offline test with saved eBay responses
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import timedelta
+from pathlib import Path
+
+from . import config as cfg
+from .ebay import EbayClient, EbayError
+from .notify import Telegram, format_alert
+from .scoring import Listing, enrich_with_detail, evaluate, match_target, now, parse_summary
+from .state import State
+from .vetting import vet
+
+
+class FixtureClient:
+    """Stands in for EbayClient using saved JSON (for offline testing)."""
+
+    def __init__(self, folder: Path):
+        self.folder = Path(folder)
+        self.calls = 0
+        self.items = json.loads((self.folder / "search.json").read_text())["itemSummaries"]
+        details = self.folder / "details.json"
+        self.details = json.loads(details.read_text()) if details.exists() else {}
+
+    def search(self, query, min_price, max_price, limit=50, category_ids=None, sort="newlyListed",
+               buying_options="FIXED_PRICE|AUCTION|BEST_OFFER"):
+        self.calls += 1
+        allowed = set(buying_options.split("|"))
+        return [i for i in self.items if set(i.get("buyingOptions", [])) & allowed]
+
+    def get_item(self, item_id):
+        self.calls += 1
+        return self.details.get(item_id, {})
+
+
+def build_schedule(targets):
+    """Cyclic schedule: priority 1 appears 4x per cycle, priority 2 twice, priority 3 once."""
+    ts = sorted(targets, key=lambda t: (t.priority, t.id))
+    sched = []
+    for rnd in range(4):
+        for t in ts:
+            if t.priority <= 1 or (t.priority == 2 and rnd % 2 == 0) or (t.priority >= 3 and rnd == 0):
+                sched.append(t)
+    return sched
+
+
+def pick_targets(targets, run_no: int, cursor: int, budget: int):
+    """Take the next `budget` distinct targets from the cyclic schedule."""
+    sched = build_schedule(targets)
+    if not sched:
+        return [], cursor
+    chosen, ids, i = [], set(), cursor
+    while len(chosen) < budget and i < cursor + len(sched):
+        t = sched[i % len(sched)]
+        i += 1
+        if t.id not in ids:
+            ids.add(t.id)
+            chosen.append(t)
+    return chosen, i % len(sched)
+
+
+def run(args) -> int:
+    s = cfg.load()
+    state = State()
+    state.prune(s.seen_ttl_days)
+    state.data["run"] = state.data.get("run", 0) + 1
+    run_no = state.data["run"]
+
+    if args.fixtures:
+        client = FixtureClient(Path(args.fixtures))
+    else:
+        try:
+            client = EbayClient(os.environ.get("EBAY_CLIENT_ID", ""), os.environ.get("EBAY_CLIENT_SECRET", ""),
+                                s.marketplace, s.delivery_postcode)
+        except EbayError as e:
+            print(f"ERROR: {e}")
+            return 2
+
+    tg = Telegram()
+    ai_cfg = s.ai_vetting or {}
+    ai_left = ai_cfg.get("max_per_run", 0) if ai_cfg.get("enabled") else 0
+    detail_left = s.detail_calls_per_run
+    sent = 0
+    report = []
+
+    def process(lst: Listing, t, key: str):
+        nonlocal detail_left, ai_left, sent
+        v = evaluate(lst, t, s)
+        if not v.ok:
+            return
+        # Promising: fetch full listing (returns policy, description) if budget allows
+        if detail_left > 0:
+            detail_left -= 1
+            try:
+                enrich_with_detail(lst, client.get_item(lst.item_id))
+            except EbayError as e:
+                print(f"detail failed {lst.item_id}: {e}")
+            v = evaluate(lst, t, s, use_description=True)
+            if not v.ok:
+                report.append(f"  ✗ {t.id}: {lst.title[:60]} – {v.reason} (after reading listing)")
+                return
+        ai = None
+        if ai_left > 0:
+            ai_left -= 1
+            ai = vet(lst, t, v, ai_cfg.get("model", "claude-haiku-5-5"))
+            if ai and ai.get("verdict") == "skip" and ai_cfg.get("drop_on_skip", False):
+                report.append(f"  ✗ {t.id}: {lst.title[:60]} – AI says skip")
+                return
+        msg = format_alert(lst, t, v, ai)
+        report.append(f"  ✓ ALERT {t.id}: {lst.title[:60]} £{lst.total:.0f} profit £{v.profit:.0f}")
+        if not args.dry_run:
+            tg.send(msg, url=lst.url, photo=lst.image)
+            state.mark_alerted(key, {"id": lst.item_id, "target": t.id, "total": lst.total, "profit": v.profit})
+        else:
+            print(msg + "\n" + lst.url + "\n")
+        sent += 1
+
+    # ---- pass 1: newly listed (Buy It Now / Best Offer)
+    chosen, state.data["cursor"] = pick_targets(s.targets, run_no, state.data.get("cursor", 0),
+                                                s.search_calls_per_run)
+    for t in chosen:
+        try:
+            items = client.search(t.query, s.min_spend, s.max_spend, limit=50)
+        except EbayError as e:
+            print(f"search failed for {t.id}: {e}")
+            continue
+        for raw in items:
+            iid = raw.get("itemId")
+            if not iid or state.seen(iid):
+                continue
+            lst = parse_summary(raw)
+            if lst.is_auction:
+                continue  # handled near the end time in pass 2
+            # a search can surface other models we track (e.g. OM-1 search shows an OM-2)
+            tt = t if t.title_matches(lst.title) else match_target(lst.title, [x for x in s.targets if x.category == t.category])
+            if not tt:
+                continue  # not ours; leave unseen so the right search can still pick it up
+            state.mark_seen(iid)
+            process(lst, tt, f"bin:{iid}")
+
+    # ---- pass 2: auctions ending soon (priority-1 targets, rotating)
+    p1 = sorted([t for t in s.targets if t.priority <= 1], key=lambda t: t.id)
+    if p1 and s.auction_calls_per_run > 0:
+        start = state.data.get("auction_cursor", 0) % len(p1)
+        auc_targets = (p1[start:] + p1[:start])[: s.auction_calls_per_run]
+        state.data["auction_cursor"] = start + s.auction_calls_per_run
+        window = timedelta(hours=s.auction_alert_window_hours)
+        for t in auc_targets:
+            try:
+                items = client.search(t.query, 1, s.max_spend, limit=50, sort="endingSoonest",
+                                      buying_options="AUCTION")
+            except EbayError as e:
+                print(f"auction search failed for {t.id}: {e}")
+                continue
+            for raw in items:
+                lst = parse_summary(raw)
+                if not lst.end_time or lst.end_time - now() > window or lst.end_time < now():
+                    continue
+                key = f"auc:{lst.item_id}"
+                if state.alerted(key):
+                    continue
+                tt = t if t.title_matches(lst.title) else match_target(lst.title, [x for x in s.targets if x.category == t.category])
+                if tt:
+                    process(lst, tt, key)
+
+    state.bump("runs")
+    state.bump("alerts", sent)
+    state.bump("api_calls", client.calls)
+    if not args.dry_run:
+        state.save()
+
+    print(f"run {run_no}: searched {len(chosen)} targets, {client.calls} API calls, {sent} alerts")
+    for line in report:
+        print(line)
+    return 0
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--dry-run", action="store_true", help="print alerts instead of sending; don't save state")
+    p.add_argument("--fixtures", help="folder with search.json (and details.json) for offline testing")
+    args = p.parse_args(argv)
+    sys.exit(run(args))
+
+
+if __name__ == "__main__":
+    main()
