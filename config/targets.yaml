@@ -119,29 +119,36 @@ targets:
 - {id: ipad9, name: "iPad (9th gen)", category: tech, query: "ipad 9th generation", must: '9th', exclude: 'case only|keyboard only|icloud', resale: 170, size: medium, priority: 2}
 - {id: sonosone, name: "Sonos One / Era 100", category: tech, query: "sonos one speaker", must: 'sonos (one|era ?100)', resale: 90, size: medium, priority: 3}
 
-# ---------------------------------------------------------- MENSWEAR (big flips only)
+# ---------------------------------------------------------- MENSWEAR (Oi Polloi / Outsider / Blacksmith style)
 # Searched in Men's Clothing only. settings.category_rules.clothing blocks women's/kids,
-# accessories, footwear, tees, damage words and "Fair" condition, and needs £50+ profit at 80%+ ROI.
-- {id: stoneisland, name: "Stone Island jacket / overshirt", category: clothing, query: "stone island jacket", must: 'stone island', exclude: 'shadow project|polo shirt|badge only|knit|jumper|sweatshirt|hoodie', resale: 180, size: medium, priority: 1, fake_risk: true}
-- {id: cpcompany, name: "C.P. Company goggle jacket", category: clothing, query: "cp company goggle jacket", must: '^(?=.*(c\.? ?p\.? company|cp company)).*(goggle|lens)', exclude: 'gill?ets?|vest\b|waistcoat|hoodie|sweatshirt', resale: 170, size: medium, priority: 1, fake_risk: true}
-- {id: arcteryx, name: "Arc'teryx Beta / Alpha / Atom / Gamma", category: clothing, query: "arcteryx jacket mens", must: '^(?=.*arc.?teryx).*(beta|alpha|atom|gamma|theta|zeta|sidewinder|cerium|veilance|jacket|shell)', exclude: 'gill?ets?|vest\b', resale: 170, size: medium, priority: 1, fake_risk: true}
+# accessories, damage words and "Fair" condition, and needs £30+ profit.
+# Outdoor / gorpcore
+- {id: arcteryx, name: "Arc'teryx (Beta / Alpha / Atom / Gamma / Veilance)", category: clothing, query: "arcteryx jacket mens", must: '^(?=.*arc.?teryx).*(beta|alpha|atom|gamma|theta|zeta|sidewinder|cerium|veilance|squamish|jacket|shell|hoody)', exclude: 'gill?ets?|vest\b', resale: 170, size: medium, priority: 1, fake_risk: true}
+- {id: gramicci, name: "Gramicci pants / shorts", category: clothing, query: "gramicci", must: 'gramicci', resale: 50, size: small, priority: 2}
+- {id: montbell, name: "Montbell down / shell", category: clothing, query: "montbell jacket", must: 'mont.?bell', resale: 90, size: medium, priority: 1}
+- {id: andwander, name: "and wander", category: clothing, query: "and wander", must: 'and ?wander', resale: 120, size: medium, priority: 1}
+- {id: goldwin, name: "Goldwin", category: clothing, query: "goldwin jacket", must: 'goldwin', resale: 120, size: medium, priority: 2}
+- {id: snowpeak, name: "Snow Peak apparel", category: clothing, query: "snow peak jacket", must: 'snow ?peak', resale: 100, size: medium, priority: 2}
 - {id: nuptse, name: "The North Face 1996 Nuptse", category: clothing, query: "north face nuptse 1996", must: '^(?=.*(north ?face|\btnf\b)).*nuptse', exclude: 'gill?ets?|vest\b|bag|slipper|mule', resale: 140, size: large, priority: 1, fake_risk: true}
-- {id: himalayan, name: "The North Face Himalayan / Summit", category: clothing, query: "north face himalayan parka", must: '^(?=.*(north ?face|\btnf\b)).*(himalayan|summit series|steep tech)', exclude: 'gill?ets?|vest\b', resale: 200, size: large, priority: 2, fake_risk: true}
-- {id: patagonia, name: "Patagonia Retro-X / Synchilla / Torrentshell", category: clothing, query: "patagonia retro x fleece", must: '^(?=.*patagonia).*(retro|synchilla|snap-?t|torrentshell|nano puff|down sweater|das parka)', exclude: 'gill?ets?|vest\b', resale: 110, size: medium, priority: 2}
-- {id: barbourwax, name: "Barbour Bedale / Beaufort / Border wax", category: clothing, query: "barbour beaufort wax jacket mens", must: '^(?=.*barbour).*(bedale|beaufort|border|transport|ashby|bristol|northumbria|spey)', exclude: 'liner only|hood only|gill?ets?|vest\b|waistcoat|quilted', resale: 120, size: large, priority: 1, fake_risk: true}
-- {id: barbourint, name: "Barbour International wax", category: clothing, query: "barbour international wax jacket mens", must: '^(?=.*barbour).*international', exclude: 'liner only|quilted|gill?ets?|vest\b', resale: 100, size: large, priority: 2, fake_risk: true}
-- {id: belstaff, name: "Belstaff Trialmaster / Roadmaster", category: clothing, query: "belstaff trialmaster jacket", must: '^(?=.*belstaff).*(trialmaster|roadmaster|tourmaster|racemaster)', exclude: 'gill?ets?|vest\b', resale: 220, size: large, priority: 1, fake_risk: true}
-- {id: carhartt, name: "Carhartt Detroit / Chore jacket", category: clothing, query: "carhartt detroit jacket", must: '^(?=.*carhartt).*(detroit|michigan|chore|santa fe|j97|j001)', exclude: 'gill?ets?|vest\b', resale: 110, size: large, priority: 1, fake_risk: true}
-- {id: schott, name: "Schott Perfecto leather jacket", category: clothing, query: "schott perfecto leather jacket", must: '^(?=.*schott).*(perfecto|618|613|leather)', resale: 220, size: large, priority: 2}
-- {id: baracuta, name: "Baracuta G9 Harrington", category: clothing, query: "baracuta g9", must: '^(?=.*baracuta).*(g9|g4|harrington)', resale: 100, size: medium, priority: 3}
-- {id: burberry, name: "Burberry trench / Harrington", category: clothing, query: "burberry trench coat mens", must: '^(?=.*burberry).*(trench|harrington|car coat|mac\b|quilted jacket)', exclude: 'scarf|tie\b', resale: 260, size: large, priority: 2, fake_risk: true}
-- {id: rrl, name: "Ralph Lauren RRL", category: clothing, query: "rrl ralph lauren", must: '\brrl\b|double rl', resale: 200, size: medium, priority: 2, fake_risk: true}
-- {id: supreme, name: "Supreme Box Logo hoodie / jacket", category: clothing, query: "supreme box logo hoodie", must: '^(?=.*supreme).*(box logo|bogo)', resale: 280, size: medium, priority: 1, fake_risk: true}
-- {id: ald, name: "Aime Leon Dore", category: clothing, query: "aime leon dore", must: 'aim(e|é) leon dore|\bald\b', resale: 150, size: medium, priority: 2}
-- {id: corteiz, name: "Corteiz Alcatraz cargos / jacket", category: clothing, query: "corteiz cargos", must: '^(?=.*(corteiz|crtz)).*(cargo|jacket|puffer|tracksuit|hoodie)', resale: 110, size: medium, priority: 2, fake_risk: true}
-- {id: stussy, name: "Stussy jacket / fleece", category: clothing, query: "stussy jacket", must: '^(?=.*st(u|ü)ssy).*(jacket|fleece|coat|work jacket|puffer)', resale: 110, size: medium, priority: 3, fake_risk: true}
-- {id: bape, name: "BAPE Shark hoodie", category: clothing, query: "bape shark hoodie", must: '^(?=.*(bape|bathing ape)).*shark', resale: 170, size: medium, priority: 3, fake_risk: true}
-- {id: ourlegacy, name: "Our Legacy / Acne Studios outerwear", category: clothing, query: "our legacy jacket", must: '^(?=.*(our legacy|acne studios)).*(jacket|coat|overshirt|blazer|parka)', resale: 140, size: medium, priority: 3}
+- {id: himalayan, name: "The North Face Himalayan / Steep Tech / Summit", category: clothing, query: "north face steep tech", must: '^(?=.*(north ?face|\btnf\b)).*(himalayan|summit series|steep tech|mountain light|denali)', exclude: 'gill?ets?|vest\b', resale: 150, size: large, priority: 2, fake_risk: true}
+- {id: patagonia, name: "Patagonia Retro-X / Synchilla / Snap-T / Torrentshell", category: clothing, query: "patagonia retro x fleece", must: '^(?=.*patagonia).*(retro|synchilla|snap-?t|torrentshell|nano puff|down sweater|das parka|baggies)', exclude: 'gill?ets?|vest\b', resale: 90, size: medium, priority: 1}
+- {id: acg, name: "Nike ACG", category: clothing, query: "nike acg jacket", must: '^(?=.*nike).*\bacg\b', exclude: 'shoes?|trainers|boots', resale: 80, size: medium, priority: 2}
+- {id: klattermusen, name: "Klattermusen", category: clothing, query: "klattermusen", must: 'kl(a|ä)ttermusen', resale: 150, size: medium, priority: 3}
+- {id: berghaus, name: "Vintage Berghaus Extrem / Mera Peak", category: clothing, query: "vintage berghaus extrem", must: '^(?=.*berghaus).*(extrem|mera peak|trango|attrition|gore-?tex)', resale: 90, size: medium, priority: 2}
+- {id: rab, name: "Rab Microlight / Neutrino / Latok", category: clothing, query: "rab microlight jacket", must: '^(?=.*\brab\b).*(microlight|neutrino|electron|infinity|latok|kinetic|valiance|mythic)', exclude: 'gill?ets?|vest\b', resale: 90, size: medium, priority: 2}
+- {id: satisfy, name: "Satisfy running", category: clothing, query: "satisfy running", must: 'satisfy', resale: 80, size: small, priority: 3}
+# Japanese / workwear / menswear
+- {id: nanamica, name: "Nanamica", category: clothing, query: "nanamica", must: 'nanamica', resale: 120, size: medium, priority: 2}
+- {id: engineered, name: "Engineered Garments", category: clothing, query: "engineered garments", must: 'engineered garments', resale: 110, size: medium, priority: 2}
+- {id: beamsplus, name: "Beams Plus", category: clothing, query: "beams plus", must: 'beams ?plus', resale: 70, size: medium, priority: 3}
+- {id: kapital, name: "Kapital", category: clothing, query: "kapital", must: '\bkapital\b', exclude: 'capital', resale: 150, size: medium, priority: 2, fake_risk: true}
+- {id: needles, name: "Needles track pants / jacket", category: clothing, query: "needles track pants", must: '^(?=.*needles).*(track|rebuild|butterfly|papillon|h\.?d\.?)', resale: 130, size: small, priority: 2, fake_risk: true}
+- {id: carhartt, name: "Carhartt Detroit / WIP Michigan chore", category: clothing, query: "carhartt detroit jacket", must: '^(?=.*carhartt).*(detroit|michigan|chore|santa fe|j97|j001|og active)', exclude: 'gill?ets?|vest\b', resale: 90, size: large, priority: 2, fake_risk: true}
+- {id: ald, name: "Aime Leon Dore", category: clothing, query: "aime leon dore", must: 'aim(e|é) leon dore|\bald\b', resale: 120, size: medium, priority: 2}
+- {id: ourlegacy, name: "Our Legacy", category: clothing, query: "our legacy jacket", must: '^(?=.*our legacy).*(jacket|coat|overshirt|blazer|parka|shirt|knit|jumper|trousers)', resale: 110, size: medium, priority: 3}
+- {id: stussy, name: "Stussy jacket / fleece", category: clothing, query: "stussy jacket", must: '^(?=.*st(u|ü)ssy).*(jacket|fleece|coat|work jacket|puffer)', resale: 100, size: medium, priority: 3, fake_risk: true}
+# Footwear (searched in Men's Shoes)
+- {id: drmartens, name: "Dr Martens Made in England / Vintage", category: footwear, query: "dr martens made in england", must: '^(?=.*(dr\.? ?martens?|doc martens?)).*(made in england|vintage|mie\b)', exclude: 'kids|child|laces only', resale: 90, size: large, priority: 2}
 
 # ----------------------------------------------------------------- HOME & MISC
 - {id: lecreuset, name: "Le Creuset cast iron casserole (24cm+)", category: home, query: "le creuset cast iron casserole 24cm", must: 'le creuset', exclude: 'lid only|stoneware|mug|kettle|silicone|toughened', resale: 90, size: large, priority: 2}

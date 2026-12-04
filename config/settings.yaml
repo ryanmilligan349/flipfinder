@@ -48,15 +48,21 @@ category_ids:
   guitar: "3858"      # Guitars & Basses
   amp: "38072"        # Guitar Amplifiers
   clothing: "1059"    # Men's Clothing only
+  footwear: "93427"   # Men's Shoes
   # tech and home: no category filter
 
 # Extra rules per category: stricter profit bars and words/conditions to skip.
 category_rules:
   clothing:
-    min_profit: 50          # only big flips
-    min_roi: 0.80
+    min_profit: 30
+    min_roi: 0.60
     exclude_condition: '(fair|acceptable|parts|not working)'
-    exclude_title: '(women|womens|woman|ladies|lady|female|\bwmns\b|girls?\b|kids?\b|kid.?s\b|child|children|boys?\b|junior|baby|toddler|youth|age \d+|\d+ ?(yrs|years)\b|\bhats?\b|\bcaps?\b|beanie|scarf|gloves?|socks|belts?\b|bags?\b|backpack|wallet|keyrings?|badges? only|patch(es)?\b|stickers?|boots?\b|shoes?\b|trainers?|sneakers|slides|sandals|heels?\b|t-?shirts?|\btees?\b|shorts|swim|boxers|underwear|stain|stained|holes?\b|ripped|\brips?\b|torn|tear\b|damaged?|faded|bobbl|pilling|bobbly|needs? (repair|attention|new)|broken zip|zip broken|missing|heavily worn|well worn|marks?\b|inspired|\bstyle\b|look ?alike|similar to|unbranded|not genuine|unauthentic|\brep\b|1:1|replica|bootleg|custom)'
+    exclude_title: '(women|womens|woman|ladies|lady|female|\bwmns\b|girls?\b|kids?\b|kid.?s\b|child|children|boys?\b|junior|baby|toddler|youth|age \d+|\d+ ?(yrs|years)\b|\bhats?\b|\bcaps?\b|beanie|scarf|gloves?|socks|belts?\b|bags?\b|backpack|wallet|keyrings?|badges? only|patch(es)?\b|stickers?|boots?\b|shoes?\b|trainers?|sneakers|slides|sandals|heels?\b|t-?shirts?|\btees?\b|swim|boxers|underwear|stain|stained|holes?\b|ripped|\brips?\b|torn|tear\b|damaged?|faded|bobbl|pilling|bobbly|needs? (repair|attention|new)|broken zip|zip broken|missing|heavily worn|well worn|marks?\b|inspired|\bstyle\b|look ?alike|similar to|unbranded|not genuine|unauthentic|\brep\b|1:1|replica|bootleg|custom)'
+  footwear:
+    min_profit: 30
+    min_roi: 0.60
+    exclude_condition: '(fair|acceptable|parts|not working)'
+    exclude_title: '(women|womens|ladies|girls?\b|kids?\b|child|junior|infant|toddler|youth|laces only|insoles?|polish|stain|holes?\b|split|cracked|damaged?|worn out|heavily worn|resole|needs? (repair|resole)|fake|replica|inspired|\bstyle\b)'
   guitar:
     min_profit: 40
     exclude_title: '(\bfor (squier|fender|epiphone|gibson|yamaha|ibanez|strat|tele|les paul)\b|kids|child|3/4|1/2 size|mini guitar|toy|ukulele|parts guitar|project|partscaster|no neck|neck only|body only|bass\b)'
