@@ -28,6 +28,7 @@ class Target:
     priority: int = 2
     fake_risk: bool = False
     allow_faulty: bool = False
+    category_ids: Optional[str] = None   # eBay category id(s); overrides settings.category_ids
     # filled from the price guide
     market_resale: Optional[float] = None
     market_samples: int = 0
@@ -55,6 +56,13 @@ class Target:
 class Settings:
     raw: dict
     targets: list = field(default_factory=list)
+
+    def cat_ids(self, t) -> Optional[str]:
+        """eBay category ids to restrict a target's searches to (None = all categories)."""
+        if t.category_ids:
+            return str(t.category_ids)
+        v = (self.raw.get("category_ids") or {}).get(t.category)
+        return str(v) if v else None
 
     def __getattr__(self, item):
         try:

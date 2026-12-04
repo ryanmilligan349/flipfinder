@@ -116,6 +116,9 @@ def run(args) -> int:
             if ai and ai.get("verdict") == "skip" and ai_cfg.get("drop_on_skip", False):
                 report.append(f"  ✗ {t.id}: {lst.title[:60]} – AI says skip")
                 return
+        if sent >= s.raw.get("max_alerts_per_run", 8):
+            report.append(f"  … {t.id}: {lst.title[:60]} – alert cap reached, will retry next run")
+            return
         msg = format_alert(lst, t, v, ai)
         report.append(f"  ✓ ALERT {t.id}: {lst.title[:60]} £{lst.total:.0f} profit £{v.profit:.0f}")
         if not args.dry_run:
@@ -130,7 +133,7 @@ def run(args) -> int:
                                                 s.search_calls_per_run)
     for t in chosen:
         try:
-            items = client.search(t.query, s.min_spend, s.max_spend, limit=50)
+            items = client.search(t.query, s.min_spend, s.max_spend, limit=50, category_ids=s.cat_ids(t))
         except EbayError as e:
             print(f"search failed for {t.id}: {e}")
             continue
@@ -158,7 +161,7 @@ def run(args) -> int:
         for t in auc_targets:
             try:
                 items = client.search(t.query, 1, s.max_spend, limit=50, sort="endingSoonest",
-                                      buying_options="AUCTION")
+                                      buying_options="AUCTION", category_ids=s.cat_ids(t))
             except EbayError as e:
                 print(f"auction search failed for {t.id}: {e}")
                 continue

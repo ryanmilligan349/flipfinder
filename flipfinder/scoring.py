@@ -112,6 +112,9 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
         return Verdict(False, "title doesn't match target")
     if re.search(s.global_exclude, clean, re.I):
         return Verdict(False, "excluded keyword")
+    acc = s.raw.get("accessory_words")
+    if acc and re.search(acc, lst.title, re.I):
+        return Verdict(False, "accessory / not the item")
 
     faulty = bool(re.search(s.faulty_words, clean, re.I)) or "parts" in lst.condition.lower()
     if faulty and not t.allow_faulty:
@@ -152,6 +155,9 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
                        resale_net=round(net, 2), max_bid=ceiling, flags=flags, untested=untested)
 
     cost = lst.total
+    floor = s.raw.get("min_price_ratio", 0)
+    if floor and cost < resale * floor:
+        return Verdict(False, f"suspiciously cheap (under {floor:.0%} of £{resale:.0f}) – likely accessory or scam")
     if cost > s.max_spend:
         return Verdict(False, "over max spend")
     if cost < s.min_spend:

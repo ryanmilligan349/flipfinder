@@ -48,7 +48,7 @@ def main(argv=None):
             continue
         try:
             items = client.search(t.query, 5, max(t.resale * 3, 50), limit=200, sort="price",
-                                  buying_options="FIXED_PRICE")
+                                  buying_options="FIXED_PRICE", category_ids=s.cat_ids(t))
         except EbayError as e:
             print(f"{t.id}: search failed: {e}")
             continue

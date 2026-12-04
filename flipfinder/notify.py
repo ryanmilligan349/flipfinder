@@ -6,6 +6,8 @@ import os
 from datetime import datetime, timezone
 from typing import Optional
 
+import time
+
 import requests
 
 from .scoring import Listing, Verdict
@@ -79,14 +81,19 @@ class Telegram:
         payload = {"chat_id": self.chat_id, "parse_mode": "HTML"}
         if markup:
             payload["reply_markup"] = markup
-        try:
-            if photo and len(text) <= 1000:
-                r = requests.post(f"{base}/sendPhoto", json={**payload, "photo": photo, "caption": text}, timeout=20)
-                if r.ok:
-                    return True
-            r = requests.post(f"{base}/sendMessage",
-                              json={**payload, "text": text, "disable_web_page_preview": False}, timeout=20)
-            return r.ok
-        except requests.RequestException as ex:
-            print(f"Telegram error: {ex}")
-            return False
+        for attempt in range(3):
+            try:
+                if photo and len(text) <= 1000:
+                    r = requests.post(f"{base}/sendPhoto", json={**payload, "photo": photo, "caption": text}, timeout=20)
+                    if r.ok:
+                        return True
+                r = requests.post(f"{base}/sendMessage",
+                                  json={**payload, "text": text, "disable_web_page_preview": False}, timeout=20)
+                if r.status_code == 429:
+                    time.sleep(int((r.json().get("parameters") or {}).get("retry_after", 3)))
+                    continue
+                return r.ok
+            except requests.RequestException as ex:
+                print(f"Telegram error (attempt {attempt + 1}): {ex}")
+                time.sleep(2 * (attempt + 1))
+        return False
