@@ -27,7 +27,12 @@ Returns accepted: {returns}
 Description (may be truncated):
 \"\"\"{desc}\"\"\"
 
-Check for: wrong model or variant, missing parts (e.g. body only when a lens is expected), faults
+First decide: is this listing the actual {target} itself, or only something that mentions it
+(an accessory, part, case, foam, manual, advert, print, poster, tool, "compatible"/"for" item,
+or a different product)? If it is not the actual item, the verdict MUST be "skip".
+For clothing: it must be MEN'S, genuine, in good or better condition (no stains, holes, heavy wear);
+otherwise "skip".
+Then check for: wrong model or variant, missing parts (e.g. body only when a lens is expected), faults
 hidden in the description, signs of fakes, damage visible in the photo, and anything that makes
 the resale estimate unrealistic. Be brief and practical.
 

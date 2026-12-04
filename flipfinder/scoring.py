@@ -115,6 +115,11 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     acc = s.raw.get("accessory_words")
     if acc and re.search(acc, lst.title, re.I):
         return Verdict(False, "accessory / not the item")
+    rules = (s.raw.get("category_rules") or {}).get(t.category, {})
+    if rules.get("exclude_title") and re.search(rules["exclude_title"], clean, re.I):
+        return Verdict(False, f"{t.category} rule: excluded word")
+    if rules.get("exclude_condition") and re.search(rules["exclude_condition"], lst.condition or "", re.I):
+        return Verdict(False, f"{t.category} rule: condition '{lst.condition}'")
 
     faulty = bool(re.search(s.faulty_words, clean, re.I)) or "parts" in lst.condition.lower()
     if faulty and not t.allow_faulty:
@@ -141,12 +146,13 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     post_out = s.outbound_postage.get(t.size, 5.0)
     net = resale * (1 - s.sell_fee_rate) - s.sell_fee_fixed - post_out
     net_risked = net * (1 - risk)
-    min_profit = s.min_profit
+    min_profit = rules.get("min_profit", s.min_profit)
+    min_roi = rules.get("min_roi", s.min_roi)
 
     if lst.is_auction:
         # recommend a ceiling: the most you can pay and still hit min profit & ROI
         ship = lst.shipping if lst.shipping is not None else 4.0
-        ceiling = min(net_risked - min_profit, net_risked / (1 + s.min_roi)) - ship
+        ceiling = min(net_risked - min_profit, net_risked / (1 + min_roi)) - ship
         ceiling = round(max(0.0, ceiling), 0)
         profit = net_risked - lst.total
         ok = lst.total + 0.01 < ceiling + ship and ceiling + ship <= s.max_spend
@@ -164,7 +170,7 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
         return Verdict(False, "under min spend")
     profit = net_risked - cost
     roi = profit / cost if cost else 0
-    ok = profit >= min_profit and roi >= s.min_roi
+    ok = profit >= min_profit and roi >= min_roi
     return Verdict(ok, "deal" if ok else f"profit £{profit:.0f} / ROI {roi:.0%} too low",
                    profit=round(profit, 2), roi=round(roi, 2), resale_net=round(net, 2),
                    flags=flags, untested=untested)

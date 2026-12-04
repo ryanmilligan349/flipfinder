@@ -61,6 +61,16 @@ def main(argv=None):
             if re.search(s.global_exclude, clean, re.I) or re.search(s.faulty_words, clean, re.I) \
                     or re.search(s.untested_words, clean, re.I) or "parts" in lst.condition.lower():
                 continue
+            acc = s.raw.get("accessory_words")
+            if acc and re.search(acc, lst.title, re.I):
+                continue
+            rules = (s.raw.get("category_rules") or {}).get(t.category, {})
+            if rules.get("exclude_title") and re.search(rules["exclude_title"], clean, re.I):
+                continue
+            if rules.get("exclude_condition") and re.search(rules["exclude_condition"], lst.condition or "", re.I):
+                continue
+            if lst.total < t.resale * pg.get("min_vs_manual", 0.35):
+                continue  # far too cheap to be the real thing (parts, accessories, mislistings)
             totals.append(lst.total)
         entry = {"samples": len(totals), "updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
         if len(totals) >= pg["min_samples"]:
