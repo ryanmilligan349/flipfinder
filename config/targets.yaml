@@ -99,8 +99,8 @@ targets:
 - {id: sonosone, name: "Sonos One / Era 100", category: tech, query: "sonos one speaker", must: 'sonos (one|era ?100)', resale: 90, size: medium, priority: 3}
 
 # ---------------------------------------------------------- COATS & CLOTHING
-- {id: barbourwax, name: "Barbour Bedale / Beaufort wax jacket", category: clothing, query: "barbour bedale beaufort wax jacket", must: 'bedale|beaufort|border|transport', exclude: 'kids|child|girls|boys|liner only|hood only', resale: 110, size: large, priority: 1, fake_risk: true}
-- {id: barbourint, name: "Barbour International wax", category: clothing, query: "barbour international wax jacket", must: 'international', exclude: 'kids|child|liner only|quilted', resale: 90, size: large, priority: 2, fake_risk: true}
+- {id: barbourwax, name: "Barbour Bedale / Beaufort wax jacket", category: clothing, query: "barbour bedale beaufort wax jacket", must: 'bedale|beaufort|border|transport', exclude: 'kids|child|girls|boys|liner only|hood only|^(?!.*\b(jacket|coat)\b).*\bhood\b', resale: 110, size: large, priority: 1, fake_risk: true}
+- {id: barbourint, name: "Barbour International wax", category: clothing, query: "barbour international wax jacket", must: 'international', exclude: 'kids|child|liner only|quilted|^(?!.*\b(jacket|coat)\b).*\bhood\b', resale: 90, size: large, priority: 2, fake_risk: true}
 - {id: patagonia, name: "Patagonia Retro-X / Retro Pile / Torrentshell", category: clothing, query: "patagonia retro x fleece", must: 'retro|torrentshell|nano puff|down sweater', exclude: 'kids|child|baby', resale: 90, size: medium, priority: 2}
 - {id: nuptse, name: "The North Face 1996 Nuptse", category: clothing, query: "north face nuptse 1996", must: 'nuptse', exclude: 'kids|child|boys|girls|gilet|vest|bag|slipper|mule', resale: 130, size: large, priority: 1, fake_risk: true}
 - {id: arcteryx, name: "Arc'teryx Beta / Atom / Gamma", category: clothing, query: "arcteryx jacket", must: "arc.?teryx", exclude: 'kids|cap|hat|beanie|bag|backpack|shoe', resale: 150, size: medium, priority: 1, fake_risk: true}
