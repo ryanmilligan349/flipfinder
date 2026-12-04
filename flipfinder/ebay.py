@@ -23,8 +23,12 @@ class EbayError(RuntimeError):
 class EbayClient:
     def __init__(self, client_id: str, client_secret: str, marketplace: str = "EBAY_GB",
                  postcode: Optional[str] = None, session: Optional[requests.Session] = None):
+        client_id = (client_id or "").strip()
+        client_secret = (client_secret or "").strip()
         if not client_id or not client_secret:
             raise EbayError("EBAY_CLIENT_ID and EBAY_CLIENT_SECRET must be set")
+        if "-SBX-" in client_id:
+            raise EbayError("EBAY_CLIENT_ID is a Sandbox App ID (contains -SBX-); use the Production keyset")
         self.client_id = client_id
         self.client_secret = client_secret
         self.marketplace = marketplace
