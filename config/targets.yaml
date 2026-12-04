@@ -50,7 +50,7 @@ targets:
 - {id: xf35f2, name: "Fujifilm XF 35mm f/2", category: lens, query: "fujifilm xf 35mm f2", must: '35 ?mm.*f ?/?2\b|f2 .*35', exclude: '1\.4|ttartisan|7artisans|viltrox|meike', resale: 172, sold_30d: 35.3, size: small, priority: 1}
 - {id: xf23f2, name: "Fujifilm XF 23mm f/2", category: lens, query: "fujifilm xf 23mm f2", must: '23 ?mm', exclude: '1\.4|ttartisan|7artisans|viltrox|meike|1\.2', resale: 219, sold_30d: 61.0, size: small, priority: 1}
 - {id: xf18_55, name: "Fujifilm XF 18-55mm f/2.8-4", category: lens, query: "fujifilm xf 18-55mm", must: '18-55', exclude: 'xc|hood only', resale: 188, sold_30d: 60.7, size: small, priority: 2}
-- {id: xc15_45, name: "Fujifilm XC 15-45mm", category: lens, query: "fujifilm xc 15-45mm", must: '15-45', resale: 88, sold_30d: 56.3, size: small, priority: 3}
+- {id: xc15_45, name: "Fujifilm XC 15-45mm", category: lens, query: "fujifilm xc 15-45mm", must: '15-45', resale: 60, sold_30d: 56.3, size: small, priority: 3}
 - {id: helios44, name: "Helios 44-2 58mm", category: lens, query: "helios 44-2 58mm", must: 'helios ?44', exclude: 'adapter only', resale: 30, sold_30d: 18.3, size: small, priority: 3}
 - {id: takumar5014, name: "SMC / Super Takumar 50mm f/1.4", category: lens, query: "takumar 50mm 1.4", must: 'takumar', exclude: 'f ?/?1\.8|f ?/?2\b|55mm', resale: 54, sold_30d: 34.3, size: small, priority: 2}
 - {id: zuiko50, name: "Olympus Zuiko 50mm f/1.8", category: lens, query: "zuiko 50mm 1.8", must: 'zuiko', exclude: '1\.4|macro|digital|\bed\b', resale: 27, sold_30d: 111.6, size: small, priority: 3}
