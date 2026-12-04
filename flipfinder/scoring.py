@@ -164,6 +164,9 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     floor = s.raw.get("min_price_ratio", 0)
     if floor and cost < resale * floor:
         return Verdict(False, f"suspiciously cheap (under {floor:.0%} of £{resale:.0f}) – likely accessory or scam")
+    fake_floor = s.raw.get("fake_risk_min_ratio", 0)
+    if t.fake_risk and fake_floor and cost < resale * fake_floor:
+        return Verdict(False, f"too cheap to be genuine (under {fake_floor:.0%} of £{resale:.0f}) – likely fake")
     if cost > s.max_spend:
         return Verdict(False, "over max spend")
     if cost < s.min_spend:

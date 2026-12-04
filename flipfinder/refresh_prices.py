@@ -74,7 +74,8 @@ def main(argv=None):
             totals.append(lst.total)
         entry = {"samples": len(totals), "updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
         if len(totals) >= pg["min_samples"]:
-            market = percentile(totals, pg["percentile"])
+            # asking prices run above what things actually sell for, so discount them
+            market = percentile(totals, pg["percentile"]) * pg.get("ask_to_sold", 1.0)
             market = min(market, t.resale * pg["max_vs_manual"])
             entry.update(market_resale=round(market, 2), median_ask=round(statistics.median(totals), 2),
                          low_ask=round(min(totals), 2))

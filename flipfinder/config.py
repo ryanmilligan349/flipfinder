@@ -29,6 +29,7 @@ class Target:
     fake_risk: bool = False
     allow_faulty: bool = False
     category_ids: Optional[str] = None   # eBay category id(s); overrides settings.category_ids
+    sold_30d: Optional[float] = None     # approx. UK sales per month (from sold listings)
     # filled from the price guide
     market_resale: Optional[float] = None
     market_samples: int = 0
@@ -92,5 +93,8 @@ def load(config_dir: Path = CONFIG_DIR) -> Settings:
                 t.market_resale = float(g["market_resale"])
                 t.market_samples = int(g.get("samples", 0))
 
+    min_sold = raw.get("min_sold_30d")
+    if min_sold:
+        targets = [t for t in targets if t.sold_30d is None or t.sold_30d >= min_sold]
     s = Settings(raw=raw, targets=targets)
     return s

@@ -35,10 +35,12 @@ def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None)
     lines.append(f"<i>{e(t.name)}</i>")
     ship = f"£{lst.shipping:.2f}" if lst.shipping is not None else "postage ?"
     lines.append(f"💷 £{lst.price:.2f} + {ship} = <b>£{lst.total:.2f}</b>")
-    resale_src = f"guide £{t.resale:.0f}"
+    resale_src = f"sold guide £{t.resale:.0f}"
     if t.market_resale:
-        resale_src += f", market £{t.market_resale:.0f}"
+        resale_src += f", live asks → £{t.market_resale:.0f}"
     lines.append(f"📈 Resale ~£{t.expected_resale:.0f} ({resale_src}) → net £{v.resale_net:.0f}")
+    if t.sold_30d:
+        lines.append(f"🔁 Sells ~{t.sold_30d:.0f}/month in the UK")
     if lst.is_auction:
         lines.append(f"🎯 <b>Max bid £{v.max_bid:.0f}</b> (est. profit at current bid £{v.profit:.0f})")
     else:
