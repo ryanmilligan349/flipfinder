@@ -4,557 +4,578 @@
   "market_resale": 150.22,
   "median_ask": 156.18,
   "samples": 182,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "a1": {
   "low_ask": 11.94,
   "market_resale": 144.35,
   "median_ask": 161.6,
   "samples": 162,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "ae1": {
   "low_ask": 32.99,
   "market_resale": 96.39,
   "median_ask": 107.81,
   "samples": 126,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "ae1p": {
   "low_ask": 67.89,
-  "market_resale": 154.0,
+  "market_resale": 153.53,
   "median_ask": 161.6,
-  "samples": 107,
-  "updated": "2026-12-04T09:59+00:00"
+  "samples": 108,
+  "updated": "2026-12-04T10:01+00:00"
  },
  "arcteryx": {
   "low_ask": 17.34,
   "market_resale": 55.65,
   "median_ask": 60.63,
   "samples": 192,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "barbourint": {
   "low_ask": 27.94,
   "market_resale": 50.88,
   "median_ask": 53.97,
   "samples": 174,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "barbourwax": {
   "low_ask": 44.8,
   "market_resale": 114.64,
   "median_ask": 124.01,
   "samples": 14,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "belstaff": {
   "low_ask": 15.0,
   "market_resale": 179.99,
   "median_ask": 205.4,
   "samples": 186,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "bossrc": {
   "low_ask": 8.99,
   "market_resale": 88.93,
   "median_ask": 97.68,
   "samples": 85,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "c35": {
   "low_ask": 7.61,
   "market_resale": 34.72,
   "median_ask": 43.98,
   "samples": 61,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "carhartt": {
   "low_ask": 6.45,
   "market_resale": 29.51,
   "median_ask": 34.0,
   "samples": 193,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "ccdcompact": {
   "low_ask": 4.99,
   "market_resale": 7.55,
   "median_ask": 7.71,
   "samples": 93,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "cpcompany": {
   "low_ask": 11.95,
   "market_resale": 89.94,
   "median_ask": 104.7,
   "samples": 133,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "drmartens": {
   "low_ask": 18.22,
   "market_resale": 55.98,
   "median_ask": 61.28,
   "samples": 199,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "dslite": {
   "low_ask": 4.99,
   "market_resale": 4.99,
   "median_ask": 4.99,
   "samples": 10,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "electro35": {
   "low_ask": 6.0,
   "market_resale": 17.83,
   "median_ask": 27.99,
   "samples": 94,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "f801": {
   "low_ask": 4.99,
   "market_resale": 19.39,
   "median_ask": 24.99,
   "samples": 97,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "fr255": {
   "low_ask": 4.99,
   "market_resale": 5.45,
   "median_ask": 5.6,
   "samples": 27,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "gamecube": {
   "low_ask": 4.99,
   "market_resale": 7.25,
   "median_ask": 7.75,
   "samples": 142,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "gbasp": {
   "low_ask": 4.99,
   "market_resale": 6.49,
   "median_ask": 6.95,
   "samples": 192,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "gbasp101": {
   "samples": 7,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "gbdmg": {
   "low_ask": 4.99,
   "market_resale": 57.85,
   "median_ask": 64.99,
   "samples": 165,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "helios44": {
   "low_ask": 7.59,
   "market_resale": 43.43,
   "median_ask": 45.63,
   "samples": 79,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "hxstomp": {
   "low_ask": 6.99,
   "market_resale": 18.29,
   "median_ask": 42.19,
   "samples": 28,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "ipad9": {
   "low_ask": 4.99,
   "market_resale": 4.99,
   "median_ask": 4.99,
   "samples": 168,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "ipodclassic": {
   "low_ask": 4.99,
   "market_resale": 12.0,
   "median_ask": 13.29,
   "samples": 170,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "ipodvideo": {
   "low_ask": 4.99,
-  "market_resale": 10.8,
+  "market_resale": 10.86,
   "median_ask": 11.98,
-  "samples": 101,
-  "updated": "2026-12-04T10:00+00:00"
+  "samples": 102,
+  "updated": "2026-12-04T10:02+00:00"
  },
  "k1000": {
   "low_ask": 12.24,
   "market_resale": 126.0,
   "median_ask": 169.2,
   "samples": 85,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "kindlepw": {
   "low_ask": 4.99,
   "market_resale": 5.29,
   "median_ask": 5.36,
   "samples": 174,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "kitchenaid": {
   "low_ask": 6.9,
   "market_resale": 23.01,
   "median_ask": 26.34,
   "samples": 174,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "launchpad": {
   "low_ask": 3.93,
   "market_resale": 7.63,
   "median_ask": 8.99,
   "samples": 71,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "lecreuset": {
   "low_ask": 12.12,
   "market_resale": 81.32,
   "median_ask": 110.69,
   "samples": 57,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "mesuper": {
   "low_ask": 4.99,
   "market_resale": 9.24,
   "median_ask": 10.56,
   "samples": 107,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "microfreak": {
   "low_ask": 7.89,
   "market_resale": 19.99,
   "median_ask": 20.99,
   "samples": 28,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "minilogue": {
   "samples": 0,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "mju1": {
   "samples": 6,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "mju2": {
   "low_ask": 6.0,
   "market_resale": 84.54,
   "median_ask": 99.99,
   "samples": 66,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "mx": {
   "low_ask": 12.24,
   "market_resale": 139.82,
   "median_ask": 149.0,
   "samples": 27,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "n3dsxl": {
   "low_ask": 4.99,
   "market_resale": 5.99,
   "median_ask": 5.99,
   "samples": 41,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "nikonfe": {
   "low_ask": 9.24,
   "market_resale": 182.0,
   "median_ask": 206.05,
   "samples": 16,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "nikonfm": {
   "low_ask": 129.9,
   "market_resale": 196.0,
   "median_ask": 242.45,
   "samples": 23,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "nuptse": {
   "low_ask": 17.15,
   "market_resale": 66.44,
   "median_ask": 71.24,
   "samples": 134,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "olyaf1": {
   "low_ask": 6.27,
   "market_resale": 78.37,
   "median_ask": 83.99,
   "samples": 62,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
+ },
+ "om1": {
+  "low_ask": 12.24,
+  "market_resale": 119.0,
+  "median_ask": 142.85,
+  "samples": 86,
+  "updated": "2026-12-04T10:01+00:00"
+ },
+ "om10": {
+  "low_ask": 22.54,
+  "market_resale": 73.58,
+  "median_ask": 78.37,
+  "samples": 159,
+  "updated": "2026-12-04T10:01+00:00"
+ },
+ "om2n": {
+  "low_ask": 47.99,
+  "market_resale": 154.0,
+  "median_ask": 185.34,
+  "samples": 66,
+  "updated": "2026-12-04T10:01+00:00"
  },
  "op1field": {
   "low_ask": 5.77,
   "market_resale": 7.54,
   "median_ask": 9.5,
   "samples": 9,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "os35sp": {
   "low_ask": 28.57,
   "market_resale": 183.2,
   "median_ask": 202.0,
   "samples": 10,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "patagonia": {
   "low_ask": 13.94,
   "market_resale": 44.99,
   "median_ask": 47.5,
   "samples": 95,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "penee": {
   "low_ask": 4.99,
   "market_resale": 48.52,
   "median_ask": 57.81,
   "samples": 52,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "psp": {
   "low_ask": 4.99,
   "market_resale": 5.98,
   "median_ask": 5.99,
   "samples": 192,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "psvita": {
   "low_ask": 4.99,
   "market_resale": 8.24,
   "median_ask": 8.72,
   "samples": 197,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "push2": {
   "low_ask": 6.99,
   "market_resale": 19.99,
   "median_ask": 25.98,
   "samples": 30,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "qc35": {
   "low_ask": 4.99,
   "market_resale": 5.99,
   "median_ask": 6.0,
   "samples": 77,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "rab": {
   "low_ask": 25.48,
   "market_resale": 50.44,
   "median_ask": 54.0,
   "samples": 123,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "ricohgr2": {
   "low_ask": 5.99,
   "market_resale": 16.98,
   "median_ask": 23.45,
   "samples": 34,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "rx100": {
   "low_ask": 4.99,
   "market_resale": 8.98,
   "median_ask": 9.95,
   "samples": 53,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "scarlett2i2": {
   "low_ask": 6.92,
   "market_resale": 49.37,
   "median_ask": 87.56,
   "samples": 108,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "sm58": {
   "low_ask": 5.29,
   "market_resale": 9.99,
   "median_ask": 10.76,
   "samples": 191,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "sm7b": {
   "low_ask": 9.89,
   "market_resale": 69.09,
   "median_ask": 137.7,
   "samples": 124,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "snes": {
   "low_ask": 4.99,
   "market_resale": 7.89,
   "median_ask": 7.99,
   "samples": 143,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "sonosone": {
   "low_ask": 6.99,
   "market_resale": 22.49,
   "median_ask": 31.42,
   "samples": 133,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "spotmatic": {
   "low_ask": 39.99,
   "market_resale": 79.23,
   "median_ask": 91.5,
   "samples": 54,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "steamdeck": {
   "low_ask": 4.99,
   "market_resale": 7.99,
   "median_ask": 8.69,
   "samples": 167,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "stoneisland": {
   "low_ask": 7.9,
   "market_resale": 50.21,
   "median_ask": 55.49,
   "samples": 77,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "strymon": {
   "low_ask": 6.99,
   "market_resale": 8.99,
   "median_ask": 8.99,
   "samples": 194,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "sureshot": {
   "low_ask": 5.99,
   "market_resale": 71.23,
   "median_ask": 78.75,
   "samples": 32,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "switchlite": {
   "low_ask": 10.53,
   "market_resale": 97.68,
   "median_ask": 103.08,
   "samples": 172,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "switcholed": {
   "low_ask": 4.99,
   "market_resale": 7.3,
   "median_ask": 7.7,
   "samples": 194,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "takumar5014": {
   "low_ask": 16.98,
   "market_resale": 103.53,
   "median_ask": 120.0,
   "samples": 45,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "trip35": {
   "low_ask": 16.36,
   "market_resale": 55.22,
   "median_ask": 60.84,
   "samples": 113,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "volca": {
   "low_ask": 7.89,
   "market_resale": 30.58,
   "median_ask": 35.84,
   "samples": 193,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "x100": {
   "low_ask": 5.79,
   "market_resale": 9.95,
-  "median_ask": 10.49,
-  "samples": 49,
-  "updated": "2026-12-04T09:59+00:00"
+  "median_ask": 10.74,
+  "samples": 50,
+  "updated": "2026-12-04T10:02+00:00"
  },
  "x700": {
   "low_ask": 12.24,
   "market_resale": 112.0,
   "median_ask": 135.98,
   "samples": 49,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "xa": {
   "low_ask": 8.99,
   "market_resale": 128.48,
   "median_ask": 131.24,
   "samples": 16,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "xa2": {
   "low_ask": 5.95,
   "market_resale": 64.0,
   "median_ask": 73.5,
   "samples": 139,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:01+00:00"
  },
  "xc15_45": {
   "low_ask": 8.78,
   "market_resale": 18.6,
   "median_ask": 59.39,
   "samples": 26,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "xe2": {
   "low_ask": 5.99,
   "market_resale": 14.95,
   "median_ask": 15.99,
   "samples": 103,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "xf18_55": {
   "low_ask": 7.52,
-  "market_resale": 58.12,
-  "median_ask": 204.1,
-  "samples": 69,
-  "updated": "2026-12-04T09:59+00:00"
+  "market_resale": 98.56,
+  "median_ask": 204.55,
+  "samples": 70,
+  "updated": "2026-12-04T10:02+00:00"
  },
  "xf23f2": {
   "low_ask": 6.0,
   "market_resale": 57.28,
   "median_ask": 214.0,
   "samples": 85,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "xf35f2": {
   "low_ask": 6.95,
   "market_resale": 227.08,
   "median_ask": 236.7,
   "samples": 77,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "xm4": {
   "low_ask": 4.99,
   "market_resale": 9.99,
   "median_ask": 10.65,
   "samples": 149,
-  "updated": "2026-12-04T10:00+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "xt20": {
   "low_ask": 5.99,
   "market_resale": 6.97,
   "median_ask": 7.13,
   "samples": 44,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  },
  "zuiko50": {
   "low_ask": 5.4,
   "market_resale": 35.28,
   "median_ask": 40.04,
   "samples": 71,
-  "updated": "2026-12-04T09:59+00:00"
+  "updated": "2026-12-04T10:02+00:00"
  }
 }
