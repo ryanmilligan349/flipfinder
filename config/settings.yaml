@@ -86,6 +86,13 @@ accessory_words: '(\badvert(isement)?s?\b|\bads?\b|magazine|brochure|leaflet|cat
 # accessories, mislisted items or scams, so they're skipped.
 min_price_ratio: 0.18
 
+# Brands that get faked (fake_risk: true): anything under this share of the realistic
+# resale price is almost always a fake, so it's skipped
+fake_risk_min_ratio: 0.45
+
+# Skip targets that sell fewer than this many a month in the UK (slow to flip)
+min_sold_30d: 10
+
 # Never send more than this many alerts in one run (stops floods after config changes)
 max_alerts_per_run: 8
 
@@ -117,10 +124,12 @@ ai_vetting:
 price_guide:
   # Uses live UK Buy It Now asks for working items. The 40th percentile of asks
   # is a reasonable stand-in for typical sold prices.
-  percentile: 0.40
+  percentile: 0.35
+  # Asking prices are higher than sold prices; scale them down to estimate a quick sale
+  ask_to_sold: 0.85
   min_samples: 8
   # Never trust the market figure above this multiple of your manual estimate
-  max_vs_manual: 1.4
+  max_vs_manual: 1.0   # never trust live asks above the sold-listing guide
   # Ignore listings priced under this share of your manual estimate when working out
   # market prices (they're accessories, parts or mislistings)
   min_vs_manual: 0.35

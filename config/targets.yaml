@@ -15,144 +15,135 @@
 # Starting prices are conservative estimates from late 2026. Check the first few
 # alerts against eBay's sold listings and adjust anything that looks off.
 
+# Resale figures were recalibrated on 4 Dec 2026 from 90 days of UK eBay SOLD listings
+# (the lower-quarter sold price: what it reliably sells for, quickly).
+# sold_30d = roughly how many working examples sell per month in the UK. Targets selling
+# fewer than settings.min_sold_30d a month are skipped. Removed for selling too slowly or too
+# cheaply to flip: beamsplus, berghaus, boss500, carhartt, digitakt, f801, gramicci, modelcycles, nikonfe, nikonfm, patagonia, ricohgr2, rx100, xe2
 targets:
 
 # ---------------------------------------------------------------- FILM CAMERAS
-- {id: om2n, name: "Olympus OM-2N / OM-2 + 50mm", category: film, query: "olympus om-2 50mm", must: 'om[- ]?2\b|om[- ]?2 ?n', exclude: 'om[- ]?2000|spot|program|om-?20\b|lens only|body cap', resale: 110, size: medium, priority: 1}
-- {id: om1, name: "Olympus OM-1 / OM-1N + 50mm", category: film, query: "olympus om-1 50mm", must: 'om[- ]?1(?![0-9])', exclude: 'om-?d|e-?m1|om[- ]?10|lens only', resale: 85, size: medium, priority: 1}
-- {id: om10, name: "Olympus OM10 + 50mm", category: film, query: "olympus om10 50mm", must: 'om[- ]?10\b', resale: 55, size: medium, priority: 3}
-- {id: xa, name: "Olympus XA (original)", category: film, query: "olympus xa rangefinder", must: '\bxa\b(?! ?[1-4])', exclude: 'xa ?[1-4]|flash only|a11 only', resale: 100, size: small, priority: 1}
-- {id: xa2, name: "Olympus XA2", category: film, query: "olympus xa2", must: 'xa ?2', exclude: 'flash only', resale: 60, size: small, priority: 3}
-- {id: trip35, name: "Olympus Trip 35", category: film, query: "olympus trip 35", must: 'trip ?35', exclude: '\baf\b|md|trip 35 af|xb|super ?trip', resale: 45, size: small, priority: 2}
-- {id: mju2, name: "Olympus mju-II / Stylus Epic", category: film, query: "olympus mju ii", must: '(mju|µ)[- ]?(ii|2)\b|stylus epic', exclude: 'zoom|case only|digital', resale: 220, size: small, priority: 1, fake_risk: false}
-- {id: mju1, name: "Olympus mju-I (original)", category: film, query: "olympus mju 35mm", must: '(mju|µ)[- ]?(i|1)?\b', exclude: '\bii\b|mju[- ]?2|zoom|digital|\b\d{3}\b|mini|dlx|\bix\b', resale: 90, size: small, priority: 2}
-- {id: olyaf1, name: "Olympus AF-1 / Infinity", category: film, query: "olympus af-1 35mm", must: 'af-?1\b', exclude: 'zoom|super|twin|mini', resale: 60, size: small, priority: 3}
-- {id: os35sp, name: "Olympus 35 SP", category: film, query: "olympus 35 sp", must: '35 ?sp\b', resale: 150, size: small, priority: 2}
-- {id: mx, name: "Pentax MX + 50mm", category: film, query: "pentax mx 50mm", must: 'pentax mx\b', resale: 110, size: medium, priority: 1}
-- {id: mesuper, name: "Pentax ME Super + 50mm", category: film, query: "pentax me super", must: 'me ?super', resale: 75, size: medium, priority: 3}
-- {id: k1000, name: "Pentax K1000 + 50mm", category: film, query: "pentax k1000 50mm", must: 'k1000', resale: 90, size: medium, priority: 2}
-- {id: spotmatic, name: "Pentax Spotmatic + Takumar", category: film, query: "pentax spotmatic takumar", must: 'spotmatic', resale: 70, size: medium, priority: 3}
-- {id: ae1p, name: "Canon AE-1 Program + 50mm", category: film, query: "canon ae-1 program 50mm", must: 'ae-?1 ?program', exclude: 'grip|winder only', resale: 110, size: medium, priority: 1}
-- {id: ae1, name: "Canon AE-1 + 50mm", category: film, query: "canon ae-1 50mm", must: 'ae-?1(?! ?p)', exclude: 'program|winder only', resale: 90, size: medium, priority: 2}
-- {id: a1, name: "Canon A-1", category: film, query: "canon a-1 slr", must: 'canon a-?1\b', exclude: 'ae-?1|sony|alpha', resale: 130, size: medium, priority: 3}
-- {id: sureshot, name: "Canon Sure Shot AF35M / AF35M II", category: film, query: "canon sure shot af35m", must: 'af35m|autoboy(?! ?\d{2,})|sure ?shot(?! ?(zoom|\d|af-|ex|bf|max|owl|del|classic|supreme|tele|mega|ace|z|a1|wp|joy|twin))', resale: 70, size: small, priority: 2}
-- {id: nikonfe, name: "Nikon FE + 50mm", category: film, query: "nikon fe 50mm", must: 'nikon fe\b(?!2|10)', resale: 130, size: medium, priority: 1}
-- {id: nikonfm, name: "Nikon FM + lens", category: film, query: "nikon fm 50mm", must: 'nikon fm\b(?!2|10)', resale: 140, size: medium, priority: 2}
-- {id: f801, name: "Nikon F-801 / F-801s body", category: film, query: "nikon f-801", must: 'f-?801', resale: 45, size: medium, priority: 3}
-- {id: x700, name: "Minolta X-700 + 50mm", category: film, query: "minolta x-700 50mm", must: 'x-?700', resale: 80, size: medium, priority: 2}
-- {id: c35, name: "Konica C35", category: film, query: "konica c35", must: 'c ?35\b', exclude: '\b(af|ef|mf)\b|flash only', resale: 50, size: small, priority: 3}
-- {id: electro35, name: "Yashica Electro 35", category: film, query: "yashica electro 35", must: 'electro ?35', resale: 70, size: medium, priority: 3}
-- {id: penee, name: "Olympus Pen EE / EE-S / EE-3", category: film, query: "olympus pen ee", must: 'pen ?ee', resale: 60, size: small, priority: 3}
+- {id: om2n, name: "Olympus OM-2N / OM-2 + 50mm", category: film, query: "olympus om-2 50mm", must: 'om[- ]?2\b|om[- ]?2 ?n', exclude: 'om[- ]?2000|spot|program|om-?20\b|lens only|body cap', resale: 87, sold_30d: 31.0, size: medium, priority: 1}
+- {id: om1, name: "Olympus OM-1 / OM-1N + 50mm", category: film, query: "olympus om-1 50mm", must: 'om[- ]?1(?![0-9])', exclude: 'om-?d|e-?m1|om[- ]?10|lens only', resale: 64, sold_30d: 48.7, size: medium, priority: 1}
+- {id: om10, name: "Olympus OM10 + 50mm", category: film, query: "olympus om10 50mm", must: 'om[- ]?10\b', resale: 40, sold_30d: 29.1, size: medium, priority: 3}
+- {id: xa, name: "Olympus XA (original)", category: film, query: "olympus xa rangefinder", must: '\bxa\b(?! ?[1-4])', exclude: 'xa ?[1-4]|flash only|a11 only', resale: 77, sold_30d: 13.3, size: small, priority: 1}
+- {id: xa2, name: "Olympus XA2", category: film, query: "olympus xa2", must: 'xa ?2', exclude: 'flash only', resale: 42, sold_30d: 11.6, size: small, priority: 3}
+- {id: trip35, name: "Olympus Trip 35", category: film, query: "olympus trip 35", must: 'trip ?35', exclude: '\baf\b|md|trip 35 af|xb|super ?trip', resale: 40, sold_30d: 18.5, size: small, priority: 2}
+- {id: mju2, name: "Olympus mju-II / Stylus Epic", category: film, query: "olympus mju ii", must: '(mju|µ)[- ]?(ii|2)\b|stylus epic', exclude: 'zoom|case only|digital', resale: 189, sold_30d: 36.1, size: small, priority: 1, fake_risk: false}
+- {id: mju1, name: "Olympus mju-I (original)", category: film, query: "olympus mju 35mm", must: '(mju|µ)[- ]?(i|1)?\b', exclude: '\bii\b|mju[- ]?2|zoom|digital|\b\d{3}\b|mini|dlx|\bix\b', resale: 70, sold_30d: 73.5, size: small, priority: 2}
+- {id: olyaf1, name: "Olympus AF-1 / Infinity", category: film, query: "olympus af-1 35mm", must: 'af-?1\b', exclude: 'zoom|super|twin|mini', resale: 40, sold_30d: 41.3, size: small, priority: 3}
+- {id: os35sp, name: "Olympus 35 SP", category: film, query: "olympus 35 sp", must: '35 ?sp\b', resale: 126, sold_30d: 15.4, size: small, priority: 2}
+- {id: mx, name: "Pentax MX + 50mm", category: film, query: "pentax mx 50mm", must: 'pentax mx\b', resale: 84, sold_30d: 21.7, size: medium, priority: 1}
+- {id: mesuper, name: "Pentax ME Super + 50mm", category: film, query: "pentax me super", must: 'me ?super', resale: 43, sold_30d: 11.9, size: medium, priority: 3}
+- {id: k1000, name: "Pentax K1000 + 50mm", category: film, query: "pentax k1000 50mm", must: 'k1000', resale: 68, sold_30d: 46.3, size: medium, priority: 2}
+- {id: spotmatic, name: "Pentax Spotmatic + Takumar", category: film, query: "pentax spotmatic takumar", must: 'spotmatic', resale: 48, sold_30d: 26.7, size: medium, priority: 3}
+- {id: ae1p, name: "Canon AE-1 Program + 50mm", category: film, query: "canon ae-1 program 50mm", must: 'ae-?1 ?program', exclude: 'grip|winder only', resale: 90, sold_30d: 54.0, size: medium, priority: 1}
+- {id: ae1, name: "Canon AE-1 + 50mm", category: film, query: "canon ae-1 50mm", must: 'ae-?1(?! ?p)', exclude: 'program|winder only', resale: 65, sold_30d: 67.5, size: medium, priority: 2}
+- {id: a1, name: "Canon A-1", category: film, query: "canon a-1 slr", must: 'canon a-?1\b', exclude: 'ae-?1|sony|alpha', resale: 74, sold_30d: 56.9, size: medium, priority: 3}
+- {id: sureshot, name: "Canon Sure Shot AF35M / AF35M II", category: film, query: "canon sure shot af35m", must: 'af35m|autoboy(?! ?\d{2,})|sure ?shot(?! ?(zoom|\d|af-|ex|bf|max|owl|del|classic|supreme|tele|mega|ace|z|a1|wp|joy|twin))', resale: 50, sold_30d: 35.0, size: small, priority: 2}
+- {id: x700, name: "Minolta X-700 + 50mm", category: film, query: "minolta x-700 50mm", must: 'x-?700', resale: 63, sold_30d: 16.7, size: medium, priority: 2}
+- {id: c35, name: "Konica C35", category: film, query: "konica c35", must: 'c ?35\b', exclude: '\b(af|ef|mf)\b|flash only', resale: 30, sold_30d: 16.7, size: small, priority: 3}
+- {id: electro35, name: "Yashica Electro 35", category: film, query: "yashica electro 35", must: 'electro ?35', resale: 45, sold_30d: 31.7, size: medium, priority: 3}
+- {id: penee, name: "Olympus Pen EE / EE-S / EE-3", category: film, query: "olympus pen ee", must: 'pen ?ee', resale: 32, sold_30d: 17.0, size: small, priority: 3}
 
 # -------------------------------------------------------- LENSES & DIGITAL
-- {id: xf35f2, name: "Fujifilm XF 35mm f/2", category: lens, query: "fujifilm xf 35mm f2", must: '35 ?mm.*f ?/?2\b|f2 .*35', exclude: '1\.4|ttartisan|7artisans|viltrox|meike', resale: 170, size: small, priority: 1}
-- {id: xf23f2, name: "Fujifilm XF 23mm f/2", category: lens, query: "fujifilm xf 23mm f2", must: '23 ?mm', exclude: '1\.4|ttartisan|7artisans|viltrox|meike|1\.2', resale: 230, size: small, priority: 1}
-- {id: xf18_55, name: "Fujifilm XF 18-55mm f/2.8-4", category: lens, query: "fujifilm xf 18-55mm", must: '18-55', exclude: 'xc|hood only', resale: 190, size: small, priority: 2}
-- {id: xc15_45, name: "Fujifilm XC 15-45mm", category: lens, query: "fujifilm xc 15-45mm", must: '15-45', resale: 80, size: small, priority: 3}
-- {id: helios44, name: "Helios 44-2 58mm", category: lens, query: "helios 44-2 58mm", must: 'helios ?44', exclude: 'adapter only', resale: 35, size: small, priority: 3}
-- {id: takumar5014, name: "SMC / Super Takumar 50mm f/1.4", category: lens, query: "takumar 50mm 1.4", must: 'takumar', exclude: 'f ?/?1\.8|f ?/?2\b|55mm', resale: 90, size: small, priority: 2}
-- {id: zuiko50, name: "Olympus Zuiko 50mm f/1.8", category: lens, query: "zuiko 50mm 1.8", must: 'zuiko', exclude: '1\.4|macro|digital|\bed\b', resale: 35, size: small, priority: 3}
-- {id: ricohgr2, name: "Ricoh GR II", category: digital, query: "ricoh gr ii", must: 'gr ?ii\b|gr2\b', exclude: 'iii|gr3|case only', resale: 380, size: small, priority: 1}
-- {id: rx100, name: "Sony RX100 (I/II/III)", category: digital, query: "sony rx100", must: 'rx ?100', exclude: 'iv|v\b|va|vi|vii|m4|m5|m6|m7|case|battery|grip', resale: 170, size: small, priority: 2}
-- {id: x100, name: "Fujifilm X100 / X100S / X100T", category: digital, query: "fujifilm x100", must: 'x100(s|t)?\b', exclude: 'x100f|x100v|x100vi|case only|lens hood|conversion', resale: 380, size: small, priority: 1}
-- {id: xe2, name: "Fujifilm X-E2 / X-E2S body", category: digital, query: "fujifilm x-e2", must: 'x-?e2', resale: 220, size: small, priority: 2}
-- {id: xt20, name: "Fujifilm X-T20 body", category: digital, query: "fujifilm x-t20", must: 'x-?t20\b', resale: 280, size: small, priority: 2}
-- {id: ccdcompact, name: "Y2K CCD digicam (Canon IXUS / Powershot)", category: digital, query: "canon ixus digital camera", must: 'ixus', exclude: 'charger only|battery only|case', resale: 45, size: small, priority: 3}
+- {id: xf35f2, name: "Fujifilm XF 35mm f/2", category: lens, query: "fujifilm xf 35mm f2", must: '35 ?mm.*f ?/?2\b|f2 .*35', exclude: '1\.4|ttartisan|7artisans|viltrox|meike', resale: 172, sold_30d: 35.3, size: small, priority: 1}
+- {id: xf23f2, name: "Fujifilm XF 23mm f/2", category: lens, query: "fujifilm xf 23mm f2", must: '23 ?mm', exclude: '1\.4|ttartisan|7artisans|viltrox|meike|1\.2', resale: 219, sold_30d: 61.0, size: small, priority: 1}
+- {id: xf18_55, name: "Fujifilm XF 18-55mm f/2.8-4", category: lens, query: "fujifilm xf 18-55mm", must: '18-55', exclude: 'xc|hood only', resale: 188, sold_30d: 60.7, size: small, priority: 2}
+- {id: xc15_45, name: "Fujifilm XC 15-45mm", category: lens, query: "fujifilm xc 15-45mm", must: '15-45', resale: 88, sold_30d: 56.3, size: small, priority: 3}
+- {id: helios44, name: "Helios 44-2 58mm", category: lens, query: "helios 44-2 58mm", must: 'helios ?44', exclude: 'adapter only', resale: 30, sold_30d: 18.3, size: small, priority: 3}
+- {id: takumar5014, name: "SMC / Super Takumar 50mm f/1.4", category: lens, query: "takumar 50mm 1.4", must: 'takumar', exclude: 'f ?/?1\.8|f ?/?2\b|55mm', resale: 54, sold_30d: 34.3, size: small, priority: 2}
+- {id: zuiko50, name: "Olympus Zuiko 50mm f/1.8", category: lens, query: "zuiko 50mm 1.8", must: 'zuiko', exclude: '1\.4|macro|digital|\bed\b', resale: 27, sold_30d: 111.6, size: small, priority: 3}
+- {id: x100, name: "Fujifilm X100 / X100S / X100T", category: digital, query: "fujifilm x100", must: 'x100(s|t)?\b', exclude: 'x100f|x100v|x100vi|case only|lens hood|conversion', resale: 317, sold_30d: 53.0, size: small, priority: 1}
+- {id: xt20, name: "Fujifilm X-T20 body", category: digital, query: "fujifilm x-t20", must: 'x-?t20\b', resale: 210, size: small, priority: 2}
+- {id: ccdcompact, name: "Y2K CCD digicam (Canon IXUS / Powershot)", category: digital, query: "canon ixus digital camera", must: 'ixus', exclude: 'charger only|battery only|case', resale: 50, sold_30d: 198.7, size: small, priority: 3}
 
 # ------------------------------------------------------------------ MUSIC GEAR
 # Synths & grooveboxes (searched in Synthesisers & Sound Modules)
-- {id: volca, name: "Korg Volca (Beats/Bass/Keys/FM/Sample)", category: synth, query: "korg volca", must: 'volca', exclude: 'case only|psu only|power supply only', resale: 75, size: small, priority: 2}
-- {id: microfreak, name: "Arturia MicroFreak", category: synth, query: "arturia microfreak", must: 'microfreak', resale: 200, size: medium, priority: 2}
-- {id: minilogue, name: "Korg Minilogue (original/XD)", category: synth, query: "korg minilogue", must: 'minilogue', exclude: 'case only', resale: 280, size: large, priority: 2}
-- {id: modelcycles, name: "Elektron Model:Cycles / Model:Samples", category: synth, query: "elektron model cycles", must: 'model ?: ?(cycles|samples)', resale: 220, size: medium, priority: 2}
-- {id: digitakt, name: "Elektron Digitakt", category: synth, query: "elektron digitakt", must: 'digitakt', exclude: '\bii\b|digitakt 2', resale: 420, size: medium, priority: 1}
-- {id: sp404, name: "Roland SP-404 MkII / SX", category: music, query: "roland sp-404", must: 'sp-?404', resale: 280, size: medium, priority: 1}
+- {id: volca, name: "Korg Volca (Beats/Bass/Keys/FM/Sample)", category: synth, query: "korg volca", must: 'volca', exclude: 'case only|psu only|power supply only', resale: 63, sold_30d: 30.9, size: small, priority: 2}
+- {id: microfreak, name: "Arturia MicroFreak", category: synth, query: "arturia microfreak", must: 'microfreak', resale: 150, size: medium, priority: 2}
+- {id: minilogue, name: "Korg Minilogue (original/XD)", category: synth, query: "korg minilogue", must: 'minilogue', exclude: 'case only', resale: 282, sold_30d: 23.7, size: large, priority: 2}
+- {id: sp404, name: "Roland SP-404 MkII / SX", category: music, query: "roland sp-404", must: 'sp-?404', resale: 240, sold_30d: 27.0, size: medium, priority: 1}
 # Studio & DJ
-- {id: scarlett2i2, name: "Focusrite Scarlett 2i2 (3rd/4th gen)", category: music, query: "focusrite scarlett 2i2", must: '2i2', exclude: '1st|first gen|2nd gen', resale: 80, size: small, priority: 2}
-- {id: sm7b, name: "Shure SM7B", category: music, query: "shure sm7b microphone", must: 'sm7b', resale: 250, size: medium, priority: 1, fake_risk: true}
-- {id: sm58, name: "Shure SM58", category: music, query: "shure sm58 microphone", must: 'sm58', exclude: 'clip only|grille only', resale: 60, size: small, priority: 3, fake_risk: true}
-- {id: push2, name: "Ableton Push 2", category: music, query: "ableton push 2", must: 'push ?2', resale: 330, size: large, priority: 1}
+- {id: scarlett2i2, name: "Focusrite Scarlett 2i2 (3rd/4th gen)", category: music, query: "focusrite scarlett 2i2", must: '2i2', exclude: '1st|first gen|2nd gen', resale: 67, sold_30d: 27.9, size: small, priority: 2}
+- {id: sm7b, name: "Shure SM7B", category: music, query: "shure sm7b microphone", must: 'sm7b', resale: 115, sold_30d: 38.0, size: medium, priority: 1, fake_risk: true}
+- {id: sm58, name: "Shure SM58", category: music, query: "shure sm58 microphone", must: 'sm58', exclude: 'clip only|grille only', resale: 38, sold_30d: 29.5, size: small, priority: 3, fake_risk: true}
+- {id: push2, name: "Ableton Push 2", category: music, query: "ableton push 2", must: 'push ?2', resale: 226, sold_30d: 23.3, size: large, priority: 1}
 # Pedals
-- {id: bossrc, name: "Boss RC looper (RC-1/RC-3/RC-30/RC-5)", category: music, query: "boss rc looper pedal", must: '\brc-?(1|3|5|30)\b', resale: 70, size: small, priority: 3}
-- {id: strymon, name: "Strymon pedal", category: music, query: "strymon pedal", must: 'strymon', exclude: 'power supply only|ojai|zuma', resale: 200, size: small, priority: 2}
-- {id: hxstomp, name: "Line 6 HX Stomp", category: music, query: "line 6 hx stomp", must: 'hx ?stomp', exclude: 'xl', resale: 420, size: medium, priority: 1}
-- {id: chasebliss, name: "Chase Bliss pedal", category: music, query: "chase bliss pedal", must: 'chase bliss', resale: 280, size: small, priority: 2}
-- {id: boss500, name: "Boss DD-500 / RV-500 / MD-500", category: music, query: "boss dd-500 rv-500 md-500", must: '\b(dd|rv|md)-?500\b', resale: 220, size: small, priority: 2}
+- {id: bossrc, name: "Boss RC looper (RC-1/RC-3/RC-30/RC-5)", category: music, query: "boss rc looper pedal", must: '\brc-?(1|3|5|30)\b', resale: 60, sold_30d: 141.6, size: small, priority: 3}
+- {id: strymon, name: "Strymon pedal", category: music, query: "strymon pedal", must: 'strymon', exclude: 'power supply only|ojai|zuma', resale: 190, sold_30d: 157.7, size: small, priority: 2}
+- {id: hxstomp, name: "Line 6 HX Stomp", category: music, query: "line 6 hx stomp", must: 'hx ?stomp', exclude: 'xl', resale: 309, sold_30d: 25.3, size: medium, priority: 1}
+- {id: chasebliss, name: "Chase Bliss pedal", category: music, query: "chase bliss pedal", must: 'chase bliss', resale: 295, sold_30d: 34.0, size: small, priority: 2}
 # Guitars (searched in Guitars & Basses)
-- {id: squiercv, name: "Squier Classic Vibe (Strat/Tele/Jazzmaster)", category: guitar, query: "squier classic vibe", must: '^(?=.*squier).*(classic vibe|\bcv\b)', exclude: 'bass|p ?bass|j ?bass|precision', resale: 260, size: xl, priority: 1}
-- {id: fenderstrat, name: "Fender Player / Mexican Stratocaster", category: guitar, query: "fender player stratocaster", must: '^(?=.*fender)(?!.*squier).*(strat)', exclude: 'bass|plus top|hss plus|neck|body', resale: 450, size: xl, priority: 1}
-- {id: fendertele, name: "Fender Player / Mexican Telecaster", category: guitar, query: "fender player telecaster", must: '^(?=.*fender)(?!.*squier).*(tele)', exclude: 'bass|neck|body', resale: 450, size: xl, priority: 1}
-- {id: epiphonelp, name: "Epiphone Les Paul Standard", category: guitar, query: "epiphone les paul standard", must: '^(?=.*epiphone).*les paul', exclude: 'special|junior|studio|express|\b100\b|bass|slash|kids', resale: 300, size: xl, priority: 2}
-- {id: pacifica, name: "Yamaha Pacifica (112/212/612)", category: guitar, query: "yamaha pacifica", must: 'pacifica', resale: 150, size: xl, priority: 3}
-- {id: gsmini, name: "Taylor GS Mini", category: guitar, query: "taylor gs mini", must: '^(?=.*taylor).*gs ?mini', exclude: 'bass', resale: 380, size: xl, priority: 1}
+- {id: squiercv, name: "Squier Classic Vibe (Strat/Tele/Jazzmaster)", category: guitar, query: "squier classic vibe", must: '^(?=.*squier).*(classic vibe|\bcv\b)', exclude: 'bass|p ?bass|j ?bass|precision', resale: 240, sold_30d: 13.5, size: xl, priority: 1}
+- {id: fenderstrat, name: "Fender Player / Mexican Stratocaster", category: guitar, query: "fender player stratocaster", must: '^(?=.*fender)(?!.*squier).*(strat)', exclude: 'bass|plus top|hss plus|neck|body', resale: 415, sold_30d: 42.7, size: xl, priority: 1}
+- {id: fendertele, name: "Fender Player / Mexican Telecaster", category: guitar, query: "fender player telecaster", must: '^(?=.*fender)(?!.*squier).*(tele)', exclude: 'bass|neck|body', resale: 415, sold_30d: 46.3, size: xl, priority: 1}
+- {id: epiphonelp, name: "Epiphone Les Paul Standard", category: guitar, query: "epiphone les paul standard", must: '^(?=.*epiphone).*les paul', exclude: 'special|junior|studio|express|\b100\b|bass|slash|kids', resale: 261, sold_30d: 61.5, size: xl, priority: 2}
+- {id: pacifica, name: "Yamaha Pacifica (112/212/612)", category: guitar, query: "yamaha pacifica", must: 'pacifica', resale: 89, sold_30d: 84.1, size: xl, priority: 3}
+- {id: gsmini, name: "Taylor GS Mini", category: guitar, query: "taylor gs mini", must: '^(?=.*taylor).*gs ?mini', exclude: 'bass', resale: 384, sold_30d: 21.7, size: xl, priority: 1}
 # Amps (searched in Guitar Amplifiers)
-- {id: bluesjr, name: "Fender Blues Junior", category: amp, query: "fender blues junior", must: 'blues ?jr|blues junior', resale: 330, size: xl, priority: 1}
-- {id: hotrod, name: "Fender Hot Rod Deluxe / Deville", category: amp, query: "fender hot rod deluxe", must: 'hot ?rod (deluxe|deville)', resale: 450, size: xl, priority: 2}
-- {id: vox15, name: "Vox AC15", category: amp, query: "vox ac15", must: 'ac ?15', resale: 420, size: xl, priority: 1}
-- {id: katana, name: "Boss Katana 50/100", category: amp, query: "boss katana amp", must: 'katana', exclude: 'mini|air|\bgo\b|ga-?fc|head\b', resale: 170, size: xl, priority: 2}
-- {id: dsl, name: "Marshall DSL20 / DSL40", category: amp, query: "marshall dsl", must: 'dsl ?(20|40|15|5)', resale: 260, size: xl, priority: 2}
-- {id: thr, name: "Yamaha THR10 / THR30II", category: amp, query: "yamaha thr", must: 'thr ?(5|10|30)', resale: 170, size: medium, priority: 2}
-- {id: tinyterror, name: "Orange Tiny Terror / Rocker 15", category: amp, query: "orange tiny terror", must: 'tiny terror|rocker ?15', resale: 240, size: large, priority: 3}
+- {id: bluesjr, name: "Fender Blues Junior", category: amp, query: "fender blues junior", must: 'blues ?jr|blues junior', resale: 248, size: xl, priority: 1}
+- {id: hotrod, name: "Fender Hot Rod Deluxe / Deville", category: amp, query: "fender hot rod deluxe", must: 'hot ?rod (deluxe|deville)', resale: 272, sold_30d: 15.7, size: xl, priority: 2}
+- {id: vox15, name: "Vox AC15", category: amp, query: "vox ac15", must: 'ac ?15', resale: 315, size: xl, priority: 1}
+- {id: katana, name: "Boss Katana 50/100", category: amp, query: "boss katana amp", must: 'katana', exclude: 'mini|air|\bgo\b|ga-?fc|head\b', resale: 128, size: xl, priority: 2}
+- {id: dsl, name: "Marshall DSL20 / DSL40", category: amp, query: "marshall dsl", must: 'dsl ?(20|40|15|5)', resale: 183, sold_30d: 27.0, size: xl, priority: 2}
+- {id: thr, name: "Yamaha THR10 / THR30II", category: amp, query: "yamaha thr", must: 'thr ?(5|10|30)', resale: 117, sold_30d: 57.0, size: medium, priority: 2}
+- {id: tinyterror, name: "Orange Tiny Terror / Rocker 15", category: amp, query: "orange tiny terror", must: 'tiny terror|rocker ?15', resale: 180, size: large, priority: 3}
 
 # ---------------------------------------------------------- CONSOLES & RETRO
-- {id: gbasp101, name: "Game Boy Advance SP AGS-101", category: console, query: "gameboy advance sp ags-101", must: 'ags-?101', resale: 120, size: small, priority: 1, fake_risk: true}
-- {id: gbasp, name: "Game Boy Advance SP (any)", category: console, query: "gameboy advance sp console", must: '\bsp\b|advance sp', exclude: 'ags-?101|shell only|charger only|game only|ips', resale: 55, size: small, priority: 2}
-- {id: gbdmg, name: "Original Game Boy DMG-01", category: console, query: "original nintendo game boy dmg-01", must: 'dmg|original game ?boy', exclude: 'shell only|game only', resale: 60, size: small, priority: 2}
-- {id: dslite, name: "Nintendo DS Lite", category: console, query: "nintendo ds lite console", must: 'ds lite', resale: 45, size: small, priority: 3}
-- {id: n3dsxl, name: "New Nintendo 3DS XL", category: console, query: "new nintendo 3ds xl", must: 'new (nintendo )?3ds ?xl', exclude: 'case only|charger only', resale: 170, size: small, priority: 1}
-- {id: 3dsxl, name: "Nintendo 3DS XL (original)", category: console, query: "nintendo 3ds xl console", must: '3ds ?xl', exclude: 'new|case only|charger only', resale: 110, size: small, priority: 2}
-- {id: switchlite, name: "Nintendo Switch Lite", category: console, query: "nintendo switch lite", must: 'switch lite', exclude: 'case only|game only|screen protector', resale: 110, size: small, priority: 2}
-- {id: switcholed, name: "Nintendo Switch OLED", category: console, query: "nintendo switch oled console", must: 'oled', exclude: 'case only|dock only|game only', resale: 200, size: medium, priority: 2}
-- {id: psvita, name: "PS Vita (1000/2000)", category: console, query: "ps vita console", must: 'vita', exclude: 'game only|case only|charger only|tv', resale: 120, size: small, priority: 1}
-- {id: psp, name: "Sony PSP 3000/2000", category: console, query: "sony psp 3000 console", must: 'psp', exclude: '\bgo\b|game only|umd only|case only', resale: 60, size: small, priority: 3}
-- {id: gamecube, name: "Nintendo GameCube console", category: console, query: "nintendo gamecube console", must: 'gamecube', exclude: 'controller only|game only|memory card', resale: 80, size: medium, priority: 2}
-- {id: snes, name: "Super Nintendo (SNES) console", category: console, query: "super nintendo snes console", must: 'snes|super nintendo', exclude: 'controller only|game only|mini|classic', resale: 80, size: medium, priority: 3}
-- {id: steamdeck, name: "Steam Deck", category: console, query: "steam deck", must: 'steam deck', exclude: 'case only|dock only|skin', resale: 280, size: medium, priority: 1}
+- {id: gbasp101, name: "Game Boy Advance SP AGS-101", category: console, query: "gameboy advance sp ags-101", must: 'ags-?101', resale: 90, size: small, priority: 1, fake_risk: true}
+- {id: gbasp, name: "Game Boy Advance SP (any)", category: console, query: "gameboy advance sp console", must: '\bsp\b|advance sp', exclude: 'ags-?101|shell only|charger only|game only|ips', resale: 53, sold_30d: 79.3, size: small, priority: 2}
+- {id: gbdmg, name: "Original Game Boy DMG-01", category: console, query: "original nintendo game boy dmg-01", must: 'dmg|original game ?boy', exclude: 'shell only|game only', resale: 45, size: small, priority: 2}
+- {id: dslite, name: "Nintendo DS Lite", category: console, query: "nintendo ds lite console", must: 'ds lite', resale: 34, size: small, priority: 3}
+- {id: n3dsxl, name: "New Nintendo 3DS XL", category: console, query: "new nintendo 3ds xl", must: 'new (nintendo )?3ds ?xl', exclude: 'case only|charger only', resale: 128, size: small, priority: 1}
+- {id: 3dsxl, name: "Nintendo 3DS XL (original)", category: console, query: "nintendo 3ds xl console", must: '3ds ?xl', exclude: 'new|case only|charger only', resale: 115, sold_30d: 416.8, size: small, priority: 2}
+- {id: switchlite, name: "Nintendo Switch Lite", category: console, query: "nintendo switch lite", must: 'switch lite', exclude: 'case only|game only|screen protector', resale: 82, size: small, priority: 2}
+- {id: switcholed, name: "Nintendo Switch OLED", category: console, query: "nintendo switch oled console", must: 'oled', exclude: 'case only|dock only|game only', resale: 141, sold_30d: 327.7, size: medium, priority: 2}
+- {id: psvita, name: "PS Vita (1000/2000)", category: console, query: "ps vita console", must: 'vita', exclude: 'game only|case only|charger only|tv', resale: 91, sold_30d: 25.0, size: small, priority: 1}
+- {id: psp, name: "Sony PSP 3000/2000", category: console, query: "sony psp 3000 console", must: 'psp', exclude: '\bgo\b|game only|umd only|case only', resale: 45, size: small, priority: 3}
+- {id: gamecube, name: "Nintendo GameCube console", category: console, query: "nintendo gamecube console", must: 'gamecube', exclude: 'controller only|game only|memory card', resale: 54, sold_30d: 24.1, size: medium, priority: 2}
+- {id: snes, name: "Super Nintendo (SNES) console", category: console, query: "super nintendo snes console", must: 'snes|super nintendo', exclude: 'controller only|game only|mini|classic', resale: 60, size: medium, priority: 3}
+- {id: steamdeck, name: "Steam Deck", category: console, query: "steam deck", must: 'steam deck', exclude: 'case only|dock only|skin', resale: 308, sold_30d: 158.1, size: medium, priority: 1}
 
 # ------------------------------------------------------------- APPLE & TECH
-- {id: ipodclassic, name: "iPod Classic (6th/7th gen)", category: tech, query: "ipod classic 160gb", must: 'ipod classic', exclude: 'case only|battery only|faceplate', resale: 90, size: small, priority: 2}
-- {id: ipodvideo, name: "iPod Video 5th gen", category: tech, query: "ipod video 5th generation", must: 'ipod video|ipod.*5(th|\.5) gen', resale: 60, size: small, priority: 3}
-- {id: kindlepw, name: "Kindle Paperwhite (10th/11th gen)", category: tech, query: "kindle paperwhite", must: 'paperwhite', exclude: 'case only|cover only|7th|6th|5th', resale: 65, size: small, priority: 3}
-- {id: fr255, name: "Garmin Forerunner 255/265", category: tech, query: "garmin forerunner 255", must: 'forerunner ?2(55|65)', exclude: 'strap only|charger only', resale: 150, size: small, priority: 2}
-- {id: xm4, name: "Sony WH-1000XM4", category: tech, query: "sony wh-1000xm4", must: 'xm4', exclude: 'case only|ear pads|cushions', resale: 120, size: small, priority: 2, fake_risk: true}
-- {id: qc35, name: "Bose QC35 II / QC45", category: tech, query: "bose quietcomfort 35 ii", must: 'qc ?35|qc ?45|quietcomfort (35|45)', exclude: 'ear pads|cushions|case only', resale: 75, size: small, priority: 3, fake_risk: true}
-- {id: ipad9, name: "iPad (9th gen)", category: tech, query: "ipad 9th generation", must: '9th', exclude: 'case only|keyboard only|icloud', resale: 170, size: medium, priority: 2}
-- {id: sonosone, name: "Sonos One / Era 100", category: tech, query: "sonos one speaker", must: 'sonos (one|era ?100)', resale: 90, size: medium, priority: 3}
+- {id: ipodclassic, name: "iPod Classic (6th/7th gen)", category: tech, query: "ipod classic 160gb", must: 'ipod classic', exclude: 'case only|battery only|faceplate', resale: 79, sold_30d: 21.8, size: small, priority: 2}
+- {id: ipodvideo, name: "iPod Video 5th gen", category: tech, query: "ipod video 5th generation", must: 'ipod video|ipod.*5(th|\.5) gen', resale: 53, sold_30d: 56.4, size: small, priority: 3}
+- {id: kindlepw, name: "Kindle Paperwhite (10th/11th gen)", category: tech, query: "kindle paperwhite", must: 'paperwhite', exclude: 'case only|cover only|7th|6th|5th', resale: 49, size: small, priority: 3}
+- {id: fr255, name: "Garmin Forerunner 255/265", category: tech, query: "garmin forerunner 255", must: 'forerunner ?2(55|65)', exclude: 'strap only|charger only', resale: 115, sold_30d: 29.8, size: small, priority: 2}
+- {id: xm4, name: "Sony WH-1000XM4", category: tech, query: "sony wh-1000xm4", must: 'xm4', exclude: 'case only|ear pads|cushions', resale: 90, size: small, priority: 2, fake_risk: true}
+- {id: qc35, name: "Bose QC35 II / QC45", category: tech, query: "bose quietcomfort 35 ii", must: 'qc ?35|qc ?45|quietcomfort (35|45)', exclude: 'ear pads|cushions|case only', resale: 55, sold_30d: 13.3, size: small, priority: 3, fake_risk: true}
+- {id: ipad9, name: "iPad (9th gen)", category: tech, query: "ipad 9th generation", must: '9th', exclude: 'case only|keyboard only|icloud', resale: 128, size: medium, priority: 2}
+- {id: sonosone, name: "Sonos One / Era 100", category: tech, query: "sonos one speaker", must: 'sonos (one|era ?100)', resale: 85, sold_30d: 24.6, size: medium, priority: 3}
 
 # ---------------------------------------------------------- MENSWEAR (Oi Polloi / Outsider / Blacksmith style)
 # Searched in Men's Clothing only. settings.category_rules.clothing blocks women's/kids,
 # accessories, damage words and "Fair" condition, and needs £30+ profit.
 # Outdoor / gorpcore
-- {id: arcteryx, name: "Arc'teryx (Beta / Alpha / Atom / Gamma / Veilance)", category: clothing, query: "arcteryx jacket mens", must: '^(?=.*arc.?teryx).*(beta|alpha|atom|gamma|theta|zeta|sidewinder|cerium|veilance|squamish|jacket|shell|hoody)', exclude: 'gill?ets?|vest\b', resale: 170, size: medium, priority: 1, fake_risk: true}
-- {id: gramicci, name: "Gramicci pants / shorts", category: clothing, query: "gramicci", must: 'gramicci', resale: 50, size: small, priority: 2}
-- {id: montbell, name: "Montbell down / shell", category: clothing, query: "montbell jacket", must: 'mont.?bell', resale: 90, size: medium, priority: 1}
-- {id: andwander, name: "and wander", category: clothing, query: "and wander", must: 'and ?wander', resale: 120, size: medium, priority: 1}
-- {id: goldwin, name: "Goldwin", category: clothing, query: "goldwin jacket", must: 'goldwin', resale: 120, size: medium, priority: 2}
-- {id: snowpeak, name: "Snow Peak apparel", category: clothing, query: "snow peak jacket", must: 'snow ?peak', resale: 100, size: medium, priority: 2}
-- {id: nuptse, name: "The North Face 1996 Nuptse", category: clothing, query: "north face nuptse 1996", must: '^(?=.*(north ?face|\btnf\b)).*nuptse', exclude: 'gill?ets?|vest\b|bag|slipper|mule', resale: 140, size: large, priority: 1, fake_risk: true}
-- {id: himalayan, name: "The North Face Himalayan / Steep Tech / Summit", category: clothing, query: "north face steep tech", must: '^(?=.*(north ?face|\btnf\b)).*(himalayan|summit series|steep tech|mountain light|denali)', exclude: 'gill?ets?|vest\b', resale: 150, size: large, priority: 2, fake_risk: true}
-- {id: patagonia, name: "Patagonia Retro-X / Synchilla / Snap-T / Torrentshell", category: clothing, query: "patagonia retro x fleece", must: '^(?=.*patagonia).*(retro|synchilla|snap-?t|torrentshell|nano puff|down sweater|das parka|baggies)', exclude: 'gill?ets?|vest\b', resale: 90, size: medium, priority: 1}
-- {id: acg, name: "Nike ACG", category: clothing, query: "nike acg jacket", must: '^(?=.*nike).*\bacg\b', exclude: 'shoes?|trainers|boots', resale: 80, size: medium, priority: 2}
-- {id: klattermusen, name: "Klattermusen", category: clothing, query: "klattermusen", must: 'kl(a|ä)ttermusen', resale: 150, size: medium, priority: 3}
-- {id: berghaus, name: "Vintage Berghaus Extrem / Mera Peak", category: clothing, query: "vintage berghaus extrem", must: '^(?=.*berghaus).*(extrem|mera peak|trango|attrition|gore-?tex)', resale: 90, size: medium, priority: 2}
-- {id: rab, name: "Rab Microlight / Neutrino / Latok", category: clothing, query: "rab microlight jacket", must: '^(?=.*\brab\b).*(microlight|neutrino|electron|infinity|latok|kinetic|valiance|mythic)', exclude: 'gill?ets?|vest\b', resale: 90, size: medium, priority: 2}
-- {id: satisfy, name: "Satisfy running", category: clothing, query: "satisfy running", must: 'satisfy', resale: 80, size: small, priority: 3}
+- {id: arcteryx, name: "Arc'teryx (Beta / Alpha / Atom / Gamma / Veilance)", category: clothing, query: "arcteryx jacket mens", must: '^(?=.*arc.?teryx).*(beta|alpha|atom|gamma|theta|zeta|sidewinder|cerium|veilance|squamish|jacket|shell|hoody)', exclude: 'gill?ets?|vest\b', resale: 84, sold_30d: 32.9, size: medium, priority: 1, fake_risk: true}
+- {id: montbell, name: "Montbell down / shell", category: clothing, query: "montbell jacket", must: 'mont.?bell', resale: 68, size: medium, priority: 1}
+- {id: andwander, name: "and wander", category: clothing, query: "and wander", must: 'and ?wander', resale: 79, sold_30d: 22.0, size: medium, priority: 1}
+- {id: goldwin, name: "Goldwin", category: clothing, query: "goldwin jacket", must: 'goldwin', exclude: 'ski|salopettes?|snow ?pants|bib', resale: 65, sold_30d: 13.3, size: medium, priority: 2}
+- {id: snowpeak, name: "Snow Peak apparel", category: clothing, query: "snow peak jacket", must: 'snow ?peak', resale: 53, sold_30d: 46.0, size: medium, priority: 2}
+- {id: nuptse, name: "The North Face 1996 Nuptse", category: clothing, query: "north face nuptse 1996", must: '^(?=.*(north ?face|\btnf\b)).*nuptse', exclude: 'gill?ets?|vest\b|bag|slipper|mule', resale: 70, sold_30d: 77.8, size: large, priority: 1, fake_risk: true}
+- {id: himalayan, name: "The North Face Himalayan / Steep Tech / Summit", category: clothing, query: "north face steep tech", must: '^(?=.*(north ?face|\btnf\b)).*(himalayan|summit series|steep tech|mountain light|denali)', exclude: 'gill?ets?|vest\b', resale: 53, sold_30d: 13.3, size: large, priority: 2, fake_risk: true}
+- {id: acg, name: "Nike ACG", category: clothing, query: "nike acg jacket", must: '^(?=.*nike).*\bacg\b', exclude: 'shoes?|trainers|boots', resale: 48, sold_30d: 16.9, size: medium, priority: 2}
+- {id: klattermusen, name: "Klattermusen", category: clothing, query: "klattermusen", must: 'kl(a|ä)ttermusen', resale: 93, sold_30d: 17.7, size: medium, priority: 3}
+- {id: rab, name: "Rab Microlight / Neutrino / Latok", category: clothing, query: "rab microlight jacket", must: '^(?=.*\brab\b).*(microlight|neutrino|electron|infinity|latok|kinetic|valiance|mythic)', exclude: 'gill?ets?|vest\b', resale: 58, sold_30d: 153.5, size: medium, priority: 2}
+- {id: satisfy, name: "Satisfy running", category: clothing, query: "satisfy running", must: 'satisfy', resale: 71, sold_30d: 40.0, size: small, priority: 3}
 # Japanese / workwear / menswear
-- {id: nanamica, name: "Nanamica", category: clothing, query: "nanamica", must: 'nanamica', resale: 120, size: medium, priority: 2}
-- {id: engineered, name: "Engineered Garments", category: clothing, query: "engineered garments", must: 'engineered garments', resale: 110, size: medium, priority: 2}
-- {id: beamsplus, name: "Beams Plus", category: clothing, query: "beams plus", must: 'beams ?plus', resale: 70, size: medium, priority: 3}
-- {id: kapital, name: "Kapital", category: clothing, query: "kapital", must: '\bkapital\b', exclude: 'capital', resale: 150, size: medium, priority: 2, fake_risk: true}
-- {id: needles, name: "Needles track pants / jacket", category: clothing, query: "needles track pants", must: '^(?=.*needles).*(track|rebuild|butterfly|papillon|h\.?d\.?)', resale: 130, size: small, priority: 2, fake_risk: true}
-- {id: carhartt, name: "Carhartt Detroit / WIP Michigan chore", category: clothing, query: "carhartt detroit jacket", must: '^(?=.*carhartt).*(detroit|michigan|chore|santa fe|j97|j001|og active)', exclude: 'gill?ets?|vest\b', resale: 90, size: large, priority: 2, fake_risk: true}
-- {id: ald, name: "Aime Leon Dore", category: clothing, query: "aime leon dore", must: 'aim(e|é) leon dore|\bald\b', resale: 120, size: medium, priority: 2}
-- {id: ourlegacy, name: "Our Legacy", category: clothing, query: "our legacy jacket", must: '^(?=.*our legacy).*(jacket|coat|overshirt|blazer|parka|shirt|knit|jumper|trousers)', resale: 110, size: medium, priority: 3}
-- {id: stussy, name: "Stussy jacket / fleece", category: clothing, query: "stussy jacket", must: '^(?=.*st(u|ü)ssy).*(jacket|fleece|coat|work jacket|puffer)', resale: 100, size: medium, priority: 3, fake_risk: true}
+- {id: nanamica, name: "Nanamica", category: clothing, query: "nanamica", must: 'nanamica', resale: 63, sold_30d: 19.3, size: medium, priority: 2}
+- {id: engineered, name: "Engineered Garments", category: clothing, query: "engineered garments", must: 'engineered garments', resale: 52, sold_30d: 90.2, size: medium, priority: 2}
+- {id: kapital, name: "Kapital", category: clothing, query: "kapital", must: '\bkapital\b', exclude: 'capital', resale: 104, sold_30d: 17.0, size: medium, priority: 2, fake_risk: true}
+- {id: needles, name: "Needles track pants / jacket", category: clothing, query: "needles track pants", must: '^(?=.*needles).*(track|rebuild|butterfly|papillon|h\.?d\.?)', resale: 88, sold_30d: 14.3, size: small, priority: 2, fake_risk: true}
+- {id: ald, name: "Aime Leon Dore", category: clothing, query: "aime leon dore", must: 'aim(e|é) leon dore|\bald\b', resale: 68, sold_30d: 30.3, size: medium, priority: 2}
+- {id: ourlegacy, name: "Our Legacy", category: clothing, query: "our legacy jacket", must: '^(?=.*our legacy).*(jacket|coat|overshirt|blazer|parka|shirt|knit|jumper|trousers)', resale: 82, size: medium, priority: 3}
+- {id: stussy, name: "Stussy jacket / fleece", category: clothing, query: "stussy jacket", must: '^(?=.*st(u|ü)ssy).*(jacket|fleece|coat|work jacket|puffer)', resale: 75, size: medium, priority: 3, fake_risk: true}
 # Footwear (searched in Men's Shoes)
-- {id: drmartens, name: "Dr Martens Made in England / Vintage", category: footwear, query: "dr martens made in england", must: '^(?=.*(dr\.? ?martens?|doc martens?)).*(made in england|vintage|mie\b)', exclude: 'kids|child|laces only', resale: 90, size: large, priority: 2}
+- {id: drmartens, name: "Dr Martens Made in England / Vintage", category: footwear, query: "dr martens made in england", must: '^(?=.*(dr\.? ?martens?|doc martens?)).*(made in england|vintage|mie\b)', exclude: 'kids|child|laces only', resale: 53, sold_30d: 27.7, size: large, priority: 2}
 
 # ----------------------------------------------------------------- HOME & MISC
-- {id: lecreuset, name: "Le Creuset cast iron casserole (24cm+)", category: home, query: "le creuset cast iron casserole 24cm", must: 'le creuset', exclude: 'lid only|stoneware|mug|kettle|silicone|toughened', resale: 90, size: large, priority: 2}
-- {id: kitchenaid, name: "KitchenAid Artisan stand mixer", category: home, query: "kitchenaid artisan stand mixer", must: 'artisan', exclude: 'bowl only|attachment only|whisk only|paddle only|beater', resale: 190, size: large, priority: 2}
+- {id: lecreuset, name: "Le Creuset cast iron casserole (24cm+)", category: home, query: "le creuset cast iron casserole 24cm", must: 'le creuset', exclude: 'lid only|stoneware|mug|kettle|silicone|toughened', resale: 42, sold_30d: 37.0, size: large, priority: 2}
+- {id: kitchenaid, name: "KitchenAid Artisan stand mixer", category: home, query: "kitchenaid artisan stand mixer", must: 'artisan', exclude: 'bowl only|attachment only|whisk only|paddle only|beater', resale: 185, sold_30d: 18.3, size: large, priority: 2}
 # LEGO, Pokemon cards and vinyl are left out on purpose: prices vary too much
 # per individual set/card/pressing for a single resale figure. Add specific
 # sets (e.g. one LEGO set number) as their own targets if you want them.
