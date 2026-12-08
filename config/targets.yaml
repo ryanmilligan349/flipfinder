@@ -41,6 +41,10 @@ targets:
 - {id: ae1, name: "Canon AE-1 + 50mm", category: film, query: "canon ae-1 50mm", must: 'ae-?1(?! ?p)', exclude: 'program|winder only', resale: 65, sold_30d: 67.5, size: medium, priority: 2}
 - {id: a1, name: "Canon A-1", category: film, query: "canon a-1 slr", must: 'canon a-?1\b', exclude: 'ae-?1|sony|alpha', resale: 74, sold_30d: 56.9, size: medium, priority: 3}
 - {id: sureshot, name: "Canon Sure Shot AF35M / AF35M II", category: film, query: "canon sure shot af35m", must: 'af35m|autoboy(?! ?\d{2,})|sure ?shot(?! ?(zoom|\d|af-|ex|bf|max|owl|del|classic|supreme|tele|mega|ace|z|a1|wp|joy|twin))', resale: 50, sold_30d: 35.0, size: small, priority: 2}
+- {id: yashicat4, name: "Yashica T4 / T5 (T4 Super)", category: film, query: "yashica t4", must: 'yashica t ?[45]\b', exclude: 'zoom|case only|strap only|manual only|box only', resale: 205, sold_30d: 33.0, size: small, priority: 1}
+- {id: l35af, name: "Nikon L35AF / L35AF2 (Pikaichi)", category: film, query: "nikon l35af", must: 'l35 ?af', exclude: 'case only|flash only|manual only', resale: 94, sold_30d: 58.0, size: small, priority: 1}
+- {id: contaxt2, name: "Contax T2", category: film, query: "contax t2", must: 'contax t2\b', exclude: 'case only|strap|box only|t2 ?case|data back|manual only', resale: 670, sold_30d: 14.0, size: small, priority: 2}
+- {id: bigmini, name: "Konica Big Mini", category: film, query: "konica big mini", must: 'big ?mini', exclude: 'case only|manual only', resale: 40, sold_30d: 22.0, size: small, priority: 3}
 - {id: rollei35, name: "Rollei 35 / 35S / 35T / 35SE", category: film, query: "rollei 35 camera", must: 'rollei ?35(?! ?(af|led|b|c|xf))', exclude: '\bb ?35|\bc ?35|\bled\b|xf ?35|\baf\b|filter|hood|flash only|case only', resale: 95, sold_30d: 30.0, size: small, priority: 1}
 - {id: x700, name: "Minolta X-700 + 50mm", category: film, query: "minolta x-700 50mm", must: 'x-?700', resale: 63, sold_30d: 16.7, size: medium, priority: 2}
 - {id: c35, name: "Konica C35", category: film, query: "konica c35", must: 'c ?35\b', exclude: '\b(af|ef|mf)\b|flash only', resale: 30, sold_30d: 16.7, size: small, priority: 3}
