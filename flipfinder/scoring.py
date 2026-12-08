@@ -34,6 +34,7 @@ class Listing:
     created: Optional[datetime] = None
     returns_accepted: Optional[bool] = None
     description: str = ""
+    categories: list = field(default_factory=list)  # eBay category names (leaf + parents)
 
     @property
     def is_auction(self) -> bool:
@@ -77,10 +78,14 @@ def parse_summary(it: dict) -> Listing:
         feedback_score=int(seller["feedbackScore"]) if seller.get("feedbackScore") is not None else None,
         condition=it.get("condition", "") or "",
         created=_dt(it.get("itemCreationDate")),
+        categories=[c.get("categoryName", "") for c in (it.get("categories") or []) if c.get("categoryName")],
     )
 
 
 def enrich_with_detail(lst: Listing, detail: dict) -> None:
+    path = detail.get("categoryPath") or ""
+    if path:
+        lst.categories = list(dict.fromkeys(lst.categories + [p for p in path.split("|") if p]))
     rt = detail.get("returnTerms") or {}
     if "returnsAccepted" in rt:
         lst.returns_accepted = bool(rt["returnsAccepted"])
@@ -115,6 +120,12 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     acc = s.raw.get("accessory_words")
     if acc and re.search(acc, lst.title, re.I):
         return Verdict(False, "accessory / not the item")
+    bad_cat = s.raw.get("exclude_category")
+    if bad_cat:
+        ok_names = set(s.raw.get("exclude_category_allow") or [])
+        for c in lst.categories:
+            if c not in ok_names and re.search(bad_cat, c, re.I):
+                return Verdict(False, f"listed in a parts/accessories category ({c})")
     rules = (s.raw.get("category_rules") or {}).get(t.category, {})
     if rules.get("exclude_title") and re.search(rules["exclude_title"], clean, re.I):
         return Verdict(False, f"{t.category} rule: excluded word")
