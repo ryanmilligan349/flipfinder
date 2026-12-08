@@ -69,6 +69,31 @@ class ScoringTests(unittest.TestCase):
         self.assertGreater(v.max_bid, 30)
 
 
+    def test_part_titles_rejected(self):
+        for tid, title, price in [
+            ("l35af", "Nikon L35 AF2 - auxiliary wide and telephoto lens set in hard case", 37),
+            ("bluesjr", "Fender Blues Junior speaker grill cloth original", 7),
+            ("om2n", "Olympus OM-2N motor drive only", 30),
+        ]:
+            v = evaluate(item(title, price), self.t[tid], self.s)
+            self.assertFalse(v.ok, title)
+
+    def test_bundles_with_extras_still_pass_the_part_filter(self):
+        v = evaluate(item("Olympus OM-2N camera 50mm with T20 flash and motor drive", 45), self.t["om2n"], self.s)
+        self.assertNotIn("accessory", v.reason)
+
+    def test_parts_category_rejected(self):
+        it = item("Fender Blues Junior", 10, categories=[{"categoryId": "1", "categoryName": "Guitar Amplifier Parts"}])
+        v = evaluate(it, self.t["bluesjr"], self.s)
+        self.assertFalse(v.ok)
+        self.assertIn("category", v.reason)
+
+    def test_clothing_top_category_allowed(self):
+        it = item("Arc'teryx Beta AR jacket mens L", 20, categories=[{"categoryName": "Clothes, Shoes & Accessories"}])
+        v = evaluate(it, self.t["arcteryx"], self.s)
+        self.assertNotIn("category", v.reason)
+
+
 class ScanDryRun(unittest.TestCase):
     def test_fixture_scan(self):
         tmp = tempfile.mkdtemp()
