@@ -115,3 +115,48 @@ class ScanDryRun(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RealAlertRegressions(unittest.TestCase):
+    """Titles that were wrongly alerted on 13 Dec 2026 (parts / wrong item), plus real ones that must still pass."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.s = cfg.load()
+        cls.t = {t.id: t for t in cls.s.targets}
+
+    def auction(self, title, price):
+        return item(title, price, buyingOptions=["AUCTION"], currentBidPrice={"value": str(price)})
+
+    def test_parts_and_wrong_items_rejected(self):
+        bad = [
+            ("kitchenaid", "POURING SHIELD FOR KITCHENAID 4.5-5 QUART TILT HEAD STAND MIXER", 24),
+            ("kitchenaid", "KitchenAid Artisan Replacment Trim Band For Classic American Mixer", 20),
+            ("kitchenaid", "Kitchen Aid Artisan Speen Control Plate Replacment Part.", 18),
+            ("kitchenaid", "KitchenAid Artisan Replacment Front Accessory Port End Cap Mixer", 23),
+            ("squiercv", "Squier Classic Vibe Telecaster Tele Neck 2023 Beautiful", 87),
+            ("ipodclassic", "160gb Toshiba HDD from iPod Classic 7th Gen *Genuine*", 37),
+            ("ccdcompact", "Canon IXUS L-1, a compact Advanced Photo System (APS) film camera", 14),
+            ("switcholed", "Nintendo Switch OLED Console Tablet Only White", 80),
+            ("sm7b", "SM7B Studio Microphone Black Professional Recording Podcast", 76),
+        ]
+        for tid, title, price in bad:
+            for lst in (item(title, price), self.auction(title, price)):
+                ok = self.t[tid].title_matches(title) and evaluate(lst, self.t[tid], self.s).ok
+                self.assertFalse(ok, title)
+
+    def test_real_items_still_pass(self):
+        good = [
+            ("squiercv", "Squier Classic Vibe 50s Telecaster Butterscotch Blonde Maple Neck", 150),
+            ("squiercv", "Squier Classic Vibe Stratocaster electric guitar", 150),
+            ("switcholed", "Nintendo Switch OLED Console White - Tested - Fully Working", 80),
+            ("kitchenaid", "KitchenAid Artisan Stand Mixer 4.8L Empire Red with bowl and beater", 80),
+            ("ipodclassic", "Apple iPod Classic 7th Gen 160GB Silver", 35),
+            ("ccdcompact", "Canon Digital IXUS 70 7.1MP Compact Digital Camera", 12),
+            ("sm7b", "Shure SM7B Dynamic Vocal Microphone", 60),
+        ]
+        for tid, title, price in good:
+            self.assertTrue(self.t[tid].title_matches(title), f"no match: {title}")
+            v = evaluate(item(title, price), self.t[tid], self.s)
+            # must get past every filter (a "profit too low" verdict is just pricing)
+            self.assertTrue(v.ok or v.reason.startswith("profit"), f"{title}: {v.reason}")
