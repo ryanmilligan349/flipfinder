@@ -131,6 +131,7 @@ def run(args) -> int:
     na_cfg = s.raw.get("new_auction_alerts") or {}
     na_on = bool(na_cfg.get("enabled"))
     na_pri = set(na_cfg.get("priorities") or [1])
+    na_cats = set(na_cfg.get("categories") or [])
 
     # ---- pass 1: newly listed (Buy It Now / Best Offer, plus new auctions on top targets)
     chosen, state.data["cursor"] = pick_targets(s.targets, run_no, state.data.get("cursor", 0),
@@ -153,7 +154,8 @@ def run(args) -> int:
                 # watchlist it / make an early offer. The usual ending-soon alert still follows in pass 2.
                 key = f"new:{iid}"
                 fresh = lst.created is None or now() - lst.created <= timedelta(hours=na_cfg.get("max_age_hours", 24))
-                if (tt and na_on and tt.priority in na_pri and fresh
+                wanted = tt and (tt.category in na_cats if na_cats else tt.priority in na_pri)
+                if (wanted and na_on and fresh
                         and not state.seen(key) and not state.alerted(key)):
                     state.mark_seen(key)
                     process(lst, tt, key, new_auction=True)

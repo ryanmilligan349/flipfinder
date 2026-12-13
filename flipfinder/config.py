@@ -93,6 +93,9 @@ def load(config_dir: Path = CONFIG_DIR) -> Settings:
                 t.market_resale = float(g["market_resale"])
                 t.market_samples = int(g.get("samples", 0))
 
+    off = set(raw.get("disabled_categories") or [])
+    if off:
+        targets = [t for t in targets if t.category not in off]
     min_sold = raw.get("min_sold_30d")
     if min_sold:
         targets = [t for t in targets if t.sold_30d is None or t.sold_30d >= min_sold]
