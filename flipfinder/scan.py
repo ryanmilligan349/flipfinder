@@ -93,7 +93,7 @@ def run(args) -> int:
     sent = 0
     report = []
 
-    def process(lst: Listing, t, key: str):
+    def process(lst: Listing, t, key: str, new_auction: bool = False):
         nonlocal detail_left, ai_left, sent
         v = evaluate(lst, t, s)
         if not v.ok:
@@ -119,7 +119,7 @@ def run(args) -> int:
         if sent >= s.raw.get("max_alerts_per_run", 8):
             report.append(f"  … {t.id}: {lst.title[:60]} – alert cap reached, will retry next run")
             return
-        msg = format_alert(lst, t, v, ai)
+        msg = format_alert(lst, t, v, ai, new_auction=new_auction)
         report.append(f"  ✓ ALERT {t.id}: {lst.title[:60]} £{lst.total:.0f} profit £{v.profit:.0f}")
         if not args.dry_run:
             tg.send(msg, url=lst.url, photo=lst.image)
@@ -128,7 +128,11 @@ def run(args) -> int:
             print(msg + "\n" + lst.url + "\n")
         sent += 1
 
-    # ---- pass 1: newly listed (Buy It Now / Best Offer)
+    na_cfg = s.raw.get("new_auction_alerts") or {}
+    na_on = bool(na_cfg.get("enabled"))
+    na_pri = set(na_cfg.get("priorities") or [1])
+
+    # ---- pass 1: newly listed (Buy It Now / Best Offer, plus new auctions on top targets)
     chosen, state.data["cursor"] = pick_targets(s.targets, run_no, state.data.get("cursor", 0),
                                                 s.search_calls_per_run)
     for t in chosen:
@@ -142,10 +146,18 @@ def run(args) -> int:
             if not iid or state.seen(iid):
                 continue
             lst = parse_summary(raw)
-            if lst.is_auction:
-                continue  # handled near the end time in pass 2
             # a search can surface other models we track (e.g. OM-1 search shows an OM-2)
             tt = t if t.title_matches(lst.title) else match_target(lst.title, [x for x in s.targets if x.category == t.category])
+            if lst.is_auction:
+                # newly started auctions on the targets you care most about: alert once so you can
+                # watchlist it / make an early offer. The usual ending-soon alert still follows in pass 2.
+                key = f"new:{iid}"
+                fresh = lst.created is None or now() - lst.created <= timedelta(hours=na_cfg.get("max_age_hours", 24))
+                if (tt and na_on and tt.priority in na_pri and fresh
+                        and not state.seen(key) and not state.alerted(key)):
+                    state.mark_seen(key)
+                    process(lst, tt, key, new_auction=True)
+                continue
             if not tt:
                 continue  # not ours; leave unseen so the right search can still pick it up
             state.mark_seen(iid)

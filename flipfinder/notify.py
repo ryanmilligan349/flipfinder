@@ -21,13 +21,24 @@ def _fmt_ends(end: Optional[datetime]) -> str:
     if mins < 0:
         return "ended"
     h, m = divmod(mins, 60)
+    if h >= 24:
+        d, h = divmod(h, 24)
+        return f"{d}d {h}h"
     return f"{h}h {m}m" if h else f"{m}m"
 
 
-def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None) -> str:
+def early_offer(current: float, max_bid: float) -> float:
+    """A tempting-but-safe offer to end an auction early: well above the current bid,
+    comfortably under your max bid."""
+    return round(min(max_bid * 0.85, max(current * 1.5, max_bid * 0.6)))
+
+
+def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None, new_auction: bool = False) -> str:
     e = html.escape
     lines = []
-    if lst.is_auction:
+    if new_auction:
+        lines.append(f"🆕 <b>NEW AUCTION</b> · ends in {_fmt_ends(lst.end_time)} · {lst.bid_count} bids · add to watchlist")
+    elif lst.is_auction:
         lines.append(f"🔨 <b>AUCTION</b> · ends in {_fmt_ends(lst.end_time)} · {lst.bid_count} bids")
     else:
         lines.append("🟢 <b>BUY IT NOW</b>")
@@ -43,6 +54,9 @@ def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None)
         lines.append(f"🔁 Sells ~{t.sold_30d:.0f}/month in the UK")
     if lst.is_auction:
         lines.append(f"🎯 <b>Max bid £{v.max_bid:.0f}</b> (est. profit at current bid £{v.profit:.0f})")
+        if new_auction and v.max_bid:
+            offer = early_offer(lst.price, v.max_bid)
+            lines.append(f"💬 Early offer: message the seller offering <b>£{offer:.0f}</b> to end it now")
     else:
         lines.append(f"✅ Est. profit <b>£{v.profit:.0f}</b> · ROI {v.roi:.0%}")
     seller = e(lst.seller)
