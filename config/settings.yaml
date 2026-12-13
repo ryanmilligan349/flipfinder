@@ -82,6 +82,9 @@ category_rules:
   home:
     # spares for appliances (title only, so "comes with bowl and whisk" in a description is fine)
     exclude_title_only: '(replac\w*ment|replacment|\bspares?\b(?! (and|&|or) repair)|\bparts?\b|trim band|control plate|speed plate|end cap|hub cap|hub cover|pouring shield|splash guard|\bshield\b|\bknob|lever\b|gear\b|motor brush|\bseal\b|gasket|\bfeet\b|^(?!.*\b(mixer|casserole|pan|pot|dutch oven)\b).*\b(bowl|beater|whisk|dough hook|attachment|lid)\b)'
+  chess:
+    # boards on their own are fine; skip pieces-only, travel/magnetic sets and printed mats
+    exclude_title_only: '(pieces only|\bpieces\b(?!.*\bboard\b)|travel|magnetic|plastic|vinyl|roll.?up|\bmat\b|electronic|computer|\bcnc\b|3d print|key ?ring|miniature|mini\b)'
   console:
     exclude_title: '(\bfor (nintendo|switch|gba|game ?boy|3ds|ds|ps[1-5]|psp|vita|xbox|steam deck)\b|shell|housing|case\b(?!.*(with|\+|and))|charger only|game only|games only|box only)'
 
@@ -122,12 +125,16 @@ search_calls_per_run: 20     # new-listing searches (rotates through targets by 
 auction_calls_per_run: 4     # "ending soonest" auction searches (priority-1 targets)
 detail_calls_per_run: 7      # full-listing lookups for promising items
 
-# Alert when an auction STARTS on your top targets (priority 1), so you can watchlist it
+# Alert when an auction STARTS on the categories below, so you can watchlist it
 # and try an early offer. You still get the normal "ending soon" alert later.
 new_auction_alerts:
   enabled: true
-  priorities: [1]
+  # which kinds of item (any priority); cameras, lenses, music gear and chess boards
+  categories: [film, digital, lens, music, synth, guitar, amp, chess]
   max_age_hours: 24     # only auctions listed in the last day
+
+# Categories to stop scanning altogether (their targets stay in targets.yaml)
+disabled_categories: [console]
 
 # Only alert on auctions ending within this many hours (earlier bids mean little)
 auction_alert_window_hours: 3
