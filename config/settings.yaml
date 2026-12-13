@@ -122,6 +122,13 @@ search_calls_per_run: 20     # new-listing searches (rotates through targets by 
 auction_calls_per_run: 4     # "ending soonest" auction searches (priority-1 targets)
 detail_calls_per_run: 7      # full-listing lookups for promising items
 
+# Alert when an auction STARTS on your top targets (priority 1), so you can watchlist it
+# and try an early offer. You still get the normal "ending soon" alert later.
+new_auction_alerts:
+  enabled: true
+  priorities: [1]
+  max_age_hours: 24     # only auctions listed in the last day
+
 # Only alert on auctions ending within this many hours (earlier bids mean little)
 auction_alert_window_hours: 3
 
