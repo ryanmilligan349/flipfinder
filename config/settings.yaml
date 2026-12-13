@@ -97,9 +97,9 @@ exclude_category_allow: ['Clothes, Shoes & Accessories']
 # Buy It Now items priced below this share of the expected resale are almost always
 # accessories, mislisted items or scams, so they're skipped.
 min_price_ratio: 0.30
-# Auctions near the end: skip if the current price is under this share of the
+# Auctions: skip only if the current price is under this share of the
 # expected resale (bids rise, so this is looser than the Buy It Now floor)
-auction_min_price_ratio: 0.18
+auction_min_price_ratio: 0.10
 
 # Brands that get faked (fake_risk: true): anything under this share of the realistic
 # resale price is almost always a fake, so it's skipped
