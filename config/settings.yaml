@@ -66,6 +66,7 @@ category_rules:
   guitar:
     min_profit: 40
     exclude_title: '(\bfor (squier|fender|epiphone|gibson|yamaha|ibanez|strat|tele|les paul)\b|kids|child|3/4|1/2 size|mini guitar|toy|ukulele|parts guitar|project|partscaster|no neck|neck only|body only|bass\b)'
+    exclude_title_only: '^(?!.*\b(guitar|electric|sunburst|butterscotch|blonde|black|white|red|blue|green|pink|purple|surf|sonic|candy|fiesta|olympic|natural|seafoam|sherwood|shell|daphne|lake placid|3-?tone|2-?tone)\b).*\b(neck|body)\b'
   amp:
     min_profit: 40
     exclude_title: '(\bfor (fender|marshall|vox|boss|katana|blues junior|orange|yamaha|thr)\b|cover\b|footswitch only|cab only|cabinet only|head only|valve set|tube set|chassis|pcb|board\b|kit\b)'
@@ -75,12 +76,18 @@ category_rules:
   synth:
     min_profit: 30
     exclude_title: '(\bfor (korg|volca|minilogue|arturia|microfreak|roland|elektron)\b|decksaver|dust cover|bag\b|stand\b|cable|power supply only|psu only|overlay|skin|sticker|manual\b)'
+  tech:
+    # components pulled out of a device, not the device itself (checked on the title only)
+    exclude_title_only: '(\b(hdd|ssd|hard drive)\s+(only|for)\b|toshiba (hdd|hard drive)|logic ?board|motherboard|mainboard|click ?wheel (only|for|replacement)|headphone jack|\bribbon\b|flex cable|digiti[sz]er|screen only|lcd (only|screen for|panel for)|back ?(plate|case|cover|housing)|front ?(plate|panel|housing)|charging port|\bfrom (an? |the )?(ipod|iphone|ipad|macbook|kindle|switch)\b)'
+  home:
+    # spares for appliances (title only, so "comes with bowl and whisk" in a description is fine)
+    exclude_title_only: '(replac\w*ment|replacment|\bspares?\b(?! (and|&|or) repair)|\bparts?\b|trim band|control plate|speed plate|end cap|hub cap|hub cover|pouring shield|splash guard|\bshield\b|\bknob|lever\b|gear\b|motor brush|\bseal\b|gasket|\bfeet\b|^(?!.*\b(mixer|casserole|pan|pot|dutch oven)\b).*\b(bowl|beater|whisk|dough hook|attachment|lid)\b)'
   console:
     exclude_title: '(\bfor (nintendo|switch|gba|game ?boy|3ds|ds|ps[1-5]|psp|vita|xbox|steam deck)\b|shell|housing|case\b(?!.*(with|\+|and))|charger only|game only|games only|box only)'
 
 # Titles that are accessories/paperwork rather than the item itself (case-insensitive regex).
 # "with instruction manual" etc. is still allowed.
-accessory_words: '(\badvert(isement)?s?\b|\bads?\b|magazine|brochure|leaflet|catalogue|poster|\bprints?\b|(?<!with )(?<!with original )(?<!and )(?<!\+ )(instruction manual|user guide|user manual|owner.?s manual|instruction book|service manual|repair manual)(?!\s*(incl|inc\b|included|supplied|\+))|screwdriver|repair kit|tool kit|tool set|replacement (shell|housing|battery|screen|hinge|lid)|housing only|battery for|batteries for|battery pack|charger for|charging cable|\bskins?\b|stickers?|decals?|screen protector|keyrings?|keychains?|detachable hood|hood only|\bliner\b|remote control for|\bremote for\b|dust cover|lens hood only|replacement strap|compatible|suitable for|replacement|spares? for|parts? for|windscreens?|windshield|pop filter|\bfoam\b|mount for|holder for|stand for|bracket for|adapter for|cables? for|leads? for|footswitch (only|for)|(valve|tube)s? (set|kit|for)|retube|pickguard|scratchplate|pickups? (only|set|for)|loaded pickguard|neck only|body only|gig bag only|hard ?case only|guitar strings|string set|knobs? (set|for)|tuners? (set|for)|\bpcb\b|speaker only|chassis only|faceplate|\bdummy\b|display model|prop\b|toy\b|miniature|replica|(?<!new )(?<!with )(?<!replaced )grill(e)?[ -]?cloth|amp cover|control panel|back panel|jewel light|(grille|tolex|handle|reverb tank|output transformer|speaker)( only|\s+for\b)|auxiliary|lens set (in|for|only)|tele ?converter|(wide|tele(photo)?)[- ](angle )?(converter|conversion|attachment)|converter lens|conversion lens|lens attachment|lens kit for|(data back|motor drive|power winder|winder|focusing screen|eyecup|body cap)( only|\s+for\b)|decksaver|power supply (only|for)|\bpsu (only|for)\b|(game|cartridge|disc) only|patch(es)? only|iron.on patch|zip puller|hanger)|\b(lens )?(hoods?|cases?|caps?|pouch|bag|wrap|filters?|adapters?|mounts?|skins?|protectors?|grips?|straps?|batter(y|ies)|chargers?|covers?|cushions|pads)\s+(for|to fit|fits)\b|\b(for|fits|to suit|compatible with)\s+(the\s+)?(fuji(film)?|canon|nikon|sony|olympus|pentax|minolta|leica|panasonic|lumix|ricoh|x-?mount|m42|nintendo|switch|ps[1-5]|xbox|gameboy|game boy|fender|gibson|shure|apple|ipod|kindle|garmin|bose|steam deck)\b'
+accessory_words: '(\badvert(isement)?s?\b|\bads?\b|magazine|brochure|leaflet|catalogue|poster|\bprints?\b|(?<!with )(?<!with original )(?<!and )(?<!\+ )(instruction manual|user guide|user manual|owner.?s manual|instruction book|service manual|repair manual)(?!\s*(incl|inc\b|included|supplied|\+))|screwdriver|repair kit|tool kit|tool set|replacement (shell|housing|battery|screen|hinge|lid)|housing only|battery for|batteries for|battery pack|charger for|charging cable|\bskins?\b|stickers?|decals?|screen protector|keyrings?|keychains?|detachable hood|hood only|\bliner\b|remote control for|\bremote for\b|dust cover|lens hood only|replacement strap|compatible|suitable for|replac\w*ment|replacment|spares? for|parts? for|\bspare part|replacement part|\bpart\.?$|windscreens?|windshield|pop filter|\bfoam\b|mount for|holder for|stand for|bracket for|adapter for|cables? for|leads? for|footswitch (only|for)|(valve|tube)s? (set|kit|for)|retube|pickguard|scratchplate|pickups? (only|set|for)|loaded pickguard|neck only|body only|gig bag only|hard ?case only|guitar strings|string set|knobs? (set|for)|tuners? (set|for)|\bpcb\b|speaker only|chassis only|faceplate|\bdummy\b|display model|prop\b|toy\b|miniature|replica|(?<!new )(?<!with )(?<!replaced )grill(e)?[ -]?cloth|amp cover|control panel|back panel|jewel light|(grille|tolex|handle|reverb tank|output transformer|speaker)( only|\s+for\b)|auxiliary|lens set (in|for|only)|tele ?converter|(wide|tele(photo)?)[- ](angle )?(converter|conversion|attachment)|converter lens|conversion lens|lens attachment|lens kit for|(data back|motor drive|power winder|winder|focusing screen|eyecup|body cap)( only|\s+for\b)|decksaver|power supply (only|for)|\bpsu (only|for)\b|(game|cartridge|disc) only|patch(es)? only|iron.on patch|zip puller|hanger)|\b(lens )?(hoods?|cases?|caps?|pouch|bag|wrap|filters?|adapters?|mounts?|skins?|protectors?|grips?|straps?|batter(y|ies)|chargers?|covers?|cushions|pads)\s+(for|to fit|fits)\b|\b(for|fits|to suit|compatible with)\s+(the\s+)?(fuji(film)?|canon|nikon|sony|olympus|pentax|minolta|leica|panasonic|lumix|ricoh|x-?mount|m42|nintendo|switch|ps[1-5]|xbox|gameboy|game boy|fender|gibson|shure|apple|ipod|kindle|garmin|bose|steam deck|kitchenaid|kitchen aid|kenwood|dyson|smeg|delonghi|sage|nespresso)\b'
 
 # Skip listings whose eBay category is a parts / accessories one (checked on every
 # category name eBay gives for the item, leaf and parents, except the allowed names).
@@ -90,6 +97,9 @@ exclude_category_allow: ['Clothes, Shoes & Accessories']
 # Buy It Now items priced below this share of the expected resale are almost always
 # accessories, mislisted items or scams, so they're skipped.
 min_price_ratio: 0.30
+# Auctions near the end: skip if the current price is under this share of the
+# expected resale (bids rise, so this is looser than the Buy It Now floor)
+auction_min_price_ratio: 0.18
 
 # Brands that get faked (fake_risk: true): anything under this share of the realistic
 # resale price is almost always a fake, so it's skipped
