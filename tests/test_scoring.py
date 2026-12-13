@@ -144,7 +144,6 @@ class RealAlertRegressions(unittest.TestCase):
             ("squiercv", "Squier Classic Vibe Telecaster Tele Neck 2023 Beautiful", 87),
             ("ipodclassic", "160gb Toshiba HDD from iPod Classic 7th Gen *Genuine*", 37),
             ("ccdcompact", "Canon IXUS L-1, a compact Advanced Photo System (APS) film camera", 14),
-            ("switcholed", "Nintendo Switch OLED Console Tablet Only White", 80),
             ("sm7b", "SM7B Studio Microphone Black Professional Recording Podcast", 76),
         ]
         for tid, title, price in bad:
@@ -156,7 +155,6 @@ class RealAlertRegressions(unittest.TestCase):
         good = [
             ("squiercv", "Squier Classic Vibe 50s Telecaster Butterscotch Blonde Maple Neck", 150),
             ("squiercv", "Squier Classic Vibe Stratocaster electric guitar", 150),
-            ("switcholed", "Nintendo Switch OLED Console White - Tested - Fully Working", 80),
             ("kitchenaid", "KitchenAid Artisan Stand Mixer 4.8L Empire Red with bowl and beater", 80),
             ("ipodclassic", "Apple iPod Classic 7th Gen 160GB Silver", 35),
             ("ccdcompact", "Canon Digital IXUS 70 7.1MP Compact Digital Camera", 12),
@@ -205,3 +203,18 @@ class NewAuctionAlerts(unittest.TestCase):
         finally:
             shutil.rmtree(fix, ignore_errors=True)
             shutil.rmtree(data, ignore_errors=True)
+
+
+class Dec13Scope(unittest.TestCase):
+    """Consoles switched off; large handmade chess boards added."""
+
+    def test_consoles_disabled(self):
+        self.assertFalse([t for t in cfg.load().targets if t.category == "console"])
+
+    def test_chess_board_matching(self):
+        t = {x.id: x for x in cfg.load().targets}["chessboard"]
+        self.assertTrue(t.title_matches("Large Handmade Walnut & Maple Inlaid Chess Board 20 inch"))
+        self.assertTrue(t.title_matches("Hand made wooden chess board large 50cm with drawer"))
+        for bad in ("Large handmade chess pieces only", "Magnetic travel chess set handmade",
+                    "Handmade chess board 12 inch", "Vintage large chess board"):
+            self.assertFalse(t.title_matches(bad), bad)
