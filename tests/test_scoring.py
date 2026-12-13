@@ -1,5 +1,7 @@
 """Run with:  python -m unittest discover -s tests"""
 import json
+import re
+from datetime import datetime, timedelta, timezone
 import os
 import shutil
 import subprocess
@@ -102,13 +104,18 @@ class ScanDryRun(unittest.TestCase):
             out = subprocess.run([sys.executable, "-m", "flipfinder.scan", "--fixtures", str(FIX)],
                                  cwd=ROOT, env=env, capture_output=True, text=True)
             self.assertEqual(out.returncode, 0, out.stderr)
-            self.assertIn("5 alerts", out.stdout)
+            n = int(re.search(r"(\d+) alerts", out.stdout).group(1))
+            self.assertGreaterEqual(n, 1)
             state = json.loads((Path(tmp) / "state.json").read_text())
-            self.assertEqual(len(state["alerted"]), 5)
-            # second run must not repeat alerts
+            self.assertEqual(len(state["alerted"]), n)
+            # second run must not repeat alerts (it may alert on targets the rotation hadn't reached yet)
+            first = set(state["alerted"])
             out2 = subprocess.run([sys.executable, "-m", "flipfinder.scan", "--fixtures", str(FIX)],
                                   cwd=ROOT, env=env, capture_output=True, text=True)
-            self.assertIn("0 alerts", out2.stdout)
+            n2 = int(re.search(r"(\d+) alerts", out2.stdout).group(1))
+            state2 = json.loads((Path(tmp) / "state.json").read_text())
+            self.assertTrue(first <= set(state2["alerted"]))
+            self.assertEqual(len(state2["alerted"]), n + n2)
         finally:
             shutil.rmtree(tmp)
 
@@ -160,3 +167,41 @@ class RealAlertRegressions(unittest.TestCase):
             v = evaluate(item(title, price), self.t[tid], self.s)
             # must get past every filter (a "profit too low" verdict is just pricing)
             self.assertTrue(v.ok or v.reason.startswith("profit"), f"{title}: {v.reason}")
+
+
+class NewAuctionAlerts(unittest.TestCase):
+    """A freshly started auction on a priority-1 target alerts once, with an early-offer suggestion."""
+
+    def test_new_auction_alerts_once(self):
+        fix = Path(tempfile.mkdtemp())
+        data = tempfile.mkdtemp()
+        try:
+            now = datetime.now(timezone.utc)
+            iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            items = [
+                {"itemId": "v1|9001|0", "title": "Olympus OM-2N 35mm SLR with Zuiko 50mm f1.8",
+                 "itemWebUrl": "https://www.ebay.co.uk/itm/9001", "buyingOptions": ["AUCTION"],
+                 "currentBidPrice": {"value": "9.99"}, "price": {"value": "9.99"}, "bidCount": 0,
+                 "shippingOptions": [{"shippingCost": {"value": "4.00"}}],
+                 "itemCreationDate": iso(now - timedelta(hours=2)), "itemEndDate": iso(now + timedelta(days=6)),
+                 "seller": {"username": "s", "feedbackPercentage": "100", "feedbackScore": 300}},
+                {"itemId": "v1|9002|0", "title": "Olympus OM-2N 35mm SLR + 50mm (old listing)",
+                 "itemWebUrl": "https://www.ebay.co.uk/itm/9002", "buyingOptions": ["AUCTION"],
+                 "currentBidPrice": {"value": "9.99"}, "price": {"value": "9.99"}, "bidCount": 0,
+                 "shippingOptions": [{"shippingCost": {"value": "4.00"}}],
+                 "itemCreationDate": iso(now - timedelta(days=3)), "itemEndDate": iso(now + timedelta(days=4)),
+                 "seller": {"username": "s", "feedbackPercentage": "100", "feedbackScore": 300}},
+            ]
+            (fix / "search.json").write_text(json.dumps({"itemSummaries": items}))
+            env = {**os.environ, "FLIPFINDER_DATA": data}
+            run = lambda: subprocess.run([sys.executable, "-m", "flipfinder.scan", "--fixtures", str(fix)],
+                                         cwd=ROOT, env=env, capture_output=True, text=True)
+            out = run()
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertIn("NEW AUCTION", out.stdout)
+            self.assertIn("Early offer", out.stdout)
+            self.assertIn("1 alerts", out.stdout)        # the 3-day-old auction is skipped
+            self.assertIn("0 alerts", run().stdout)      # and no repeat next run
+        finally:
+            shutil.rmtree(fix, ignore_errors=True)
+            shutil.rmtree(data, ignore_errors=True)
