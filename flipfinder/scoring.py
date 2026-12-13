@@ -129,6 +129,8 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     rules = (s.raw.get("category_rules") or {}).get(t.category, {})
     if rules.get("exclude_title") and re.search(rules["exclude_title"], clean, re.I):
         return Verdict(False, f"{t.category} rule: excluded word")
+    if rules.get("exclude_title_only") and re.search(rules["exclude_title_only"], lst.title, re.I):
+        return Verdict(False, f"{t.category} rule: looks like a part, not the whole item")
     if rules.get("exclude_condition") and re.search(rules["exclude_condition"], lst.condition or "", re.I):
         return Verdict(False, f"{t.category} rule: condition '{lst.condition}'")
 
@@ -161,6 +163,9 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     min_roi = rules.get("min_roi", s.min_roi)
 
     if lst.is_auction:
+        afloor = s.raw.get("auction_min_price_ratio", 0)
+        if afloor and lst.total < t.expected_resale * afloor:
+            return Verdict(False, f"auction under {afloor:.0%} of £{t.expected_resale:.0f} – likely a part or accessory")
         # recommend a ceiling: the most you can pay and still hit min profit & ROI
         ship = lst.shipping if lst.shipping is not None else 4.0
         ceiling = min(net_risked - min_profit, net_risked / (1 + min_roi)) - ship
