@@ -154,6 +154,6 @@ targets:
 # sets (e.g. one LEGO set number) as their own targets if you want them.
 
 # ---------------------------------------------------------------- CHESS
-# Large handmade / inlaid wooden boards (added 13 Dec 2026). Resale is a cautious first guess:
-# check the first few alerts against eBay sold listings; the price guide only ever lowers it.
-- {id: chessboard, name: "Large handmade wooden chess board", category: chess, query: "large handmade wooden chess board", must: '^(?=.*chess)(?=.*(hand ?made|hand.?crafted|hand.?carved|bespoke|inlaid|inlay|marquetry|artisan|solid (wood|walnut|oak|maple|mahogany|rosewood)))(?=.*(large|tournament|\b(1[6-9]|2\d)\s?(\"|in\b|inch)|\b(4[0-9]|5\d|6\d)\s?cm))', exclude: 'pieces only|travel|magnetic|plastic|vinyl|roll.?up|\bmat\b|electronic|miniature', resale: 70, size: large, priority: 1}
+# Large handmade / inlaid wooden boards (added 13 Dec 2026). Resale from UK sold listings (13 Dec 2026): handmade boards median ~£39, upper quarter ~£53.
+# About 15-20 sell a month; the price guide refines this daily.
+- {id: chessboard, name: "Large handmade wooden chess board", category: chess, query: "large handmade wooden chess board", must: '^(?=.*chess)(?=.*(hand ?made|hand.?crafted|hand.?carved|bespoke|inlaid|inlay|marquetry|artisan|solid (wood|walnut|oak|maple|mahogany|rosewood)))(?=.*(large|tournament|\b(1[6-9]|2\d)\s?(\"|in\b|inch)|\b(4[0-9]|5\d|6\d)\s?cm))', exclude: 'pieces only|travel|magnetic|plastic|vinyl|roll.?up|\bmat\b|electronic|miniature', resale: 40, sold_30d: 16, size: large, priority: 1}
