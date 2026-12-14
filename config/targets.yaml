@@ -157,3 +157,10 @@ targets:
 # Large handmade / inlaid wooden boards (added 13 Dec 2026). Resale from UK sold listings (13 Dec 2026): handmade boards median ~£39, upper quarter ~£53.
 # About 15-20 sell a month; the price guide refines this daily.
 - {id: chessboard, name: "Large handmade wooden chess board", category: chess, query: "large handmade wooden chess board", must: '^(?=.*chess)(?=.*(hand ?made|hand.?crafted|hand.?carved|bespoke|inlaid|inlay|marquetry|artisan|solid (wood|walnut|oak|maple|mahogany|rosewood)))(?=.*(large|tournament|\b(1[6-9]|2\d)\s?(\"|in\b|inch)|\b(4[0-9]|5\d|6\d)\s?cm))', exclude: 'pieces only|travel|magnetic|plastic|vinyl|roll.?up|\bmat\b|electronic|miniature', resale: 40, sold_30d: 16, size: large, priority: 1}
+
+# ---------------------------------------------------------------- JOB LOTS
+# Mixed camera lots (added 14 Dec 2026). Many are listed under Collectables > Camera Mixed Lots,
+# not under Cameras, so they need a search of their own. Resale is worked out per listing from
+# the brands its title names (settings.job_lots); the figure here only feeds the price floor.
+- {id: lotmixed, name: "Camera job lot (Camera Mixed Lots)", category: lot, query: "camera", category_ids: "45089", must: '(olympus|canon|nikon|pentax|asahi|minolta|yashica|konica|contax|leica|rollei|mamiya|hasselblad|bronica|kowa|voigtl|zeiss|fujica|topcon|ricoh)', resale: 100, size: small, priority: 1, allow_faulty: true}
+- {id: lotfilm, name: "Camera job lot (Film Cameras)", category: lot, query: "job lot cameras", category_ids: "15230", must: '^(?=.*(job ?lot|joblot|bundle|collection|\bx\s?\d|\d+\s?x\b|\d+\s+(vintage |film |35mm )*cameras)).*(olympus|canon|nikon|pentax|asahi|minolta|yashica|konica|contax|leica|rollei|mamiya|hasselblad|bronica|kowa|voigtl|zeiss|fujica|topcon|ricoh)', resale: 100, size: small, priority: 1, allow_faulty: true}

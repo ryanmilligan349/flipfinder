@@ -49,6 +49,7 @@ category_ids:
   amp: "38072"        # Guitar Amplifiers
   clothing: "1059"    # Men's Clothing only
   footwear: "93427"   # Men's Shoes
+  lot: "45089,15230"  # Camera Mixed Lots + Film Cameras (job lots live in both)
   # tech and home: no category filter
 
 # Extra rules per category: stricter profit bars and words/conditions to skip.
@@ -85,6 +86,9 @@ category_rules:
   chess:
     # boards on their own are fine; skip pieces-only, travel/magnetic sets and printed mats
     exclude_title_only: '(pieces only|\bpieces\b(?!.*\bboard\b)|travel|magnetic|plastic|vinyl|roll.?up|\bmat\b|electronic|computer|\bcnc\b|3d print|key ?ring|miniature|mini\b)'
+  lot:
+    min_profit: 30
+    exclude_title_only: '(\b(lenses|lens|flash(es)?|bags?|cases?|straps?|filters?|caps?|camcorders?|projectors?|slides?|negatives?|books?|magazines?|manuals?|tripods?)\s+only\b|\bonly\s+(lenses|bags|cases)\b|expired film|film rolls?\b(?!.*camera)|\bslides\b(?!.*camera)|cine film)'
   console:
     exclude_title: '(\bfor (nintendo|switch|gba|game ?boy|3ds|ds|ps[1-5]|psp|vita|xbox|steam deck)\b|shell|housing|case\b(?!.*(with|\+|and))|charger only|game only|games only|box only)'
 
@@ -130,8 +134,39 @@ detail_calls_per_run: 7      # full-listing lookups for promising items
 new_auction_alerts:
   enabled: true
   # which kinds of item (any priority); cameras, lenses, music gear and chess boards
-  categories: [film, digital, lens, music, synth, guitar, amp, chess]
+  categories: [film, digital, lens, music, synth, guitar, amp, chess, lot]
   max_age_hours: 24     # only auctions listed in the last day
+
+# Camera job lots: valued from what the title names (lots are untested, so no extra
+# untested discount). base + each brand mentioned + per camera if a count is given.
+job_lots:
+  base: 20
+  per_camera: 4
+  max_counted: 15
+  cap: 300
+  brands:
+    olympus: 25
+    canon: 25
+    nikon: 25
+    pentax|asahi: 25
+    minolta: 20
+    yashica: 20
+    konica: 15
+    contax: 40
+    leica: 60
+    rollei: 35
+    mamiya: 35
+    hasselblad: 80
+    bronica: 40
+    kowa: 25
+    voigtl: 25
+    zeiss|contaflex: 20
+    fujica|fujifilm|fuji: 12
+    ricoh: 12
+    topcon: 20
+    praktica|pentacon: 8
+    zenit|zorki|fed\b|kiev: 8
+    chinon|cosina|vivitar|porst|prinz|halina|agfa: 5
 
 # Categories to stop scanning altogether (their targets stay in targets.yaml)
 disabled_categories: [console]
