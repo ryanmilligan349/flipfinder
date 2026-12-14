@@ -104,9 +104,27 @@ class Verdict:
     profit: float = 0.0
     roi: float = 0.0
     resale_net: float = 0.0
+    resale: float = 0.0     # resale value used (a lot's is worked out from its title)
     max_bid: Optional[float] = None
     flags: list = field(default_factory=list)
     untested: bool = False
+
+
+def lot_resale(title: str, s: Settings) -> float:
+    """Rough resale of a camera job lot from what its title names: a base, plus a value for
+    each brand mentioned (good brands count more), plus a little per camera if a count is given.
+    Lots are split and sold one by one, so this is what the named cameras usually fetch untested."""
+    cfg = s.raw.get("job_lots") or {}
+    low = title.lower()
+    value = float(cfg.get("base", 20))
+    for brand, worth in (cfg.get("brands") or {}).items():
+        if re.search(brand, low):
+            value += float(worth)
+    m = re.search(r"\b(\d{1,2})\s*(x\s*)?(vintage\s+|film\s+|35mm\s+|slr\s+|old\s+|mixed\s+)*cameras?\b|\bx\s?(\d{1,2})\b|\b(\d{1,2})\s?x\b", low)
+    if m:
+        n = int(next(g for g in (m.group(1), m.group(4), m.group(5)) if g))
+        value += min(n, int(cfg.get("max_counted", 15))) * float(cfg.get("per_camera", 4))
+    return min(value, float(cfg.get("cap", 300)))
 
 
 def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False) -> Verdict:
@@ -138,10 +156,11 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     if faulty and not t.allow_faulty:
         return Verdict(False, "faulty / for parts")
     untested = bool(re.search(s.untested_words, clean, re.I))
+    is_lot = t.category == "lot"
 
     flags = []
     risk = 0.0
-    if untested:
+    if untested and not is_lot:  # a lot's value is already an untested value
         risk += s.risk["untested"]
         flags.append("untested")
     if lst.returns_accepted is False:
@@ -155,7 +174,7 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     if t.fake_risk:
         flags.append("check authenticity")
 
-    resale = t.expected_resale
+    resale = lot_resale(lst.title, s) if is_lot else t.expected_resale
     post_out = s.outbound_postage.get(t.size, 5.0)
     net = resale * (1 - s.sell_fee_rate) - s.sell_fee_fixed - post_out
     net_risked = net * (1 - risk)
@@ -164,8 +183,8 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
 
     if lst.is_auction:
         afloor = s.raw.get("auction_min_price_ratio", 0)
-        if afloor and lst.total < t.expected_resale * afloor:
-            return Verdict(False, f"auction under {afloor:.0%} of £{t.expected_resale:.0f} – likely a part or accessory")
+        if afloor and not is_lot and lst.total < resale * afloor:
+            return Verdict(False, f"auction under {afloor:.0%} of £{resale:.0f} – likely a part or accessory")
         # recommend a ceiling: the most you can pay and still hit min profit & ROI
         ship = lst.shipping if lst.shipping is not None else 4.0
         ceiling = min(net_risked - min_profit, net_risked / (1 + min_roi)) - ship
@@ -174,11 +193,12 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
         ok = lst.total + 0.01 < ceiling + ship and ceiling + ship <= s.max_spend
         return Verdict(ok, "auction below ceiling" if ok else "current bid already too high",
                        profit=round(profit, 2), roi=round(profit / max(lst.total, 1), 2),
-                       resale_net=round(net, 2), max_bid=ceiling, flags=flags, untested=untested)
+                       resale_net=round(net, 2), max_bid=ceiling, flags=flags, untested=untested,
+                       resale=round(resale, 2))
 
     cost = lst.total
     floor = s.raw.get("min_price_ratio", 0)
-    if floor and cost < resale * floor:
+    if floor and not is_lot and cost < resale * floor:
         return Verdict(False, f"suspiciously cheap (under {floor:.0%} of £{resale:.0f}) – likely accessory or scam")
     fake_floor = s.raw.get("fake_risk_min_ratio", 0)
     if t.fake_risk and fake_floor and cost < resale * fake_floor:
@@ -192,7 +212,7 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     ok = profit >= min_profit and roi >= min_roi
     return Verdict(ok, "deal" if ok else f"profit £{profit:.0f} / ROI {roi:.0%} too low",
                    profit=round(profit, 2), roi=round(roi, 2), resale_net=round(net, 2),
-                   flags=flags, untested=untested)
+                   flags=flags, untested=untested, resale=round(resale, 2))
 
 
 def match_target(title: str, targets: list) -> Optional[Target]:
