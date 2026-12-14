@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from flipfinder import config as cfg  # noqa: E402
-from flipfinder.scoring import evaluate, match_target, parse_summary  # noqa: E402
+from flipfinder.scoring import evaluate, lot_resale, match_target, parse_summary  # noqa: E402
 
 FIX = ROOT / "tests" / "fixtures"
 
@@ -218,3 +218,31 @@ class Dec13Scope(unittest.TestCase):
         for bad in ("Large handmade chess pieces only", "Magnetic travel chess set handmade",
                     "Handmade chess board 12 inch", "Vintage large chess board"):
             self.assertFalse(t.title_matches(bad), bad)
+
+
+class JobLots(unittest.TestCase):
+    """Camera job lots (added 14 Dec 2026), e.g. the St Luke's lot in Camera Mixed Lots."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.s = cfg.load()
+        cls.t = {t.id: t for t in cls.s.targets}
+
+    def test_lot_targets_search_mixed_lots_category(self):
+        self.assertEqual(self.s.cat_ids(self.t["lotmixed"]), "45089")
+
+    def test_st_lukes_lot_alerts_with_a_sensible_max_bid(self):
+        title = "Job Lot Vintage Film Cameras Canon EOS 300 Olympus Zenit Kowa Lenses Untested"
+        lst = item(title, 30, buyingOptions=["AUCTION"], currentBidPrice={"value": "30"})
+        v = evaluate(lst, self.t["lotmixed"], self.s)
+        self.assertTrue(v.ok, v.reason)
+        self.assertTrue(50 <= v.max_bid <= 90, v.max_bid)
+
+    def test_more_named_brands_are_worth_more(self):
+        self.assertGreater(lot_resale("Job Lot 9 cameras Canon Nikon Olympus Pentax", self.s),
+                           lot_resale("job lot cameras Canon", self.s))
+
+    def test_not_whole_camera_lots_rejected(self):
+        for title in ("Canon lenses only job lot", "Kodak Instamatic job lot x6"):
+            t = self.t["lotmixed"]
+            self.assertFalse(t.title_matches(title) and evaluate(item(title, 20), t, self.s).ok, title)
