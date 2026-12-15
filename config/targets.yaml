@@ -183,3 +183,21 @@ targets:
 - {id: canonentry, name: "Canon 450D / 500D / 1100D kit", category: digital, query: "canon eos 1100d 500d 450d", must: '\b(450d|500d|1100d|1000d|550d)\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm|for parts|spares|faulty', resale: 95, size: small, priority: 2}
 - {id: nikonentry, name: "Nikon D3100 / D3200 / D5100", category: digital, query: "nikon d3100 d3200", must: '\bd(3100|3200|5100)\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm|for parts|spares|faulty', resale: 120, size: small, priority: 2}
 - {id: m43entry, name: "Olympus E-PM2 / Panasonic GX1 / G3", category: digital, query: "olympus e-pm2 panasonic gx1", must: '\b(e-?pm2|e-?pl5|e-?pl6|gx1|dmc-?gx1|dmc-?g3)\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm|for parts|spares|faulty', resale: 95, size: small, priority: 2}
+
+# ---------------------------------------------------------------- GOOD COMPACTS & RANGEFINDERS (added 15 Dec 2026)
+# Resale = typical UK sold price for a working one (rough until the price guide refines it).
+- {id: himatic7sii, name: "Minolta Hi-Matic 7sII", category: film, query: "minolta hi-matic 7sii", must: 'hi-?matic ?7 ?s ?(ii|2)\b|7 ?s ?ii\b', exclude: 'case only|flash only|manual only|hood only', resale: 85, size: small, priority: 1}
+- {id: himatic, name: "Minolta Hi-Matic 7 / 7s / 9 / E / F", category: film, query: "minolta hi-matic", must: 'hi-?matic ?(7s?|9|e|f)\b', exclude: '7 ?s ?(ii|2)\b|\baf\b|case only|flash only|manual only', resale: 40, size: small, priority: 2}
+- {id: canonetql17, name: "Canon Canonet QL17 / QL19 GIII", category: film, query: "canon canonet ql17", must: 'canonet|ql ?1[79]\b', exclude: 'case only|hood only|manual only|28\b', resale: 70, size: small, priority: 1}
+- {id: oly35rc, name: "Olympus 35 RC", category: film, query: "olympus 35 rc", must: '35 ?rc\b', exclude: 'case only|manual only', resale: 65, size: small, priority: 1}
+- {id: oly35rd, name: "Olympus 35 RD", category: film, query: "olympus 35 rd", must: '35 ?rd\b', exclude: 'case only|manual only', resale: 110, size: small, priority: 1}
+- {id: xa3xa1, name: "Olympus XA3 / XA4", category: film, query: "olympus xa3", must: 'xa ?[34]\b', exclude: 'flash only|case only', resale: 40, size: small, priority: 2}
+- {id: minox35, name: "Minox 35 (EL / GT / GL / ML)", category: film, query: "minox 35", must: 'minox ?35', exclude: 'flash only|case only|manual only|filter', resale: 50, size: small, priority: 2}
+- {id: yashicat3, name: "Yashica T2 / T3 / T3 Super", category: film, query: "yashica t3", must: 'yashica.*\bt ?[23]\b|t3 super|kyocera t ?(proof|scope)', exclude: 'case only|zoom', resale: 75, size: small, priority: 1}
+- {id: espiomini, name: "Pentax Espio Mini / UC-1", category: film, query: "pentax espio mini", must: 'espio mini|\buc-?1\b', exclude: 'case only', resale: 90, size: small, priority: 2}
+- {id: ricohr1, name: "Ricoh R1 / R1s / FF-1", category: film, query: "ricoh r1 35mm", must: 'ricoh (r ?1s?|ff-?1s?)\b', exclude: 'case only|\bgr\b', resale: 60, size: small, priority: 2}
+- {id: nikonlite, name: "Nikon Lite Touch / AF600 / 35AF", category: film, query: "nikon lite touch", must: 'lite ?touch(?! ?zoom)|\baf ?600\b|nikon (35 ?af|af ?3)\b', exclude: 'case only|zoom', resale: 65, size: small, priority: 2}
+- {id: leicamini, name: "Leica Mini / Mini II / Minilux", category: film, query: "leica mini 35mm", must: 'leica (mini|c1|minilux)', exclude: 'zoom|case only|strap', resale: 90, size: small, priority: 2, fake_risk: false}
+- {id: contaxtvs, name: "Contax TVS / T / T3", category: film, query: "contax tvs", must: 'contax (tvs|t3|t\b)', exclude: 'case only|strap|box only|t2', resale: 220, size: small, priority: 2}
+- {id: minoltaafc, name: "Minolta AF-C / TC-1 / Riva Mini", category: film, query: "minolta af-c", must: 'minolta (af-?c|tc-?1|riva mini|prod ?20)', exclude: 'case only', resale: 60, size: small, priority: 2}
+- {id: olyfamily, name: "Olympus Pen / Pen F / Trip MD2 / Wide", category: film, query: "olympus pen half frame", must: 'olympus pen ?(d|f|ft|s|w)\b|pen-?f\b', exclude: 'e-?p|e-?pl|digital|case only|\bee', resale: 70, size: small, priority: 2}

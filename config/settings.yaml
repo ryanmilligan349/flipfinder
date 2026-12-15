@@ -25,7 +25,7 @@ outbound_postage:
 
 # Risk adjustments (applied to the expected resale value)
 risk:
-  untested: 0.35        # "untested / as seen / not tested" knocks 35% off the expected resale
+  untested: 0.20        # "untested / as seen / not tested" knocks 20% off the expected resale
   no_returns: 0.05      # private seller, no returns
   low_feedback: 0.10    # seller feedback score below min_feedback_score
   auction_buffer: 0.0   # auctions are scored on a recommended MAX BID instead
@@ -118,6 +118,9 @@ min_sold_30d: 10
 # Never send more than this many alerts in one run (stops floods after config changes)
 max_alerts_per_run: 8
 
+# Untested items still alert, with a lower profit bar and a clear "untested" flag
+untested_min_profit: 12
+untested_min_roi: 0.30
 # Words that mean "untested" (allowed, but risk-discounted)
 untested_words: '(untested|not tested|as seen|sold as seen|as is|spares or repair|spares/repair|spares & repair|unchecked)'
 # Words that mean "for parts / faulty" (skipped unless a target sets allow_faulty: true)
