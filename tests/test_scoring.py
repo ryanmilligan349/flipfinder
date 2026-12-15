@@ -246,3 +246,18 @@ class JobLots(unittest.TestCase):
         for title in ("Canon lenses only job lot", "Kodak Instamatic job lot x6"):
             t = self.t["lotmixed"]
             self.assertFalse(t.title_matches(title) and evaluate(item(title, 20), t, self.s).ok, title)
+
+
+class Digicams(unittest.TestCase):
+    """Y2K digicam targets (added 15 Dec 2026)."""
+
+    def test_digicam_titles(self):
+        t = {x.id: x for x in cfg.load().targets}
+        for tid, title, want in [
+            ("finepixf31", "Fujifilm FinePix F31fd 6.3MP Digital Camera", True),
+            ("cybershot", "Sony Cyber-shot DSC-W80 7.2MP", True),
+            ("cybershot", "Sony Cyber-shot DSC-RX100", False),
+            ("mjudigital", "Olympus mju II 35mm film camera", False),
+            ("epl3", "Olympus PEN E-PL3 + 14-42mm kit", True),
+        ]:
+            self.assertEqual(t[tid].title_matches(title), want, title)
