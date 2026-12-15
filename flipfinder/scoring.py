@@ -127,7 +127,8 @@ def lot_resale(title: str, s: Settings) -> float:
     return min(value, float(cfg.get("cap", 300)))
 
 
-def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False) -> Verdict:
+def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False,
+             new_auction: bool = False) -> Verdict:
     text = lst.title + (" " + lst.description if use_description else "")
     clean = NEGATED.sub(" ", text)
 
@@ -180,10 +181,15 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     net_risked = net * (1 - risk)
     min_profit = rules.get("min_profit", s.min_profit)
     min_roi = rules.get("min_roi", s.min_roi)
+    if untested and not is_lot:
+        # untested gear is a gamble you want to hear about: a lower bar, clearly flagged
+        min_profit = min(min_profit, s.raw.get("untested_min_profit", min_profit))
+        min_roi = min(min_roi, s.raw.get("untested_min_roi", min_roi))
 
     if lst.is_auction:
         afloor = s.raw.get("auction_min_price_ratio", 0)
-        if afloor and not is_lot and lst.total < resale * afloor:
+        # a just-started auction sits at its opening bid (often 99p), so the floor doesn't apply
+        if afloor and not is_lot and not new_auction and lst.total < resale * afloor:
             return Verdict(False, f"auction under {afloor:.0%} of £{resale:.0f} – likely a part or accessory")
         # recommend a ceiling: the most you can pay and still hit min profit & ROI
         ship = lst.shipping if lst.shipping is not None else 4.0

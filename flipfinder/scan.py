@@ -95,7 +95,7 @@ def run(args) -> int:
 
     def process(lst: Listing, t, key: str, new_auction: bool = False):
         nonlocal detail_left, ai_left, sent
-        v = evaluate(lst, t, s)
+        v = evaluate(lst, t, s, new_auction=new_auction)
         if not v.ok:
             return
         # Promising: fetch full listing (returns policy, description) if budget allows
@@ -105,7 +105,7 @@ def run(args) -> int:
                 enrich_with_detail(lst, client.get_item(lst.item_id))
             except EbayError as e:
                 print(f"detail failed {lst.item_id}: {e}")
-            v = evaluate(lst, t, s, use_description=True)
+            v = evaluate(lst, t, s, use_description=True, new_auction=new_auction)
             if not v.ok:
                 report.append(f"  ✗ {t.id}: {lst.title[:60]} – {v.reason} (after reading listing)")
                 return
