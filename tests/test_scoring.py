@@ -261,3 +261,32 @@ class Digicams(unittest.TestCase):
             ("epl3", "Olympus PEN E-PL3 + 14-42mm kit", True),
         ]:
             self.assertEqual(t[tid].title_matches(title), want, title)
+
+
+class UntestedAndNewAuctions(unittest.TestCase):
+    """15 Dec 2026: untested items alert on a lower bar; fresh auctions at 99p aren't floored."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.s = cfg.load()
+        cls.t = {t.id: t for t in cls.s.targets}
+
+    def test_untested_cheap_compact_alerts(self):
+        v = evaluate(item("Minolta Hi-Matic 7sII rangefinder untested", 30), self.t["himatic7sii"], self.s)
+        self.assertTrue(v.ok, v.reason)
+        self.assertIn("untested", v.flags)
+
+    def test_fresh_auction_at_99p_not_floored(self):
+        auc = dict(buyingOptions=["AUCTION"], currentBidPrice={"value": "0.99"})
+        lst = item("Minolta Hi-Matic 7sII rangefinder untested", 0.99, **auc)
+        self.assertTrue(evaluate(lst, self.t["himatic7sii"], self.s, new_auction=True).ok)
+        self.assertFalse(evaluate(lst, self.t["himatic7sii"], self.s).ok)
+
+    def test_compact_titles(self):
+        for tid, title, want in [
+            ("himatic7sii", "Minolta HI-MATIC 7S II 35mm Film Rangefinder", True),
+            ("himatic", "Minolta Hi-Matic 7sII rangefinder", False),
+            ("canonetql17", "Canon Canonet QL17 GIII rangefinder", True),
+            ("yashicat3", "Yashica T3 Super Film Camera Carl Zeiss Tessar", True),
+        ]:
+            self.assertEqual(self.t[tid].title_matches(title), want, title)
