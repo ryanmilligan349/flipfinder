@@ -105,6 +105,17 @@ python -m flipfinder.check --telegram         # sends a test Telegram message
 
 ---
 
+## Controlling it from Telegram
+
+Message the bot. It reads commands at the start of each scan, so replies can take 10 minutes or so.
+
+- `/stock 334` sets what is tied up in unsold stock. `/stock +22` after a buy, `/stock -16` after a sale (use what it cost you).
+- Over `stock.limit` in `settings.yaml`, only standout deals alert.
+- `/pause`, `/resume`, `/status`.
+
+Camera prices come from `config/sold_prices.yaml` (UK sold listings). Refresh that file and its `checked` date
+every few months. After 120 days it is ignored and the older figures are used.
+
 ## Tuning it
 
 - **Too many alerts:** raise `min_profit` (e.g. 30) or `min_roi` (e.g. 0.4).
