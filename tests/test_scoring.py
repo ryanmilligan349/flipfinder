@@ -157,7 +157,7 @@ class RealAlertRegressions(unittest.TestCase):
             ("squiercv", "Squier Classic Vibe Stratocaster electric guitar", 150),
             ("kitchenaid", "KitchenAid Artisan Stand Mixer 4.8L Empire Red with bowl and beater", 80),
             ("ipodclassic", "Apple iPod Classic 7th Gen 160GB Silver", 35),
-            ("ccdcompact", "Canon Digital IXUS 70 7.1MP Compact Digital Camera", 12),
+            ("ixus70", "Canon Digital IXUS 70 7.1MP Compact Digital Camera", 12),
             ("sm7b", "Shure SM7B Dynamic Vocal Microphone", 60),
         ]
         for tid, title, price in good:
@@ -254,7 +254,7 @@ class Digicams(unittest.TestCase):
     def test_digicam_titles(self):
         t = {x.id: x for x in cfg.load().targets}
         for tid, title, want in [
-            ("finepixf31", "Fujifilm FinePix F31fd 6.3MP Digital Camera", True),
+            ("f31fd", "Fujifilm FinePix F31fd 6.3MP Digital Camera", True),
             ("cybershot", "Sony Cyber-shot DSC-W80 7.2MP", True),
             ("cybershot", "Sony Cyber-shot DSC-RX100", False),
             ("mjudigital", "Olympus mju II 35mm film camera", False),
@@ -286,7 +286,8 @@ class UntestedAndNewAuctions(unittest.TestCase):
         for tid, title, want in [
             ("himatic7sii", "Minolta HI-MATIC 7S II 35mm Film Rangefinder", True),
             ("himatic", "Minolta Hi-Matic 7sII rangefinder", False),
-            ("canonetql17", "Canon Canonet QL17 GIII rangefinder", True),
+            ("canonetgiii", "Canon Canonet QL17 GIII rangefinder", True),
+            ("canonetql17", "Canon Canonet QL17 GIII rangefinder", False),
             ("yashicat3", "Yashica T3 Super Film Camera Carl Zeiss Tessar", True),
         ]:
             self.assertEqual(self.t[tid].title_matches(title), want, title)
