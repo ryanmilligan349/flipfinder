@@ -1,6 +1,7 @@
 """Turn an eBay listing into a deal score."""
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -108,6 +109,17 @@ class Verdict:
     max_bid: Optional[float] = None
     flags: list = field(default_factory=list)
     untested: bool = False
+    speed: float = 0.7      # 0.35 (slow seller) to 1.0 (sells about weekly or faster)
+
+    @property
+    def score(self) -> float:
+        """What decides which deals you hear about first: profit, weighted by how fast it sells."""
+        return self.profit * self.speed
+
+
+def sale_speed(t: Target) -> float:
+    pw = t.per_week if t.per_week is not None else (t.sold_30d / 4.3 if t.sold_30d else None)
+    return 0.7 if pw is None else max(0.35, min(1.0, pw / 4))
 
 
 def lot_resale(title: str, s: Settings) -> float:
@@ -128,7 +140,14 @@ def lot_resale(title: str, s: Settings) -> float:
 
 
 def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False,
-             new_auction: bool = False) -> Verdict:
+             new_auction: bool = False, over_stock: bool = False) -> Verdict:
+    v = _evaluate(lst, t, s, use_description, new_auction, over_stock)
+    v.speed = sale_speed(t)
+    return v
+
+
+def _evaluate(lst: Listing, t: Target, s: Settings, use_description: bool, new_auction: bool,
+              over_stock: bool) -> Verdict:
     text = lst.title + (" " + lst.description if use_description else "")
     clean = NEGATED.sub(" ", text)
 
@@ -162,7 +181,8 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
     flags = []
     risk = 0.0
     if untested and not is_lot:  # a lot's value is already an untested value
-        risk += s.risk["untested"]
+        if not t.working:        # with sold prices, the untested value is worked out below instead
+            risk += s.risk["untested"]
         flags.append("untested")
     if lst.returns_accepted is False:
         risk += s.risk["no_returns"]
@@ -176,6 +196,16 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
         flags.append("check authenticity")
 
     resale = lot_resale(lst.title, s) if is_lot else t.expected_resale
+    full = resale
+    max_cost = None
+    if t.working and untested:
+        # some work and sell as tested, the rest go as spares
+        p = s.raw.get("untested_works_chance", 0.5)
+        resale = p * resale + (1 - p) * min(t.untested_value, resale)
+        max_cost = t.working * s.raw.get("untested_max_share", 0.4)
+    falling = t.trend is not None and t.trend <= s.raw.get("falling_trend", -1)
+    if falling:
+        flags.append(f"price falling ({t.trend:+.0%} in 6 months)")
     post_out = s.outbound_postage.get(t.size, 5.0)
     net = resale * (1 - s.sell_fee_rate) - s.sell_fee_fixed - post_out
     net_risked = net * (1 - risk)
@@ -186,6 +216,13 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
         min_profit = min(min_profit, s.raw.get("untested_min_profit", min_profit))
         min_roi = min(min_roi, s.raw.get("untested_min_roi", min_roi))
 
+    if falling:
+        min_roi = max(min_roi, s.raw.get("falling_min_roi", min_roi))
+    if over_stock:
+        st = s.raw.get("stock") or {}
+        min_profit = max(min_profit, st.get("over_min_profit", min_profit))
+        min_roi = max(min_roi, st.get("over_min_roi", min_roi))
+
     if lst.is_auction:
         afloor = s.raw.get("auction_min_price_ratio", 0)
         # a just-started auction sits at its opening bid (often 99p), so the floor doesn't apply
@@ -194,7 +231,9 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
         # recommend a ceiling: the most you can pay and still hit min profit & ROI
         ship = lst.shipping if lst.shipping is not None else 4.0
         ceiling = min(net_risked - min_profit, net_risked / (1 + min_roi)) - ship
-        ceiling = round(max(0.0, ceiling), 0)
+        if max_cost is not None:
+            ceiling = min(ceiling, max_cost - ship)
+        ceiling = float(math.floor(max(0.0, ceiling)))
         profit = net_risked - lst.total
         ok = lst.total + 0.01 < ceiling + ship and ceiling + ship <= s.max_spend
         return Verdict(ok, "auction below ceiling" if ok else "current bid already too high",
@@ -204,8 +243,11 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
 
     cost = lst.total
     floor = s.raw.get("min_price_ratio", 0)
-    if floor and not is_lot and cost < resale * floor:
-        return Verdict(False, f"suspiciously cheap (under {floor:.0%} of £{resale:.0f}) – likely accessory or scam")
+    low = full * floor
+    if t.working:  # a real untested one can sell for well under 30% of a working one
+        low = min(low, 0.3 * t.untested_value if untested else 0.4 * t.untested_value)
+    if floor and not is_lot and cost < low:
+        return Verdict(False, f"suspiciously cheap (under £{low:.0f}) – likely accessory or scam")
     fake_floor = s.raw.get("fake_risk_min_ratio", 0)
     if t.fake_risk and fake_floor and cost < resale * fake_floor:
         return Verdict(False, f"too cheap to be genuine (under {fake_floor:.0%} of £{resale:.0f}) – likely fake")
@@ -213,6 +255,8 @@ def evaluate(lst: Listing, t: Target, s: Settings, use_description: bool = False
         return Verdict(False, "over max spend")
     if cost < s.min_spend:
         return Verdict(False, "under min spend")
+    if max_cost is not None and cost > max_cost:
+        return Verdict(False, f"over £{max_cost:.0f}, your ceiling for an untested one")
     profit = net_risked - cost
     roi = profit / cost if cost else 0
     ok = profit >= min_profit and roi >= min_roi

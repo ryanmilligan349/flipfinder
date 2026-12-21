@@ -33,7 +33,8 @@ def early_offer(current: float, max_bid: float) -> float:
     return round(min(max_bid * 0.85, max(current * 1.5, max_bid * 0.6)))
 
 
-def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None, new_auction: bool = False) -> str:
+def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None, new_auction: bool = False,
+                 over_stock: bool = False) -> str:
     e = html.escape
     lines = []
     if new_auction:
@@ -49,12 +50,18 @@ def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None,
     if t.category == "lot":
         lines.append(f"📦 Job lot: named brands worth ~£{v.resale:.0f} untested, sold one by one → net £{v.resale_net:.0f}")
         lines.append("🔍 Check the photos: the title rarely lists everything")
+    elif t.working:
+        lines.append(f"📈 Sells for ~£{t.expected_resale:.0f} working, ~£{t.untested_value:.0f} untested (UK sold)")
+        if v.untested:
+            lines.append(f"🎲 Valued at £{v.resale:.0f}: an even chance it works" if v.resale else "")
     else:
         resale_src = f"sold guide £{t.resale:.0f}"
         if t.market_resale:
             resale_src += f", live asks → £{t.market_resale:.0f}"
         lines.append(f"📈 Resale ~£{t.expected_resale:.0f} ({resale_src}) → net £{v.resale_net:.0f}")
-    if t.sold_30d:
+    if t.per_week:
+        lines.append(f"🔁 Sells ~{t.per_week:g} a week in the UK")
+    elif t.sold_30d:
         lines.append(f"🔁 Sells ~{t.sold_30d:.0f}/month in the UK")
     if lst.is_auction:
         lines.append(f"🎯 <b>Max bid £{v.max_bid:.0f}</b> (est. profit at current bid £{v.profit:.0f})")
@@ -71,6 +78,8 @@ def format_alert(lst: Listing, t: Target, v: Verdict, ai: Optional[dict] = None,
     lines.append(f"👤 {seller}")
     if lst.condition:
         lines.append(f"🏷 {e(lst.condition)}")
+    if over_stock:
+        lines.append("📦 You're over your stock limit. Sell something first unless this is a standout")
     if v.flags:
         lines.append("⚠️ " + e(", ".join(v.flags)))
     if ai:
@@ -91,6 +100,18 @@ class Telegram:
     @property
     def configured(self) -> bool:
         return bool(self.token and self.chat_id)
+
+    def updates(self, offset: int) -> list:
+        """New messages sent to the bot since the last run."""
+        if not self.configured:
+            return []
+        try:
+            r = requests.get(f"https://api.telegram.org/bot{self.token}/getUpdates",
+                             params={"offset": offset, "timeout": 0}, timeout=20)
+            return r.json().get("result", []) if r.ok else []
+        except (requests.RequestException, ValueError):
+            print("Telegram: couldn't read commands this run")
+            return []
 
     def send(self, text: str, url: Optional[str] = None, photo: Optional[str] = None) -> bool:
         if not self.configured:

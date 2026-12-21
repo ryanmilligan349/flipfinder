@@ -16,6 +16,7 @@ from pathlib import Path
 
 from . import config as cfg
 from .ebay import EbayClient, EbayError
+from .commands import handle_commands
 from .notify import Telegram, format_alert
 from .scoring import Listing, enrich_with_detail, evaluate, match_target, now, parse_summary
 from .state import State
@@ -87,46 +88,66 @@ def run(args) -> int:
             return 2
 
     tg = Telegram()
+    if not args.dry_run and not args.fixtures:
+        handle_commands(tg, state, s)
+    if state.data.get("paused"):
+        if not args.dry_run:
+            state.save()
+        print(f"run {run_no}: paused from Telegram, nothing searched")
+        return 0
     ai_cfg = s.ai_vetting or {}
     ai_left = ai_cfg.get("max_per_run", 0) if ai_cfg.get("enabled") else 0
     detail_left = s.detail_calls_per_run
     sent = 0
     report = []
 
-    def process(lst: Listing, t, key: str, new_auction: bool = False):
+    tied, limit = state.data.get("stock"), (s.raw.get("stock") or {}).get("limit")
+    over = tied is not None and limit is not None and tied > limit
+    cands = {}  # item id -> (listing, target, alert key, seen key, new auction?, verdict)
+
+    def consider(lst: Listing, t, key: str, seen_key=None, new_auction: bool = False):
+        v = evaluate(lst, t, s, new_auction=new_auction, over_stock=over)
+        if v.ok and lst.item_id not in cands:
+            cands[lst.item_id] = (lst, t, key, seen_key, new_auction, v)
+
+    def later(seen_key):
+        """Forget we saw it, so the next run looks again."""
+        if seen_key:
+            state.data["seen"].pop(seen_key, None)
+
+    def send_best():
+        """Best deals first, so a busy run drops the weakest and not whatever came last."""
         nonlocal detail_left, ai_left, sent
-        v = evaluate(lst, t, s, new_auction=new_auction)
-        if not v.ok:
-            return
-        # Promising: fetch full listing (returns policy, description) if budget allows
-        if detail_left > 0:
+        for lst, t, key, seen_key, new_auction, v in sorted(cands.values(), key=lambda c: -c[5].score):
+            if sent >= s.raw.get("max_alerts_per_run", 8) or detail_left <= 0:
+                report.append(f"  … {t.id}: {lst.title[:60]} – will look again next run")
+                later(seen_key)
+                continue
+            # read the full listing first (returns policy, description)
             detail_left -= 1
             try:
                 enrich_with_detail(lst, client.get_item(lst.item_id))
             except EbayError as e:
                 print(f"detail failed {lst.item_id}: {e}")
-            v = evaluate(lst, t, s, use_description=True, new_auction=new_auction)
+            v = evaluate(lst, t, s, use_description=True, new_auction=new_auction, over_stock=over)
             if not v.ok:
                 report.append(f"  ✗ {t.id}: {lst.title[:60]} – {v.reason} (after reading listing)")
-                return
-        ai = None
-        if ai_left > 0:
-            ai_left -= 1
-            ai = vet(lst, t, v, ai_cfg.get("model", "claude-haiku-5-5"))
-            if ai and ai.get("verdict") == "skip" and ai_cfg.get("drop_on_skip", False):
-                report.append(f"  ✗ {t.id}: {lst.title[:60]} – AI says skip")
-                return
-        if sent >= s.raw.get("max_alerts_per_run", 8):
-            report.append(f"  … {t.id}: {lst.title[:60]} – alert cap reached, will retry next run")
-            return
-        msg = format_alert(lst, t, v, ai, new_auction=new_auction)
-        report.append(f"  ✓ ALERT {t.id}: {lst.title[:60]} £{lst.total:.0f} profit £{v.profit:.0f}")
-        if not args.dry_run:
-            tg.send(msg, url=lst.url, photo=lst.image)
-            state.mark_alerted(key, {"id": lst.item_id, "target": t.id, "total": lst.total, "profit": v.profit})
-        else:
-            print(msg + "\n" + lst.url + "\n")
-        sent += 1
+                continue
+            ai = None
+            if ai_left > 0:
+                ai_left -= 1
+                ai = vet(lst, t, v, ai_cfg.get("model", "claude-haiku-5-5"))
+                if ai and ai.get("verdict") == "skip" and ai_cfg.get("drop_on_skip", False):
+                    report.append(f"  ✗ {t.id}: {lst.title[:60]} – AI says skip")
+                    continue
+            msg = format_alert(lst, t, v, ai, new_auction=new_auction, over_stock=over)
+            report.append(f"  ✓ ALERT {t.id}: {lst.title[:60]} £{lst.total:.0f} profit £{v.profit:.0f}")
+            if not args.dry_run:
+                tg.send(msg, url=lst.url, photo=lst.image)
+                state.mark_alerted(key, {"id": lst.item_id, "target": t.id, "total": lst.total, "profit": v.profit})
+            else:
+                print(msg + "\n" + lst.url + "\n")
+            sent += 1
 
     na_cfg = s.raw.get("new_auction_alerts") or {}
     na_on = bool(na_cfg.get("enabled"))
@@ -158,12 +179,12 @@ def run(args) -> int:
                 if (wanted and na_on and fresh
                         and not state.seen(key) and not state.alerted(key)):
                     state.mark_seen(key)
-                    process(lst, tt, key, new_auction=True)
+                    consider(lst, tt, key, seen_key=key, new_auction=True)
                 continue
             if not tt:
                 continue  # not ours; leave unseen so the right search can still pick it up
             state.mark_seen(iid)
-            process(lst, tt, f"bin:{iid}")
+            consider(lst, tt, f"bin:{iid}", seen_key=iid)
 
     # ---- pass 2: auctions ending soon (priority-1 targets, rotating)
     p1 = sorted([t for t in s.targets if t.priority <= 1], key=lambda t: t.id)
@@ -188,7 +209,9 @@ def run(args) -> int:
                     continue
                 tt = t if t.title_matches(lst.title) else match_target(lst.title, [x for x in s.targets if x.category == t.category])
                 if tt:
-                    process(lst, tt, key)
+                    consider(lst, tt, key)
+
+    send_best()
 
     state.bump("runs")
     state.bump("alerts", sent)
