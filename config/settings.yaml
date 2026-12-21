@@ -18,10 +18,30 @@ sell_fee_rate: 0.0
 sell_fee_fixed: 0.0
 # Postage you'll pay when you resell, by item size
 outbound_postage:
-  small: 3.50     # compacts, lenses, pedals, handhelds
-  medium: 5.50    # SLRs, consoles, headphones
+  # buyers pay postage on both eBay and Vinted, so small and medium are just packaging
+  small: 1.00     # compacts, lenses, pedals, handhelds
+  medium: 1.50    # SLRs, consoles, headphones
   large: 9.00     # coats, mixers, big synths, cast iron
   xl: 20.00       # guitars and amps (courier)
+
+# ---- Sold prices (config/sold_prices.yaml) ----
+sold_price_max_age_days: 120  # older than this: fall back to targets.yaml + live asking prices
+sale_vs_median: 0.92          # your first 11 checked sales fetched 92% of the working median
+untested_works_chance: 0.50   # assumption: half of untested buys turn out to work. Change it as your tests add up
+untested_max_share: 0.40      # never pay more than this share of the working median for an untested one
+falling_trend: -0.12          # price down this much on the previous 6 months = falling
+falling_min_roi: 0.60         # and falling models need at least this return
+
+# ---- Stock budget ----
+# Tell the bot what is tied up in unsold stock: /stock 334 (or /stock +22 when you buy, /stock -16 when you sell).
+# Over the limit, only standout deals come through. /pause and /resume switch alerts off and on.
+stock:
+  limit: 150
+  over_min_profit: 40
+  over_min_roi: 1.0
+
+# Categories searched least often, so the API budget goes on cameras, lenses, music gear and chess boards
+low_priority_categories: [clothing, footwear, tech, home]
 
 # Risk adjustments (applied to the expected resale value)
 risk:

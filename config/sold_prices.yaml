@@ -1,0 +1,58 @@
+# UK sold prices for cameras (eBay Terapeak, last 12 months, checked 20 Dec 2026).
+# working  = median of sales titled tested/working      untested = median titled untested/spares
+# avg6m    = average of all non-parts sales, last 6 months   trend = change on the 6 months before
+# These replace the resale figures in targets.yaml until they are settings.sold_price_max_age_days old.
+checked: 2026-12-20
+prices:
+  om2n: {working: 123, untested: 36, avg6m: 85, trend: 0.03, per_week: 7.8, tested_sales: 112}
+  om1: {working: 110, untested: 31, avg6m: 95, trend: 0.04, per_week: 9.5, tested_sales: 185}
+  om10: {working: 56, untested: 15, avg6m: 43, trend: 0, per_week: 8, tested_sales: 87}
+  xa: {working: 103, untested: 26, avg6m: 83, trend: -0.05, per_week: 2.4, tested_sales: 68}
+  xa2: {working: 74, untested: 16, avg6m: 63, trend: 0.01, per_week: 6.1, tested_sales: 188}
+  trip35: {working: 73, untested: 26, avg6m: 52, trend: -0.09, per_week: 6.5, tested_sales: 159}
+  mju2: {working: 285, untested: 53, avg6m: 231, trend: 0, per_week: 5.9, tested_sales: 165}
+  mju1: {working: 86, untested: 26, avg6m: 87, trend: 0.04, per_week: 8.1, tested_sales: 244}
+  olyaf1: {working: 57, untested: 21, avg6m: 50, trend: -0.03, per_week: 2.4, tested_sales: 54}
+  os35sp: {working: 156, untested: 79, avg6m: 118, trend: -0.23, per_week: 3, tested_sales: 70}
+  mx: {working: 79, untested: 41, avg6m: 59, trend: -0.18, per_week: 4.8, tested_sales: 88}
+  mesuper: {working: 61, untested: 15, avg6m: 42, trend: -0.03, per_week: 7.9, tested_sales: 131}
+  k1000: {working: 69, untested: 40, avg6m: 60, trend: -0.08, per_week: 9.6, tested_sales: 233}
+  spotmatic: {working: 39, untested: 17, avg6m: 34, trend: 0.01, per_week: 4.1, tested_sales: 54}
+  ae1p: {working: 119, untested: 31, avg6m: 78, trend: -0.12, per_week: 8.7, tested_sales: 166}
+  ae1: {working: 92, untested: 29, avg6m: 82, trend: -0.07, per_week: 8.4, tested_sales: 191}
+  a1: {working: 126, untested: 30, avg6m: 114, trend: 0.04, per_week: 2.2, tested_sales: 47}
+  sureshot: {working: 68, untested: 12, avg6m: 58, trend: 0.09, per_week: 4.6, tested_sales: 88}
+  l35af: {working: 145, untested: 30, avg6m: 136, trend: -0.1, per_week: 7.6, tested_sales: 93}
+  contaxt2: {working: 864, untested: 354, avg6m: 750, trend: 0.04, per_week: 4.4, tested_sales: 110}
+  bigmini: {working: 113, untested: 21, avg6m: 79, trend: -0.16, per_week: 2.8, tested_sales: 63}
+  x700: {working: 81, untested: 24, avg6m: 61, trend: -0.19, per_week: 7.7, tested_sales: 129}
+  c35: {working: 36, untested: 14, avg6m: 29, trend: -0.14, per_week: 2.4, tested_sales: 23}
+  electro35: {working: 77, untested: 21, avg6m: 56, trend: -0.08, per_week: 8.3, tested_sales: 134}
+  penee: {working: 77, untested: 23, avg6m: 54, trend: -0.16, per_week: 6.5, tested_sales: 148}
+  xa3xa1: {working: 63, untested: 21, avg6m: 65, trend: -0.07, per_week: 3.3, tested_sales: 89}
+  oly35rc: {working: 82, untested: 23, avg6m: 69, trend: 0.17, per_week: 5.2, tested_sales: 77}
+  espiomini: {working: 152, untested: 52, avg6m: 161, trend: 0.08, per_week: 1.6, tested_sales: 38}
+  ricohr1: {working: 128, untested: 40, avg6m: 99, trend: -0.14, per_week: 1.1, tested_sales: 20}
+  himatic: {working: 52, untested: null, avg6m: 40, trend: -0.18, per_week: 1.1, tested_sales: 16}
+  canonetgiii: {working: 178, untested: 48, avg6m: 157, trend: 0.1, per_week: 3, tested_sales: 79}
+  canonetql19: {working: 91, untested: 16, avg6m: 41, trend: -0.31, per_week: 1.9, tested_sales: 17}
+  canonet28: {working: 60, untested: 17, avg6m: 41, trend: 0.09, per_week: 2.3, tested_sales: 29}
+  af600: {working: 140, untested: 35, avg6m: 103, trend: -0.05, per_week: 1, tested_sales: 32}
+  penft: {working: 186, untested: 69, avg6m: 166, trend: 0.02, per_week: 2, tested_sales: 52}
+  mju3: {working: 100, untested: 36, avg6m: 108, trend: 0.02, per_week: 6.8, tested_sales: 181}
+  mjuzoom: {working: 104, untested: 17, avg6m: 90, trend: 0.32, per_week: 1.4, tested_sales: 37}
+  nikonfe: {working: 138, untested: 31, avg6m: 121, trend: -0.07, per_week: 5.7, tested_sales: 157}
+  nikonfm: {working: 126, untested: 37, avg6m: 104, trend: -0.04, per_week: 4, tested_sales: 90}
+  xd7: {working: 91, untested: 25, avg6m: 75, trend: -0.01, per_week: 3.1, tested_sales: 40}
+  pentaxkm: {working: 71, untested: 30, avg6m: 61, trend: 0.02, per_week: 3.9, tested_sales: 71}
+  av1: {working: 47, untested: 16, avg6m: 34, trend: -0.06, per_week: 6.4, tested_sales: 78}
+  nikonfg: {working: 68, untested: 24, avg6m: 56, trend: 0.06, per_week: 2.3, tested_sales: 32}
+  srt101: {working: 42, untested: 17, avg6m: 44, trend: 0.05, per_week: 3.3, tested_sales: 41}
+  ixus80: {working: 102, untested: 32, avg6m: 93, trend: 0.1, per_week: 4.9, tested_sales: 98}
+  ixus70: {working: 116, untested: 30, avg6m: 93, trend: 0, per_week: 4.1, tested_sales: 81}
+  s95: {working: 209, untested: 126, avg6m: 205, trend: 0.27, per_week: 3.1, tested_sales: 34}
+  g9: {working: 141, untested: 47, avg6m: 94, trend: -0.1, per_week: 2.9, tested_sales: 17}
+  f31fd: {working: 86, untested: 21, avg6m: 68, trend: 0.12, per_week: 2, tested_sales: 27}
+  f30: {working: 52, untested: 18, avg6m: 44, trend: -0.01, per_week: 2.2, tested_sales: 31}
+  sx70: {working: 88, untested: 54, avg6m: 83, trend: 0.07, per_week: 5.3, tested_sales: 50}
+  a95: {working: 51, untested: 11, avg6m: 34, trend: -0.03, per_week: 1.1, tested_sales: 16}

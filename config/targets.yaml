@@ -61,7 +61,7 @@ targets:
 - {id: zuiko50, name: "Olympus Zuiko 50mm f/1.8", category: lens, query: "zuiko 50mm 1.8", must: 'zuiko', exclude: '1\.4|macro|digital|\bed\b', resale: 27, sold_30d: 111.6, size: small, priority: 3}
 - {id: x100, name: "Fujifilm X100 / X100S / X100T", category: digital, query: "fujifilm x100", must: 'x100(s|t)?\b', exclude: 'x100f|x100v|x100vi|case only|lens hood|conversion', resale: 317, sold_30d: 53.0, size: small, priority: 1}
 - {id: xt20, name: "Fujifilm X-T20 body", category: digital, query: "fujifilm x-t20", must: 'x-?t20\b', resale: 210, size: small, priority: 2}
-- {id: ccdcompact, name: "Y2K CCD digicam (Canon IXUS / Powershot)", category: digital, query: "canon ixus digital camera", must: 'ixus', exclude: 'charger only|battery only|case|\baps\b|advanced photo|\bfilm\b|\bl-?1\b|ixus z\d', resale: 50, sold_30d: 198.7, size: small, priority: 3}
+- {id: ccdcompact, name: "Y2K CCD digicam (Canon IXUS / Powershot)", category: digital, query: "canon ixus digital camera", must: 'ixus', exclude: 'ixus ?(70|80)\b|charger only|battery only|case|\baps\b|advanced photo|\bfilm\b|\bl-?1\b|ixus z\d', resale: 50, sold_30d: 198.7, size: small, priority: 3}
 
 # ------------------------------------------------------------------ MUSIC GEAR
 # Synths & grooveboxes (searched in Synthesisers & Sound Modules)
@@ -168,7 +168,8 @@ targets:
 # ---------------------------------------------------------------- Y2K DIGICAMS (added 15 Dec 2026)
 # CCD-era compacts that sell on the digicam trend. Make sure battery + charger are included.
 - {id: powershot, name: "Canon PowerShot A / SD (CCD era)", category: digital, query: "canon powershot digital camera", must: 'powershot\s?(a\d{3,4}|sd\d{3,4})\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm', resale: 40, size: small, priority: 2}
-- {id: finepixf31, name: "Fujifilm FinePix F30 / F31fd", category: digital, query: "fujifilm finepix f31fd", must: '^(?=.*finepix|.*fuji).*\bf3[01](fd)?\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm', resale: 90, size: small, priority: 1}
+- {id: f31fd, name: "Fujifilm FinePix F31fd", category: digital, query: "fujifilm finepix f31fd", must: '^(?=.*finepix|.*fuji).*\bf31(fd)?\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 68, size: small, priority: 1}
+- {id: f30, name: "Fujifilm FinePix F30", category: digital, query: "fujifilm finepix f30", must: '^(?=.*finepix|.*fuji).*\bf30\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 44, size: small, priority: 2}
 - {id: cybershot, name: "Sony Cyber-shot W / T series", category: digital, query: "sony cyber-shot dsc digital camera", must: 'cyber.?shot.*\b(dsc-?)?(w|t)\d{1,3}\b|\bdsc-?(w|t)\d{1,3}\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm', resale: 42, size: small, priority: 2}
 - {id: coolpixs, name: "Nikon Coolpix S series", category: digital, query: "nikon coolpix s digital camera", must: 'coolpix\s?s\d{2,4}\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm', resale: 40, size: small, priority: 2}
 - {id: mjudigital, name: "Olympus mju / Stylus digital", category: digital, query: "olympus mju digital camera", must: '^(?=.*(mju|µ|stylus)).*(digital|\d+(\.\d)?\s?mp|\bsw\b|\b\d{3,4}\s?sw)', exclude: 'charger only|battery only|case only|cases? for|screen protector|lens only|body cap|strap only|\bfilm\b|35mm|mju[- ]?ii\b|zoom (70|80|105|115|140)', resale: 38, size: small, priority: 2}
@@ -188,7 +189,10 @@ targets:
 # Resale = typical UK sold price for a working one (rough until the price guide refines it).
 - {id: himatic7sii, name: "Minolta Hi-Matic 7sII", category: film, query: "minolta hi-matic 7sii", must: 'hi-?matic ?7 ?s ?(ii|2)\b|7 ?s ?ii\b', exclude: 'case only|flash only|manual only|hood only', resale: 85, size: small, priority: 1}
 - {id: himatic, name: "Minolta Hi-Matic 7 / 7s / 9 / E / F", category: film, query: "minolta hi-matic", must: 'hi-?matic ?(7s?|9|e|f)\b', exclude: '7 ?s ?(ii|2)\b|\baf\b|case only|flash only|manual only', resale: 40, size: small, priority: 2}
-- {id: canonetql17, name: "Canon Canonet QL17 / QL19 GIII", category: film, query: "canon canonet ql17", must: 'canonet|ql ?1[79]\b', exclude: 'case only|hood only|manual only|28\b', resale: 70, size: small, priority: 1}
+- {id: canonetgiii, name: "Canon Canonet QL17 GIII", category: film, query: "canon canonet ql17 giii", must: '^(?=.*ql ?-?17).*(g-? ?iii|g-? ?3\b|giii)', exclude: 'case only|hood only|manual only', resale: 150, size: small, priority: 1}
+- {id: canonetql17, name: "Canon Canonet QL17 (check if GIII)", category: film, query: "canon canonet ql17", must: 'ql ?-?17\b', exclude: 'ql ?-?19|giii|g-? ?iii|case only|hood only|manual only', resale: 70, size: small, priority: 1}
+- {id: canonetql19, name: "Canon Canonet QL19", category: film, query: "canon canonet ql19", must: 'ql ?-?19\b', exclude: 'ql ?-?17|case only|hood only|manual only', resale: 41, size: small, priority: 2}
+- {id: canonet28, name: "Canon Canonet 28", category: film, query: "canon canonet 28", must: 'canonet ?28\b', exclude: 'ql|case only|manual only', resale: 41, size: small, priority: 2}
 - {id: oly35rc, name: "Olympus 35 RC", category: film, query: "olympus 35 rc", must: '35 ?rc\b', exclude: 'case only|manual only', resale: 65, size: small, priority: 1}
 - {id: oly35rd, name: "Olympus 35 RD", category: film, query: "olympus 35 rd", must: '35 ?rd\b', exclude: 'case only|manual only', resale: 110, size: small, priority: 1}
 - {id: xa3xa1, name: "Olympus XA3 / XA4", category: film, query: "olympus xa3", must: 'xa ?[34]\b', exclude: 'flash only|case only', resale: 40, size: small, priority: 2}
@@ -196,8 +200,28 @@ targets:
 - {id: yashicat3, name: "Yashica T2 / T3 / T3 Super", category: film, query: "yashica t3", must: 'yashica.*\bt ?[23]\b|t3 super|kyocera t ?(proof|scope)', exclude: 'case only|zoom', resale: 75, size: small, priority: 1}
 - {id: espiomini, name: "Pentax Espio Mini / UC-1", category: film, query: "pentax espio mini", must: 'espio mini|\buc-?1\b', exclude: 'case only', resale: 90, size: small, priority: 2}
 - {id: ricohr1, name: "Ricoh R1 / R1s / FF-1", category: film, query: "ricoh r1 35mm", must: 'ricoh (r ?1s?|ff-?1s?)\b', exclude: 'case only|\bgr\b', resale: 60, size: small, priority: 2}
-- {id: nikonlite, name: "Nikon Lite Touch / AF600 / 35AF", category: film, query: "nikon lite touch", must: 'lite ?touch(?! ?zoom)|\baf ?600\b|nikon (35 ?af|af ?3)\b', exclude: 'case only|zoom', resale: 65, size: small, priority: 2}
+- {id: nikonlite, name: "Nikon Lite Touch / 35AF", category: film, query: "nikon lite touch", must: 'lite ?touch(?! ?zoom)|nikon (35 ?af|af ?3)\b', exclude: 'case only|zoom|af ?600', resale: 65, size: small, priority: 2}
 - {id: leicamini, name: "Leica Mini / Mini II / Minilux", category: film, query: "leica mini 35mm", must: 'leica (mini|c1|minilux)', exclude: 'zoom|case only|strap', resale: 90, size: small, priority: 2, fake_risk: false}
 - {id: contaxtvs, name: "Contax TVS / T / T3", category: film, query: "contax tvs", must: 'contax (tvs|t3|t\b)', exclude: 'case only|strap|box only|t2', resale: 220, size: small, priority: 2}
 - {id: minoltaafc, name: "Minolta AF-C / TC-1 / Riva Mini", category: film, query: "minolta af-c", must: 'minolta (af-?c|tc-?1|riva mini|prod ?20)', exclude: 'case only', resale: 60, size: small, priority: 2}
-- {id: olyfamily, name: "Olympus Pen / Pen F / Trip MD2 / Wide", category: film, query: "olympus pen half frame", must: 'olympus pen ?(d|f|ft|s|w)\b|pen-?f\b', exclude: 'e-?p|e-?pl|digital|case only|\bee', resale: 70, size: small, priority: 2}
+- {id: olyfamily, name: "Olympus Pen / Pen F / Trip MD2 / Wide", category: film, query: "olympus pen half frame", must: 'olympus pen ?(d|f|s|w)\b|pen-?f\b', exclude: '\bft\b|e-?p|e-?pl|digital|case only|\bee', resale: 70, size: small, priority: 2}
+
+# ---------------------------------------------------------------- ADDED 21 DEC 2026
+# Models your sold-price check rates "Buy" that weren't being searched. Prices live in sold_prices.yaml.
+- {id: af600, name: "Nikon AF600 / Lite Touch 28mm (not Zoom)", category: film, query: "nikon af600", must: '\baf ?600\b', exclude: 'zoom|case only', resale: 103, size: small, priority: 1}
+- {id: penft, name: "Olympus Pen FT", category: film, query: "olympus pen ft", must: 'pen[- ]?ft\b', exclude: 'case only|lens only|e-?p', resale: 166, size: small, priority: 1}
+- {id: mju3, name: "Olympus mju III", category: film, query: "olympus mju iii", must: '(mju|µ)[- ]?(iii|3)\b', exclude: 'digital|case only', resale: 92, size: small, priority: 1}
+- {id: mjuzoom, name: "Olympus mju Zoom", category: film, query: "olympus mju zoom", must: '(mju|µ)[- ]?zoom\b', exclude: 'digital|case only|\bii|\b2\b', resale: 90, size: small, priority: 2}
+- {id: nikonfe, name: "Nikon FE", category: film, query: "nikon fe 35mm slr", must: 'nikon fe\b', exclude: 'fe ?2|lens only|case only|winder only|screen', resale: 121, size: medium, priority: 1}
+- {id: nikonfm, name: "Nikon FM", category: film, query: "nikon fm 35mm slr", must: 'nikon fm\b', exclude: 'fm ?(2|3|10)|lens only|case only|screen', resale: 104, size: medium, priority: 1}
+- {id: xd7, name: "Minolta XD7 / XD-7", category: film, query: "minolta xd7", must: '\bxd-? ?7\b', exclude: 'case only|winder only', resale: 75, size: medium, priority: 2}
+- {id: pentaxkm, name: "Pentax KM", category: film, query: "pentax km 35mm", must: 'pentax km\b', exclude: 'k-?m digital|dslr|case only', resale: 61, size: medium, priority: 2}
+- {id: av1, name: "Canon AV-1", category: film, query: "canon av-1", must: '\bav-? ?1\b', exclude: 'winder only|case only', resale: 34, size: medium, priority: 3}
+- {id: nikonfg, name: "Nikon FG", category: film, query: "nikon fg 35mm", must: 'nikon fg\b', exclude: 'fg-?20|case only|winder only', resale: 56, size: medium, priority: 2}
+- {id: srt101, name: "Minolta SRT-101", category: film, query: "minolta srt 101", must: 'sr-?t[- ]?101\b', exclude: 'case only', resale: 39, size: medium, priority: 3}
+- {id: sx70, name: "Polaroid SX-70", category: film, query: "polaroid sx-70", must: 'sx-? ?70\b', exclude: 'film only|case only|book|flash ?bar|accessory', resale: 81, size: medium, priority: 2}
+- {id: ixus80, name: "Canon IXUS 80", category: digital, query: "canon ixus 80", must: 'ixus ?80\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 93, size: small, priority: 1}
+- {id: ixus70, name: "Canon IXUS 70", category: digital, query: "canon ixus 70", must: 'ixus ?70\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 93, size: small, priority: 1}
+- {id: s95, name: "Canon PowerShot S95", category: digital, query: "canon powershot s95", must: '\bs95\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 192, size: small, priority: 1}
+- {id: g9, name: "Canon PowerShot G9 (not G9 X)", category: digital, query: "canon powershot g9", must: 'canon.*\bg9\b', exclude: 'g9 ?x|charger only|battery only|case only|cases? for|lens only', resale: 94, size: small, priority: 1}
+- {id: a95, name: "Canon PowerShot A95", category: digital, query: "canon powershot a95", must: '\ba95\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 34, size: small, priority: 3}
