@@ -8,49 +8,64 @@
  },
  "a1": {
   "low_ask": 64.95,
-  "market_resale": 74.0,
-  "median_ask": 154.0,
-  "samples": 99,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 114.0,
+  "median_ask": 169.99,
+  "samples": 125,
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "a95": {
+  "samples": 0,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "acg": {
-  "low_ask": 17.68,
-  "market_resale": 25.48,
-  "median_ask": 34.66,
-  "samples": 134,
-  "updated": "2026-12-21T04:34+00:00"
+  "low_ask": 18.24,
+  "market_resale": 25.51,
+  "median_ask": 34.84,
+  "samples": 133,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "ae1": {
   "low_ask": 54.0,
-  "market_resale": 65.0,
-  "median_ask": 139.78,
-  "samples": 94,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 82.0,
+  "median_ask": 149.5,
+  "samples": 112,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "ae1p": {
   "low_ask": 81.64,
-  "market_resale": 90.0,
-  "median_ask": 161.6,
-  "samples": 72,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 78.0,
+  "median_ask": 154.98,
+  "samples": 65,
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "af600": {
+  "samples": 5,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "ald": {
   "low_ask": 27.99,
   "market_resale": 54.55,
-  "median_ask": 71.24,
+  "median_ask": 70.44,
   "samples": 97,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "andwander": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "arcteryx": {
   "low_ask": 30.08,
-  "market_resale": 69.41,
-  "median_ask": 88.3,
-  "samples": 147,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 67.81,
+  "median_ask": 87.28,
+  "samples": 149,
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "av1": {
+  "low_ask": 27.0,
+  "market_resale": 34.0,
+  "median_ask": 68.38,
+  "samples": 47,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "bape": {
   "low_ask": 60.0,
@@ -102,29 +117,29 @@
   "updated": "2026-12-04T10:36+00:00"
  },
  "bigmini": {
-  "low_ask": 21.26,
-  "market_resale": 40.0,
-  "median_ask": 54.5,
-  "samples": 24,
-  "updated": "2026-12-21T04:34+00:00"
+  "low_ask": 34.99,
+  "market_resale": 46.72,
+  "median_ask": 75.49,
+  "samples": 23,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "bluesjr": {
   "low_ask": 212.7,
   "market_resale": 248.0,
   "median_ask": 418.7,
   "samples": 28,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "boss500": {
   "samples": 0,
   "updated": "2026-12-04T10:36+00:00"
  },
  "bossrc": {
-  "low_ask": 72.89,
+  "low_ask": 56.08,
   "market_resale": 60.0,
-  "median_ask": 108.59,
+  "median_ask": 108.08,
   "samples": 39,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "burberry": {
   "low_ask": 92.17,
@@ -135,18 +150,33 @@
  },
  "c35": {
   "low_ask": 12.61,
-  "market_resale": 30.0,
+  "market_resale": 29.0,
   "median_ask": 51.81,
   "samples": 30,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "canonentry": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "canonet28": {
+  "low_ask": 26.94,
+  "market_resale": 34.23,
+  "median_ask": 43.64,
+  "samples": 13,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "canonetgiii": {
+  "samples": 4,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "canonetql17": {
+  "samples": 2,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "canonetql19": {
   "samples": 5,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "carhartt": {
   "low_ask": 33.2,
@@ -157,33 +187,33 @@
  },
  "ccdcompact": {
   "samples": 4,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "chasebliss": {
   "low_ask": 308.1,
-  "market_resale": 288.41,
-  "median_ask": 353.25,
-  "samples": 28,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 294.34,
+  "median_ask": 360.09,
+  "samples": 32,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "chessboard": {
   "samples": 2,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "contaxt2": {
   "samples": 6,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "contaxtvs": {
-  "samples": 4,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 5,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "coolpixs": {
   "low_ask": 16.41,
-  "market_resale": 21.21,
-  "median_ask": 25.0,
-  "samples": 10,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 21.24,
+  "median_ask": 26.72,
+  "samples": 12,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "corteiz": {
   "low_ask": 38.55,
@@ -201,11 +231,11 @@
  },
  "cybershot": {
   "samples": 1,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "d80d200": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "digitakt": {
   "samples": 0,
@@ -213,17 +243,17 @@
  },
  "drmartens": {
   "low_ask": 18.98,
-  "market_resale": 38.83,
-  "median_ask": 51.78,
+  "market_resale": 38.8,
+  "median_ask": 51.3,
   "samples": 148,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "dsl": {
   "low_ask": 160.7,
   "market_resale": 183.0,
-  "median_ask": 308.38,
+  "median_ask": 311.5,
   "samples": 44,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "dslite": {
   "low_ask": 12.93,
@@ -234,39 +264,47 @@
  },
  "electro35": {
   "low_ask": 29.99,
-  "market_resale": 45.0,
-  "median_ask": 80.81,
-  "samples": 52,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 56.0,
+  "median_ask": 82.08,
+  "samples": 53,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "engineered": {
   "low_ask": 22.49,
-  "market_resale": 47.09,
-  "median_ask": 65.97,
-  "samples": 166,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 47.2,
+  "median_ask": 66.03,
+  "samples": 167,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "epiphonelp": {
   "low_ask": 123.94,
   "market_resale": 261.0,
-  "median_ask": 444.2,
-  "samples": 121,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 442.03,
+  "samples": 122,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "epl3": {
   "samples": 3,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "espiomini": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "exilim": {
   "low_ask": 14.65,
-  "market_resale": 22.08,
-  "median_ask": 29.64,
-  "samples": 82,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 21.54,
+  "median_ask": 29.48,
+  "samples": 83,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "f30": {
+  "samples": 0,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "f31fd": {
+  "samples": 6,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "f801": {
   "low_ask": 29.99,
@@ -280,14 +318,14 @@
   "market_resale": 415.0,
   "median_ask": 618.6,
   "samples": 109,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "fendertele": {
   "low_ask": 212.7,
   "market_resale": 415.0,
-  "median_ask": 707.38,
-  "samples": 86,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 724.7,
+  "samples": 85,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "finepixf31": {
   "samples": 6,
@@ -295,7 +333,14 @@
  },
  "fr255": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "g9": {
+  "low_ask": 139.26,
+  "market_resale": 94.0,
+  "median_ask": 188.5,
+  "samples": 19,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "gamecube": {
   "low_ask": 18.9,
@@ -327,7 +372,7 @@
   "market_resale": 65.0,
   "median_ask": 150.0,
   "samples": 39,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "gramicci": {
   "low_ask": 19.99,
@@ -337,102 +382,116 @@
   "updated": "2026-12-04T10:36+00:00"
  },
  "gsmini": {
-  "low_ask": 403.99,
+  "low_ask": 448.99,
   "market_resale": 384.0,
-  "median_ask": 530.9,
-  "samples": 21,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 546.6,
+  "samples": 20,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "helios44": {
   "low_ask": 12.26,
   "market_resale": 30.0,
-  "median_ask": 49.99,
-  "samples": 73,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 50.22,
+  "samples": 76,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "himalayan": {
-  "low_ask": 22.21,
+  "low_ask": 19.0,
   "market_resale": 53.0,
   "median_ask": 89.38,
   "samples": 36,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "himatic": {
   "low_ask": 32.93,
   "market_resale": 40.0,
-  "median_ask": 77.12,
-  "samples": 14,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 76.24,
+  "samples": 13,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "himatic7sii": {
   "samples": 1,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "hotrod": {
   "low_ask": 264.7,
   "market_resale": 272.0,
-  "median_ask": 458.48,
-  "samples": 23,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 444.2,
+  "samples": 25,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "hxstomp": {
-  "samples": 4,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 5,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "ipad9": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "ipodclassic": {
-  "samples": 6,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 7,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "ipodvideo": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "ixus70": {
+  "low_ask": 62.95,
+  "market_resale": 93.0,
+  "median_ask": 143.99,
+  "samples": 9,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "ixus80": {
+  "samples": 0,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "k1000": {
   "low_ask": 53.75,
-  "market_resale": 68.0,
-  "median_ask": 160.18,
-  "samples": 59,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 60.0,
+  "median_ask": 149.0,
+  "samples": 45,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "kapital": {
   "low_ask": 40.04,
   "market_resale": 104.0,
-  "median_ask": 194.9,
-  "samples": 109,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 195.26,
+  "samples": 110,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "katana": {
   "low_ask": 160.7,
   "market_resale": 128.0,
   "median_ask": 238.9,
-  "samples": 33,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 31,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "kindlepw": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "kitchenaid": {
-  "samples": 7,
-  "updated": "2026-12-21T04:34+00:00"
+  "low_ask": 67.35,
+  "market_resale": 65.55,
+  "median_ask": 129.5,
+  "samples": 9,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "klattermusen": {
   "low_ask": 35.01,
   "market_resale": 93.0,
   "median_ask": 128.0,
   "samples": 23,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "l35af": {
   "low_ask": 59.0,
-  "market_resale": 94.0,
-  "median_ask": 192.45,
-  "samples": 23,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 133.4,
+  "median_ask": 196.84,
+  "samples": 30,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "launchpad": {
   "low_ask": 16.07,
@@ -446,79 +505,87 @@
   "market_resale": 35.65,
   "median_ask": 56.49,
   "samples": 29,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "leicamini": {
   "samples": 5,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "lotfilm": {
-  "low_ask": 40.21,
-  "market_resale": 38.64,
-  "median_ask": 46.0,
-  "samples": 11,
-  "updated": "2026-12-21T04:34+00:00"
+  "low_ask": 36.92,
+  "market_resale": 36.8,
+  "median_ask": 45.34,
+  "samples": 10,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "lotmixed": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "m43entry": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "mesuper": {
   "low_ask": 19.89,
-  "market_resale": 43.0,
-  "median_ask": 58.74,
-  "samples": 49,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 42.0,
+  "median_ask": 60.84,
+  "samples": 50,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "microfreak": {
-  "low_ask": 194.0,
-  "market_resale": 150.0,
-  "median_ask": 258.8,
-  "samples": 8,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 7,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "minilogue": {
   "low_ask": 316.7,
   "market_resale": 282.0,
   "median_ask": 393.2,
   "samples": 15,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "minoltaafc": {
   "samples": 2,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "minox35": {
   "low_ask": 20.98,
-  "market_resale": 50.0,
-  "median_ask": 75.62,
-  "samples": 44,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 49.14,
+  "median_ask": 74.8,
+  "samples": 45,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "mju1": {
   "low_ask": 52.94,
-  "market_resale": 67.45,
-  "median_ask": 82.77,
-  "samples": 10,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 66.87,
+  "median_ask": 81.64,
+  "samples": 11,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "mju2": {
-  "low_ask": 72.35,
-  "market_resale": 189.0,
-  "median_ask": 329.9,
-  "samples": 81,
-  "updated": "2026-12-21T04:34+00:00"
+  "low_ask": 84.54,
+  "market_resale": 231.0,
+  "median_ask": 331.8,
+  "samples": 80,
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "mju3": {
+  "low_ask": 124.82,
+  "market_resale": 92.0,
+  "median_ask": 189.9,
+  "samples": 41,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "mjudigital": {
   "low_ask": 15.4,
   "market_resale": 25.19,
-  "median_ask": 31.97,
-  "samples": 112,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 31.98,
+  "samples": 113,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "mjuzoom": {
+  "samples": 0,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "modelcycles": {
   "samples": 0,
@@ -529,14 +596,14 @@
   "market_resale": 40.8,
   "median_ask": 53.56,
   "samples": 177,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "mx": {
   "low_ask": 82.08,
-  "market_resale": 84.0,
-  "median_ask": 136.39,
-  "samples": 14,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 59.0,
+  "median_ask": 116.43,
+  "samples": 8,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "n3dsxl": {
   "low_ask": 180.79,
@@ -548,89 +615,96 @@
  "nanamica": {
   "low_ask": 31.9,
   "market_resale": 63.0,
-  "median_ask": 99.44,
-  "samples": 94,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 98.59,
+  "samples": 92,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "needles": {
   "low_ask": 32.0,
   "market_resale": 74.19,
   "median_ask": 108.34,
   "samples": 76,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "nex5n": {
   "samples": 7,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "nikonentry": {
   "samples": 1,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "nikonfe": {
-  "low_ask": 153.98,
-  "market_resale": 182.0,
-  "median_ask": 220.0,
-  "samples": 13,
-  "updated": "2026-12-04T10:36+00:00"
+  "low_ask": 72.38,
+  "market_resale": 121.0,
+  "median_ask": 179.95,
+  "samples": 45,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "nikonfg": {
+  "low_ask": 49.0,
+  "market_resale": 56.0,
+  "median_ask": 99.95,
+  "samples": 11,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "nikonfm": {
-  "low_ask": 129.9,
-  "market_resale": 196.0,
-  "median_ask": 242.45,
-  "samples": 23,
-  "updated": "2026-12-04T10:36+00:00"
+  "low_ask": 120.0,
+  "market_resale": 104.0,
+  "median_ask": 243.44,
+  "samples": 18,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "nikonlite": {
-  "samples": 2,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 1,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "nuptse": {
   "low_ask": 40.04,
-  "market_resale": 62.15,
-  "median_ask": 82.89,
+  "market_resale": 61.21,
+  "median_ask": 83.64,
   "samples": 146,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "oly35rc": {
-  "samples": 6,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 7,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "oly35rd": {
   "samples": 2,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "olyaf1": {
   "low_ask": 38.79,
-  "market_resale": 40.0,
-  "median_ask": 85.11,
-  "samples": 34,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 50.0,
+  "median_ask": 99.99,
+  "samples": 43,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "olyfamily": {
   "samples": 4,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "om1": {
   "low_ask": 75.93,
-  "market_resale": 64.0,
-  "median_ask": 130.53,
-  "samples": 46,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 95.0,
+  "median_ask": 161.22,
+  "samples": 67,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "om10": {
   "low_ask": 32.93,
-  "market_resale": 40.0,
-  "median_ask": 78.83,
+  "market_resale": 43.0,
+  "median_ask": 79.49,
   "samples": 152,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "om2n": {
   "low_ask": 74.99,
-  "market_resale": 87.0,
-  "median_ask": 192.82,
-  "samples": 52,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 85.0,
+  "median_ask": 190.47,
+  "samples": 50,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "op1field": {
   "low_ask": 5.77,
@@ -640,22 +714,22 @@
   "updated": "2026-12-04T10:11+00:00"
  },
  "os35sp": {
-  "samples": 7,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 6,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "ourlegacy": {
   "low_ask": 40.04,
   "market_resale": 82.0,
-  "median_ask": 129.78,
-  "samples": 45,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 130.77,
+  "samples": 46,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "pacifica": {
   "low_ask": 55.63,
   "market_resale": 89.0,
-  "median_ask": 194.5,
-  "samples": 70,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 191.9,
+  "samples": 69,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "patagonia": {
   "low_ask": 34.84,
@@ -666,14 +740,25 @@
  },
  "penee": {
   "low_ask": 28.37,
-  "market_resale": 32.0,
-  "median_ask": 76.44,
-  "samples": 11,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 54.0,
+  "median_ask": 103.34,
+  "samples": 25,
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "penft": {
+  "samples": 0,
+  "updated": "2026-12-22T04:27+00:00"
+ },
+ "pentaxkm": {
+  "low_ask": 71.24,
+  "market_resale": 61.0,
+  "median_ask": 120.0,
+  "samples": 15,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "powershot": {
   "samples": 1,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "psp": {
   "low_ask": 16.98,
@@ -690,22 +775,19 @@
   "updated": "2026-12-13T05:44+00:00"
  },
  "push2": {
-  "low_ask": 200.26,
-  "market_resale": 226.0,
-  "median_ask": 325.0,
-  "samples": 9,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 7,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "qc35": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "rab": {
   "low_ask": 39.56,
   "market_resale": 58.0,
   "median_ask": 88.4,
-  "samples": 84,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 86,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "ricohgr2": {
   "samples": 2,
@@ -713,14 +795,14 @@
  },
  "ricohr1": {
   "samples": 2,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "rollei35": {
   "low_ask": 40.04,
   "market_resale": 95.0,
-  "median_ask": 230.45,
-  "samples": 26,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 223.69,
+  "samples": 24,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "rrl": {
   "low_ask": 70.0,
@@ -733,20 +815,24 @@
   "samples": 0,
   "updated": "2026-12-04T10:36+00:00"
  },
+ "s95": {
+  "samples": 5,
+  "updated": "2026-12-22T04:27+00:00"
+ },
  "samsungnx": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "satisfy": {
-  "samples": 6,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 5,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "scarlett2i2": {
   "low_ask": 63.49,
   "market_resale": 67.0,
   "median_ask": 119.99,
   "samples": 53,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "schott": {
   "low_ask": 93.89,
@@ -758,16 +844,16 @@
  "sm58": {
   "low_ask": 23.28,
   "market_resale": 38.0,
-  "median_ask": 69.94,
-  "samples": 38,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 70.61,
+  "samples": 36,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "sm7b": {
   "low_ask": 45.0,
   "market_resale": 115.0,
   "median_ask": 194.9,
   "samples": 49,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "snes": {
   "low_ask": 21.35,
@@ -778,38 +864,45 @@
  },
  "snowpeak": {
   "low_ask": 22.5,
-  "market_resale": 34.01,
+  "market_resale": 33.99,
   "median_ask": 42.5,
-  "samples": 26,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 25,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "sonosone": {
   "low_ask": 30.08,
-  "market_resale": 43.22,
-  "median_ask": 65.5,
-  "samples": 49,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 45.14,
+  "median_ask": 69.03,
+  "samples": 52,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "sp404": {
   "low_ask": 235.0,
   "market_resale": 240.0,
   "median_ask": 343.1,
-  "samples": 24,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 25,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "spotmatic": {
   "low_ask": 45.1,
-  "market_resale": 48.0,
-  "median_ask": 76.48,
-  "samples": 41,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 34.0,
+  "median_ask": 73.51,
+  "samples": 37,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "squiercv": {
   "low_ask": 139.0,
   "market_resale": 240.0,
-  "median_ask": 367.7,
-  "samples": 113,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 373.15,
+  "samples": 112,
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "srt101": {
+  "low_ask": 22.25,
+  "market_resale": 38.64,
+  "median_ask": 79.81,
+  "samples": 18,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "steamdeck": {
   "low_ask": 135.0,
@@ -827,17 +920,17 @@
  },
  "strymon": {
   "low_ask": 76.0,
-  "market_resale": 139.83,
-  "median_ask": 174.44,
-  "samples": 18,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 144.28,
+  "median_ask": 181.55,
+  "samples": 20,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "stussy": {
   "low_ask": 27.0,
-  "market_resale": 44.97,
+  "market_resale": 44.13,
   "median_ask": 56.76,
   "samples": 159,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "supreme": {
   "samples": 0,
@@ -845,10 +938,10 @@
  },
  "sureshot": {
   "low_ask": 23.76,
-  "market_resale": 50.0,
-  "median_ask": 79.56,
-  "samples": 15,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 58.0,
+  "median_ask": 79.94,
+  "samples": 19,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "switchlite": {
   "low_ask": 59.99,
@@ -864,83 +957,91 @@
   "samples": 151,
   "updated": "2026-12-13T05:44+00:00"
  },
+ "sx70": {
+  "samples": 3,
+  "updated": "2026-12-22T04:27+00:00"
+ },
  "takumar5014": {
   "low_ask": 55.64,
   "market_resale": 54.0,
   "median_ask": 122.47,
   "samples": 22,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "thr": {
   "low_ask": 78.71,
   "market_resale": 117.0,
   "median_ask": 174.94,
-  "samples": 29,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 27,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "tinyterror": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "trip35": {
   "low_ask": 24.5,
-  "market_resale": 40.0,
-  "median_ask": 66.04,
-  "samples": 109,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 49.02,
+  "median_ask": 66.47,
+  "samples": 111,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "volca": {
   "low_ask": 25.0,
   "market_resale": 63.0,
   "median_ask": 100.0,
-  "samples": 53,
-  "updated": "2026-12-21T04:34+00:00"
+  "samples": 54,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "vox15": {
-  "low_ask": 183.06,
+  "low_ask": 150.3,
   "market_resale": 315.0,
   "median_ask": 502.35,
   "samples": 22,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "x100": {
   "low_ask": 318.5,
   "market_resale": 317.0,
-  "median_ask": 539.99,
+  "median_ask": 548.94,
   "samples": 55,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "x700": {
   "low_ask": 86.75,
-  "market_resale": 63.0,
+  "market_resale": 61.0,
   "median_ask": 135.98,
   "samples": 36,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "xa": {
   "samples": 5,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "xa2": {
-  "low_ask": 14.99,
-  "market_resale": 42.0,
-  "median_ask": 88.18,
-  "samples": 112,
-  "updated": "2026-12-21T04:34+00:00"
+  "low_ask": 23.84,
+  "market_resale": 63.0,
+  "median_ask": 100.28,
+  "samples": 139,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "xa3xa1": {
-  "low_ask": 72.6,
-  "market_resale": 40.0,
-  "median_ask": 111.15,
-  "samples": 8,
-  "updated": "2026-12-21T04:34+00:00"
+  "low_ask": 60.0,
+  "market_resale": 57.96,
+  "median_ask": 123.74,
+  "samples": 21,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "xc15_45": {
   "low_ask": 120.3,
   "market_resale": 60.0,
-  "median_ask": 140.31,
-  "samples": 10,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 135.6,
+  "samples": 9,
+  "updated": "2026-12-22T04:26+00:00"
+ },
+ "xd7": {
+  "samples": 4,
+  "updated": "2026-12-22T04:27+00:00"
  },
  "xe2": {
   "low_ask": 79.99,
@@ -951,55 +1052,55 @@
  },
  "xf18_55": {
   "low_ask": 139.0,
-  "market_resale": 184.89,
-  "median_ask": 225.4,
-  "samples": 34,
-  "updated": "2026-12-21T04:34+00:00"
+  "market_resale": 186.99,
+  "median_ask": 229.44,
+  "samples": 32,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "xf23f2": {
   "low_ask": 205.0,
   "market_resale": 217.77,
-  "median_ask": 279.0,
+  "median_ask": 278.47,
   "samples": 36,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "xf35f2": {
   "low_ask": 178.1,
   "market_resale": 172.0,
   "median_ask": 260.94,
   "samples": 55,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "xm4": {
   "samples": 0,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "xt20": {
   "low_ask": 355.8,
   "market_resale": 210.0,
   "median_ask": 469.97,
   "samples": 8,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  },
  "yashicat3": {
   "low_ask": 48.64,
   "market_resale": 75.0,
   "median_ask": 139.82,
   "samples": 11,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:27+00:00"
  },
  "yashicat4": {
   "low_ask": 223.0,
   "market_resale": 205.0,
-  "median_ask": 405.39,
-  "samples": 24,
-  "updated": "2026-12-21T04:34+00:00"
+  "median_ask": 405.84,
+  "samples": 23,
+  "updated": "2026-12-22T04:26+00:00"
  },
  "zuiko50": {
   "low_ask": 11.99,
   "market_resale": 27.0,
-  "median_ask": 52.97,
+  "median_ask": 53.18,
   "samples": 94,
-  "updated": "2026-12-21T04:34+00:00"
+  "updated": "2026-12-22T04:26+00:00"
  }
 }
