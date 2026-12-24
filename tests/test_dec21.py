@@ -78,6 +78,16 @@ class SoldPrices(unittest.TestCase):
             a = item(title, 10, 4, buyingOptions=["AUCTION"], currentBidPrice={"value": "10"})
             self.assertLessEqual(evaluate(a, t, self.s).max_bid + 4, 40)
 
+    def test_call_budget(self):
+        from flipfinder.scan import run_share
+        self.assertEqual(run_share(None, 0, 40), 1.0)
+        self.assertEqual(run_share(1000, 1000 + 3600, 40), 1.0)
+        self.assertEqual(run_share(1000, 1000 + 600, 40), 0.25)
+        s = self.s
+        full = s.search_calls_per_run + s.auction_calls_per_run + s.detail_calls_per_run
+        self.assertLess(full * 24 * 60 / s.full_run_minutes, 4000)
+        self.assertGreaterEqual(s.auction_calls_per_run, sum(t.priority <= 1 for t in s.targets))
+
     def test_new_titles(self):
         for tid, title, want in [
             ("nikonfe", "Nikon FE 35mm SLR with 50mm", True), ("nikonfe", "Nikon FE2 body", False),
@@ -110,6 +120,10 @@ class Ranking(unittest.TestCase):
             first = json.loads((Path(data) / "state.json").read_text())["alerted"]
             self.assertIn("bin:v1|9|0", first)          # the cheapest, listed last
             self.assertNotIn("bin:v1|0|0", first)
+            path = Path(data) / "state.json"
+            state = json.loads(path.read_text())
+            state["last_run"] -= 3600                    # the next scan comes an hour later
+            path.write_text(json.dumps(state))
             run()
             both = json.loads((Path(data) / "state.json").read_text())["alerted"]
             self.assertEqual(len(both), 10)             # nothing lost

@@ -70,6 +70,13 @@ def pick_targets(targets, run_no: int, cursor: int, budget: int):
     return chosen, i % len(sched)
 
 
+def run_share(last_run, at: float, full_minutes: float) -> float:
+    """Share of the full per-run call budget to use, from the time since the last run."""
+    if not last_run or full_minutes <= 0:
+        return 1.0
+    return max(0.0, min(1.0, (at - last_run) / 60 / full_minutes))
+
+
 def run(args) -> int:
     s = cfg.load()
     state = State()
@@ -97,7 +104,12 @@ def run(args) -> int:
         return 0
     ai_cfg = s.ai_vetting or {}
     ai_left = ai_cfg.get("max_per_run", 0) if ai_cfg.get("enabled") else 0
-    detail_left = s.detail_calls_per_run
+    at = now().timestamp()
+    share = run_share(state.data.get("last_run"), at, s.raw.get("full_run_minutes", 0))
+    state.data["last_run"] = at
+    search_calls, auction_calls, detail_left = (
+        max(1, round(n * share)) if n else 0
+        for n in (s.search_calls_per_run, s.auction_calls_per_run, s.detail_calls_per_run))
     sent = 0
     report = []
 
@@ -156,7 +168,7 @@ def run(args) -> int:
 
     # ---- pass 1: newly listed (Buy It Now / Best Offer, plus new auctions on top targets)
     chosen, state.data["cursor"] = pick_targets(s.targets, run_no, state.data.get("cursor", 0),
-                                                s.search_calls_per_run)
+                                                search_calls)
     for t in chosen:
         try:
             items = client.search(t.query, s.min_spend, s.max_spend, limit=50, category_ids=s.cat_ids(t))
@@ -188,10 +200,10 @@ def run(args) -> int:
 
     # ---- pass 2: auctions ending soon (priority-1 targets, rotating)
     p1 = sorted([t for t in s.targets if t.priority <= 1], key=lambda t: t.id)
-    if p1 and s.auction_calls_per_run > 0:
+    if p1 and auction_calls > 0:
         start = state.data.get("auction_cursor", 0) % len(p1)
-        auc_targets = (p1[start:] + p1[:start])[: s.auction_calls_per_run]
-        state.data["auction_cursor"] = start + s.auction_calls_per_run
+        auc_targets = (p1[start:] + p1[:start])[:auction_calls]
+        state.data["auction_cursor"] = start + auction_calls
         window = timedelta(hours=s.auction_alert_window_hours)
         for t in auc_targets:
             try:

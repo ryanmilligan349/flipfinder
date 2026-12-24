@@ -146,11 +146,13 @@ untested_words: '(untested|not tested|as seen|sold as seen|as is|spares or repai
 # Words that mean "for parts / faulty" (skipped unless a target sets allow_faulty: true)
 faulty_words: '(faulty|for parts|spares only|parts only|does not work|doesn.t work|no power|jammed|fungus|haze|seized|stuck|error)'
 
-# API budget: eBay's free tier is 5,000 calls/day. At one run every 10 minutes
-# that's ~34 calls per run; keep some headroom for item lookups.
-search_calls_per_run: 20     # new-listing searches (rotates through targets by priority)
-auction_calls_per_run: 4     # "ending soonest" auction searches (priority-1 targets)
-detail_calls_per_run: 7      # full-listing lookups for promising items
+# API budget: eBay's free tier is 5,000 calls/day. GitHub really runs scans about hourly, so each
+# one can do a lot: up to ~100 calls. If runs come closer together than full_run_minutes, the
+# numbers below shrink to match, which keeps the total under about 3,600 a day.
+full_run_minutes: 40
+search_calls_per_run: 40     # new-listing searches (rotates through targets by priority)
+auction_calls_per_run: 44    # "ending soonest" auction searches (enough for every priority-1 target)
+detail_calls_per_run: 15     # full-listing lookups for promising items
 
 # Alert when an auction STARTS on the categories below, so you can watchlist it
 # and try an early offer. You still get the normal "ending soon" alert later.

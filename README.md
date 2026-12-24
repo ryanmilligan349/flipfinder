@@ -13,11 +13,9 @@ to change.
 
 ## How it works
 
-1. Every 10 minutes, GitHub runs a scan for free. Each scan searches about 20
+1. Every 10 minutes, GitHub runs a scan for free. Each scan searches up to 40
    targets for **newly listed** items, rotating through the list:
-   - priority 1 targets are checked about every 23 minutes
-   - priority 2 about every 46 minutes
-   - priority 3 about every 90 minutes
+   GitHub delays free schedules, so in practice scans run about once an hour.
 2. Every listing is checked against the target's model filters and global
    junk filters ("case only", "for parts", "replica" and so on), then scored:
 
@@ -34,14 +32,15 @@ to change.
    the alert.
 4. Optional: Claude reads the listing and main photo and adds a one-line
    verdict and red flags to the alert.
-5. **Auctions** are only alerted when they end within 3 hours. The alert
+5. **Auctions** ending within 3 hours are checked on every full scan, for all
+   priority 1 targets. The alert
    gives you a **max bid**: the most you can pay and still hit your profit
    target.
 6. Each night, a job refreshes the **price guide** from live UK Buy It Now
    listings. It uses whichever is lower, your estimate or the market figure,
    so it errs on the cautious side.
 
-It uses about **4,500 eBay API calls a day**, within the free 5,000.
+It uses up to about **3,600 eBay API calls a day**, within the free 5,000.
 
 ---
 
