@@ -66,7 +66,10 @@ class SoldPrices(unittest.TestCase):
         t = self.t["nikononetouch"]
         for title, want in [("Nikon One Touch 35mm film camera", True), ("Nikon L35AF2 compact", True),
                             ("Nikon L35 AF3 camera", True), ("Nikon One Touch Zoom 90", False),
-                            ("Nikon L35AF Pikaichi", False)]:
+                            ("Nikon L35AF Pikaichi", False), ("Nikon One Touch 100 35mm", False),
+                            ("Nikon One Touch AF 35mm Film Camera Empty Plastic Carry Case", False),
+                            ("Vintage Nikon The One Touch System Camera Presentation Case", False),
+                            ("Nikon One Touch 35mm camera with case", True)]:
             self.assertEqual(t.title_matches(title), want, title)
         self.assertFalse(self.t["l35af"].title_matches("Nikon L35AF2 One Touch"))
         self.assertTrue(self.t["l35af"].title_matches("Nikon L35AF camera"))
