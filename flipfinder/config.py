@@ -31,10 +31,11 @@ class Target:
     allow_faulty: bool = False
     category_ids: Optional[str] = None   # eBay category id(s); overrides settings.category_ids
     sold_30d: Optional[float] = None     # approx. UK sales per month (from sold listings)
+    max_cost: Optional[float] = None     # never alert above this (price + postage), whatever the profit
     # filled from the price guide
     market_resale: Optional[float] = None
     market_samples: int = 0
-    # filled from sold_prices.yaml (UK sold listings), while fresh
+    # filled from sold_prices.yaml (UK sold listings), while fresh. untested_value can also be set in targets.yaml
     working: Optional[float] = None
     untested_value: Optional[float] = None
     trend: Optional[float] = None

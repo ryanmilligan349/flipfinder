@@ -197,12 +197,15 @@ def _evaluate(lst: Listing, t: Target, s: Settings, use_description: bool, new_a
 
     resale = lot_resale(lst.title, s) if is_lot else t.expected_resale
     full = resale
-    max_cost = None
+    max_cost = t.max_cost
+    limit_name = "your limit for this model"
     if t.working and untested:
         # some work and sell as tested, the rest go as spares
         p = s.raw.get("untested_works_chance", 0.5)
         resale = p * resale + (1 - p) * min(t.untested_value, resale)
-        max_cost = t.working * s.raw.get("untested_max_share", 0.4)
+        share = t.working * s.raw.get("untested_max_share", 0.4)
+        if max_cost is None or share < max_cost:
+            max_cost, limit_name = share, "your ceiling for an untested one"
     falling = t.trend is not None and t.trend <= s.raw.get("falling_trend", -1)
     if falling:
         flags.append(f"price falling ({t.trend:+.0%} in 6 months)")
@@ -244,7 +247,7 @@ def _evaluate(lst: Listing, t: Target, s: Settings, use_description: bool, new_a
     cost = lst.total
     floor = s.raw.get("min_price_ratio", 0)
     low = full * floor
-    if t.working:  # a real untested one can sell for well under 30% of a working one
+    if t.untested_value:  # a real untested one can sell for well under 30% of a working one
         low = min(low, 0.3 * t.untested_value if untested else 0.4 * t.untested_value)
     if floor and not is_lot and cost < low:
         return Verdict(False, f"suspiciously cheap (under £{low:.0f}) – likely accessory or scam")
@@ -256,7 +259,7 @@ def _evaluate(lst: Listing, t: Target, s: Settings, use_description: bool, new_a
     if cost < s.min_spend:
         return Verdict(False, "under min spend")
     if max_cost is not None and cost > max_cost:
-        return Verdict(False, f"over £{max_cost:.0f}, your ceiling for an untested one")
+        return Verdict(False, f"over £{max_cost:.0f}, {limit_name}")
     profit = net_risked - cost
     roi = profit / cost if cost else 0
     ok = profit >= min_profit and roi >= min_roi

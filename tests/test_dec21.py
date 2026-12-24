@@ -62,6 +62,22 @@ class SoldPrices(unittest.TestCase):
         self.assertIsNone(t.working)
         self.assertEqual(t.resale, 42)
 
+    def test_one_touch(self):
+        t = self.t["nikononetouch"]
+        for title, want in [("Nikon One Touch 35mm film camera", True), ("Nikon L35AF2 compact", True),
+                            ("Nikon L35 AF3 camera", True), ("Nikon One Touch Zoom 90", False),
+                            ("Nikon L35AF Pikaichi", False)]:
+            self.assertEqual(t.title_matches(title), want, title)
+        self.assertFalse(self.t["l35af"].title_matches("Nikon L35AF2 One Touch"))
+        self.assertTrue(self.t["l35af"].title_matches("Nikon L35AF camera"))
+        for words in ("untested", "tested working"):
+            title = f"Nikon One Touch 35mm camera {words}"
+            for price, want in [(15, True), (36, True), (37, False)]:
+                v = evaluate(item(title, price, 4), t, self.s)
+                self.assertEqual(v.ok, want, (title, price, v.reason))
+            a = item(title, 10, 4, buyingOptions=["AUCTION"], currentBidPrice={"value": "10"})
+            self.assertLessEqual(evaluate(a, t, self.s).max_bid + 4, 40)
+
     def test_new_titles(self):
         for tid, title, want in [
             ("nikonfe", "Nikon FE 35mm SLR with 50mm", True), ("nikonfe", "Nikon FE2 body", False),

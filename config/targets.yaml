@@ -10,6 +10,7 @@
 #   size      - small / medium / large (sets resale postage)
 #   priority  - 1 = checked every run, 2 = every ~2 runs, 3 = every ~4 runs
 #   fake_risk - true adds an authenticity warning to alerts
+#   max_cost  - optional: never alert above this (price + postage)
 #   allow_faulty - true lets "spares/repair" items through (for things you can fix)
 #
 # Starting prices are conservative estimates from late 2026. Check the first few
@@ -42,7 +43,7 @@ targets:
 - {id: a1, name: "Canon A-1", category: film, query: "canon a-1 slr", must: 'canon a-?1\b', exclude: 'ae-?1|sony|alpha', resale: 74, sold_30d: 56.9, size: medium, priority: 3}
 - {id: sureshot, name: "Canon Sure Shot AF35M / AF35M II", category: film, query: "canon sure shot af35m", must: 'af35m|autoboy(?! ?\d{2,})|sure ?shot(?! ?(zoom|\d|af-|ex|bf|max|owl|del|classic|supreme|tele|mega|ace|z|a1|wp|joy|twin))', resale: 50, sold_30d: 35.0, size: small, priority: 2}
 - {id: yashicat4, name: "Yashica T4 / T5 (T4 Super)", category: film, query: "yashica t4", must: 'yashica t ?[45]\b', exclude: 'zoom|case only|strap only|manual only|box only', resale: 205, sold_30d: 33.0, size: small, priority: 1}
-- {id: l35af, name: "Nikon L35AF / L35AF2 (Pikaichi)", category: film, query: "nikon l35af", must: 'l35 ?af', exclude: 'case only|flash only|manual only', resale: 94, sold_30d: 58.0, size: small, priority: 1}
+- {id: l35af, name: "Nikon L35AF (Pikaichi)", category: film, query: "nikon l35af", must: 'l35 ?af', exclude: 'l35 ?af ?-?[23]\b|one[- ]?touch|case only|flash only|manual only', resale: 94, sold_30d: 58.0, size: small, priority: 1}
 - {id: contaxt2, name: "Contax T2", category: film, query: "contax t2", must: 'contax t2\b', exclude: 'case only|strap|box only|t2 ?case|data back|manual only', resale: 670, sold_30d: 14.0, size: small, priority: 2}
 - {id: bigmini, name: "Konica Big Mini", category: film, query: "konica big mini", must: 'big ?mini', exclude: 'case only|manual only', resale: 40, sold_30d: 22.0, size: small, priority: 3}
 - {id: rollei35, name: "Rollei 35 / 35S / 35T / 35SE", category: film, query: "rollei 35 camera", must: 'rollei ?35(?! ?(af|led|b|c|xf))', exclude: '\bb ?35|\bc ?35|\bled\b|xf ?35|\baf\b|filter|hood|flash only|case only', resale: 95, sold_30d: 30.0, size: small, priority: 1}
@@ -225,3 +226,10 @@ targets:
 - {id: s95, name: "Canon PowerShot S95", category: digital, query: "canon powershot s95", must: '\bs95\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 192, size: small, priority: 1}
 - {id: g9, name: "Canon PowerShot G9 (not G9 X)", category: digital, query: "canon powershot g9", must: 'canon.*\bg9\b', exclude: 'g9 ?x|charger only|battery only|case only|cases? for|lens only', resale: 94, size: small, priority: 1}
 - {id: a95, name: "Canon PowerShot A95", category: digital, query: "canon powershot a95", must: '\ba95\b', exclude: 'charger only|battery only|case only|cases? for|screen protector|\bfilm\b|35mm', resale: 34, size: small, priority: 3}
+
+# ---------------------------------------------------------------- ADDED 24 DEC 2026
+# One Touch = L35AF2 / L35AF3. eBay treats each name as a different word, so each needs its own search.
+# Never alerts over £40 including postage. Resale is an estimate, not a checked sold price.
+- {id: nikononetouch, name: "Nikon One Touch (L35AF2 / L35AF3)", category: film, query: "nikon one touch", must: 'one[- ]?touch|l35 ?af ?-?[23]\b', exclude: 'zoom|af ?600|case only|flash only|manual only', resale: 75, untested_value: 30, max_cost: 40, size: small, priority: 1}
+- {id: l35af2, name: "Nikon L35AF2 (One Touch)", category: film, query: "nikon l35af2", must: 'one[- ]?touch|l35 ?af ?-?[23]\b', exclude: 'zoom|af ?600|case only|flash only|manual only', resale: 75, untested_value: 30, max_cost: 40, size: small, priority: 2}
+- {id: l35af3, name: "Nikon L35AF3 (One Touch)", category: film, query: "nikon l35af3", must: 'one[- ]?touch|l35 ?af ?-?[23]\b', exclude: 'zoom|af ?600|case only|flash only|manual only', resale: 75, untested_value: 30, max_cost: 40, size: small, priority: 2}
